@@ -120,7 +120,8 @@ function showView(){
 window.addEventListener('hashchange',showView);
 function reviewNote(r){if(!r.reviewed)return '';const d=new Date(r.reviewed+'T12:00:00');if(isNaN(d))return '';const old=(Date.now()-d)/864e5>365;return ' · '+(r.owner?'Owner: '+r.owner+' · ':'')+(old?'Review due (last reviewed ':'Reviewed ')+d.toLocaleDateString('en-US',{month:'short',year:'numeric'})+(old?')':'');}
 function node(tag,text,className){const n=document.createElement(tag);if(text)n.textContent=text;if(className)n.className=className;return n;}
-function link(text,href,className){if(/\.chatgpt\.site(?:\/|$)/i.test(href||'')){const note=node('span','District-accessible copy needed',className);note.setAttribute('role','status');note.title='This link opens a ChatGPT sign-in page. Ask the resource owner for a district-accessible version.';return note;}const a=node('a',text,className);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
+function accessNote(r){return 'Opens with your GRPS Google account'+(r.status&&r.status!=='Current district resource'?' · '+r.status.replace(/^Sign-in required · /,''):'');}
+function link(text,href,className){if(/\.chatgpt\.site(?:\/|$)/i.test(href||'')){const note=node('span','Link coming soon',className);note.setAttribute('role','status');note.title='This file is moving to Google Drive.';return note;}const a=node('a',text,className);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function renderResources(){
  const query=$('search').value,department=$('department').value;
  const results=state.resources.filter(r=>(!department||r.department===department)&&matches([r.title,r.department,r.description,r.status].join(' '),query));
@@ -130,14 +131,14 @@ function renderResources(){
   const row=node('article',null,'resource'),body=node('div'),action=node('div',null,'action');
   body.append(node('span',r.department,'department'),node('h3',r.title),node('p',r.description));
   action.append(link('Open resource ↗︎',r.href));
-  action.append(node('small',(r.restricted?'ChatGPT sign-in may be required · ask resource owner for district-accessible copy':r.status)+reviewNote(r)));
+  action.append(node('small',((r.href||'').includes('.chatgpt.site')?'Moving to Google Drive':r.restricted?accessNote(r):r.status)+reviewNote(r)));
   row.append(body,action);fragment.append(row);
  }
  if(!results.length)fragment.append(node('p','No matching resource. Try fewer words or clear the department filter.','empty'));
  $('resource-list').replaceChildren(fragment);
 }
 function highlightNode(h,compact=false){const row=node('article',null,compact?'department-highlight':'highlight');row.append(node('small',h.label+' · '+h.period),node('strong',h.metric,'positive-metric'),node('h3',h.title),node('p',h.finding),node('p',h.meaning));if(h.href)row.append(link('View source\u00a0↗︎',h.href));const detail=node('details');detail.append(node('summary','Source & context'),node('p',h.source),node('p',h.context),node('small','Source checked '+h.reviewed));row.append(detail);return row;}
-function departmentResource(r){const row=node('article',null,'dept-resource');const a=link(r.title+' ↗︎',r.href);const access=(r.href||'').includes('.chatgpt.site')?'ChatGPT-hosted resource · access needs review':r.restricted?'Access may require GRPS permissions':r.status;row.append(a,node('p',r.description),node('small',access+reviewNote(r)));return row;}
+function departmentResource(r){const row=node('article',null,'dept-resource');const a=link(r.title+' ↗︎',r.href);const access=(r.href||'').includes('.chatgpt.site')?'Moving to Google Drive':r.restricted?accessNote(r):r.status;row.append(a,node('p',r.description),node('small',access+reviewNote(r)));return row;}
 function renderDepartment(name){
  const d=state.departments.find(x=>x.name===name);if(!d)return;state.department=name;$('department-list').value=name;
  const section=$('department-detail');section.replaceChildren();
@@ -230,7 +231,7 @@ function renderUpdates(u){
   list.append(row);
  }
 }
-fetch('./data.json?v=20261029-pel-drive-links',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Resource loading failed');return r.json();}).catch(()=>JSON.parse(document.getElementById('embedded-resource-data').textContent)).then(start).catch(()=>{$('load-error').hidden=false;$('result-count').textContent='Resource directory unavailable';});
+fetch('./data.json?v=20261130-access-notes',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Resource loading failed');return r.json();}).catch(()=>JSON.parse(document.getElementById('embedded-resource-data').textContent)).then(start).catch(()=>{$('load-error').hidden=false;$('result-count').textContent='Resource directory unavailable';});
 fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Updates loading failed');return r.json();}).catch(()=>JSON.parse(document.getElementById('embedded-updates').textContent)).then(renderUpdates).catch(()=>{$('updates-meta').textContent='Updates are unavailable right now.';});
 </script>
 <script type="application/json" id="embedded-resource-data">{
