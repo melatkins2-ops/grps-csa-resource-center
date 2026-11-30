@@ -1,0 +1,34 @@
+{
+  "updated": "2026-11-30",
+  "month": "Oct.",
+  "items": [],
+  "pinned": [
+    {
+      "department": "Health Services",
+      "title": "Michigan Medicaid coverage changes",
+      "summary": "Changes to eligibility, renewals, work requirements, and retroactive coverage may affect some scholars and families. Staff should refer individual questions to MDHHS; Health Services is coordinating nurse guidance.",
+      "posted": "October 2026",
+      "href": "./medicaid-update.html",
+      "cta": "Read full update →",
+      "until": "2027-02-28"
+    },
+    {
+      "department": "State & Federal Programs",
+      "title": "Title I NOW",
+      "summary": "Open current Title I priorities, required actions, and the roadmap.",
+      "posted": "Ongoing",
+      "href": "https://melatkins2-ops.github.io/grps-title-i-now/",
+      "cta": "Open Title I NOW ↗︎",
+      "until": null
+    },
+    {
+      "department": "CSA Leadership",
+      "title": "Leading the GRPS Way",
+      "summary": "Open principal-meeting presentations and connect the learning to CSA follow-through.",
+      "posted": "Ongoing",
+      "href": "#leadership/presentations",
+      "cta": "Open presentations →",
+      "until": null
+    }
+  ]
+}
