@@ -16,6 +16,15 @@ Leadership > Priorities & follow-through links to the CSA Leadership Team Tracke
 
 Resource entries in `data.json` accept optional `owner` and `reviewed` (YYYY-MM-DD) fields. When `reviewed` is set, the resource shows "Reviewed Mon YYYY", or "Review due" after 12 months. Copy these from the sheet's Resource Review tab, update both `data.json` and the embedded copy in `index.html`, and bump the data-request version.
 
+## Share out (home page updates)
+
+The home page's "What to know right now" section comes from `updates.json`, with a fallback copy embedded in `index.html` (`embedded-updates`).
+
+- **items** are rows directors ticked **Share out** in their CSA Monthly Updates files. They flow into the tracker's Monthly updates tab (columns F and G). Run `node tools/share-out-sync.mjs rows.json` with that tab's rows to refresh both copies. Items with an **Until** date stay up until that date; items without one stay while their month is in review.
+- **pinned** items are edited by hand in `updates.json`; copy the change into the embedded block too. Set `until` (YYYY-MM-DD) so a pinned item drops off on its own, or `null` for standing links.
+
+Anything ticked is visible to anyone with the hub link. The column note asks directors not to include scholar, family, or personnel details.
+
 ## Document access
 
 Document links open the individual file at its existing Google Drive, document host, or publisher location. Only three reports reviewed for public sharing are included: the 2025–26 attendance report, the TFI report, and the July 2025 MTSS planning document with user-approved cover photos. The full Health Advocacy report is excluded because school-level small medical counts could identify scholars. Supplied case PDFs, licensed readings, draft evaluations, and Word documents remain at their existing locations. Existing file access and publisher terms still apply. The hub no longer sends staff to a second CSA homepage to find Leadership content.
