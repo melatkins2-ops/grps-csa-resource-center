@@ -78,7 +78,7 @@ assert.match(data.leadership.decks[0].href,/^https:\/\/grpublicschools-my\.share
 assert.equal(data.highlights.length,5);
 assert.ok(!html.includes('id="positive-highlights"'));
 run("renderDepartment('Summer School');");
-assert.ok(run("descendants($('department-detail')).some(x=>x.className==='department-highlight')"));
+assert.ok(run("descendants($('department-detail')).some(x=>/department-highlight/.test(x.className||''))"));
 for(const h of data.highlights){assert.ok(h.metric&&h.period&&h.source&&h.reviewed&&h.context);if(h.href)assert.match(h.href,/^https:\/\//);}
 console.log('PASS: sourced positive highlights, department placement, dates, context, and view visibility.');
 
@@ -111,11 +111,11 @@ console.log('PASS: 3 dated CSA priorities, 10 department spotlights with direct 
 for(const d of data.departments){
  run("renderDepartment("+JSON.stringify(d.name)+");");
  assert.equal(run('state.department'),d.name);
- assert.equal(run("$('department-detail').children[0].children[0].children[0].textContent"),d.name);
+ assert.equal(run("$('department-detail').children[0].children[0].children[1].textContent"),d.name);
  assert.equal(run("descendants($('department-detail')).filter(x=>/^know-col /.test(x.className||'')).length"),3);
  const count=data.resources.filter(r=>r.department===d.name).length;
- assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='know-res')[0].children.length"),count);
- assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='department-highlight').length"),data.highlights.filter(h=>h.departments.includes(d.name)).length);
+ assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='snap-tile').length"),data.resources.filter(r=>r.department===d.name&&!/chatgpt\.site/.test(r.href)).length);
+ assert.equal(run("descendants($('department-detail')).filter(x=>/department-highlight/.test(x.className||'')).length"),data.highlights.filter(h=>h.departments.includes(d.name)).length);
 }
 assert.ok(html.includes('<select id="department-list">'));
 assert.ok(!html.includes('class="dept-shell"'));
@@ -137,7 +137,7 @@ assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='resou
 run("$('search').value='Petros';renderResources();");
 assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Petros')"));
 run("renderDepartment('Health Services');");
-assert.ok(run("descendants($('department-detail')).some(x=>x.className==='know-lead')"));
+assert.ok(run("descendants($('department-detail')).some(x=>x.className==='snap-lead')"));
 assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
 run("renderWin(0);");assert.equal(run("$('win').hidden"),false);run("renderWin(-1);");assert.equal(run("state.win"),data.highlights.length-1);
 console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');

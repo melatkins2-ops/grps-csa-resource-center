@@ -261,6 +261,40 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 #resources .featured-grid{margin:10px 0 28px}
 @media(max-width:950px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.door{min-height:140px}.know-cols{grid-template-columns:minmax(0,1fr);gap:20px}.know-grid{grid-template-columns:minmax(0,1fr);gap:20px}.know-when{columns:1}.dept-grid{grid-template-columns:minmax(0,1fr)}.know-head{flex-direction:column;align-items:flex-start}.know-lead{text-align:left}}
 @media(max-width:600px){.front-door{padding:30px 0 34px}.front-door h1{font-size:38px}.front-lede{font-size:18px}.doors{grid-template-columns:minmax(0,1fr);gap:10px}.door{min-height:0;padding:18px}.door strong{font-size:20px}.spotlight{padding:14px}.sp-more{margin-left:0}.dept-nav-top select{margin-left:0;max-width:100%;width:100%}}
+
+/* 2026-12 department snapshot (option A) */
+#department-detail .snap-band{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;background:var(--blue);color:#fff;border-radius:18px;padding:30px 32px;margin:0 0 18px}
+.snap-pos{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb98a}
+#department-detail .snap-band h3{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.025em;font-weight:500;margin:0 0 10px;color:#fff}
+.snap-purpose{margin:0;font-size:18px;line-height:1.5;color:#d6e3ec;max-width:760px}
+.snap-lead{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;background:#fff;color:var(--blue);border-radius:14px;padding:12px 18px}
+.snap-lead strong{font-size:18px}.snap-lead span{font-size:15px;color:var(--muted)}
+.snap-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 34px}
+.snap-cols .know-col{border:0;border-radius:14px;padding:20px 22px}
+.snap-cols .k1{background:#e6eef5}.snap-cols .k2{background:#fde7d6}.snap-cols .k3{background:#dff0ef}
+.snap-cols .know-col h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px}
+.snap-cols .k1 h4{color:var(--blue)}.snap-cols .k2 h4{color:#8a3a00}.snap-cols .k3 h4{color:#145560}
+.snap-cols .know-col ul{list-style:none;padding:0;margin:0}
+.snap-cols .know-col li{font-size:17px;font-weight:700;line-height:1.4;color:var(--ink);margin:0 0 10px}
+.snap-block{margin:0 0 34px}.snap-block h4{font-size:22px;color:var(--blue);margin:0 0 14px}
+.snap-when{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.snap-when li{position:relative;padding:12px 14px 12px 34px;border:1px solid #d9e3e9;border-radius:12px;font-size:16px;line-height:1.45}
+.snap-when li::before{content:"";position:absolute;left:14px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.snap-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.snap-tile{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border:1px solid #d9e3e9;border-radius:12px;text-decoration:none;color:var(--ink);min-height:118px}
+.snap-tile:hover{border-color:var(--blue);background:#f7fafc}.snap-tile strong{font-size:16px;line-height:1.3}.snap-tile small{margin-top:auto;font-size:13px;color:var(--muted)}
+.snap-team{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.snap-team li{border:1px solid #d9e3e9;border-radius:999px;padding:8px 16px;font-size:15px;line-height:1.3}
+.snap-team strong{margin-right:6px}.snap-team span{color:var(--muted);font-size:14px}
+.snap-wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.snap-win{border:1px solid #d9e3e9;border-left:5px solid #2f7a52;border-radius:12px;padding:14px 16px}
+.snap-win .positive-metric{margin:0 0 4px}.snap-win p{margin:0 0 4px;font-size:16px}.snap-win small{font-size:13px;color:var(--muted)}
+.snap-win details{margin-top:8px}.snap-win summary{font-size:15px;color:var(--blue);cursor:pointer}
+@media(max-width:950px){#department-detail .snap-band{flex-direction:column;align-items:flex-start;padding:24px}.snap-cols{grid-template-columns:minmax(0,1fr)}.snap-when{grid-template-columns:minmax(0,1fr)}.snap-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.snap-wins{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){#department-detail .snap-band{padding:20px 18px;border-radius:14px}#department-detail .snap-band h3{font-size:32px}.snap-purpose{font-size:16px}.snap-tiles{grid-template-columns:minmax(0,1fr)}.snap-tile{min-height:0}.snap-cols .know-col{padding:16px 18px}.snap-team li{border-radius:12px}}
+#department-detail .snap-band .snap-purpose{color:#dbe7f0}#department-detail .snap-band .snap-pos{color:#ffb98a}
+#department-detail .snap-cols .know-col h4{font-size:13px;line-height:1.3;display:block;padding:0;border:0}#department-detail .snap-cols .know-col h4::before{content:none}
+#department-detail .snap-block h4{display:block;padding:0;border:0;font-size:22px}#department-detail .snap-block h4::before{content:none}
 </style>
 </head>
 <body id="top">
@@ -466,22 +500,20 @@ function departmentResource(r){const row=node('article',null,'dept-resource');co
 function deptList(title,items,cls){const col=node('section',null,'know-col '+cls);col.append(node('h4',title));const ul=node('ul');for(const i of items||[])ul.append(node('li',i));col.append(ul);return col;}
 function renderDepartment(name){
  const d=state.departments.find(x=>x.name===name);if(!d)return;state.department=name;$('department-list').value=name;
- const i=state.departments.indexOf(d),n=state.departments.length;$('dept-pos').textContent=(i+1)+' of '+n;
+ const i=state.departments.indexOf(d),n=state.departments.length;$('dept-pos').textContent='';
  const section=$('department-detail');section.replaceChildren();
  const crew=state.people?.[name];
- const hero=node('header',null,'know-head');const t=node('div');t.append(node('h3',d.name),node('p',d.purpose));hero.append(t);
- if(crew){const lead=node('div',null,'know-lead');lead.append(node('strong',crew.lead.name),node('span',crew.lead.title.split(' · ')[0]+' · ext. '+crew.lead.ext));hero.append(lead);}
- section.append(hero);
- const cols=node('div',null,'know-cols');cols.append(deptList('What we do',d.provides,'k1'),deptList('What we need from you',d.needs,'k2'),deptList('Where our work touches yours',d.influences,'k3'));section.append(cols);
- if(d.when?.length){const w=node('section',null,'know-block');w.append(node('h4','Bring us in when'));const ul=node('ul',null,'know-when');for(const x of d.when)ul.append(node('li',x));w.append(ul);section.append(w);}
- if(d.owns?.length){const w=node('section',null,'know-block');w.append(node('h4','What we own'));w.append(node('p',d.owns.join(' · '),'know-owns'));section.append(w);}
- const grid=node('div',null,'know-grid');
- if(crew){const tm=node('section',null,'know-block');tm.append(node('h4','Our team'));const ul=node('ul',null,'know-team');for(const p of [crew.lead,...crew.team]){const li=node('li');li.append(node('strong',p.name),node('span',p.title+' · ext. '+p.ext));ul.append(li);}tm.append(ul);if(state.office?.directory){const note=node('p',null,'know-note');note.append(link('Full CSA directory ↗',state.office.directory));tm.append(note);}grid.append(tm);}
+ const band=node('header',null,'snap-band');const t=node('div');t.append(node('p','Department '+(i+1)+' of '+n,'snap-pos'),node('h3',d.name),node('p',d.purpose,'snap-purpose'));band.append(t);
+ if(crew){const pill=node('div',null,'snap-lead');pill.append(node('strong',crew.lead.name),node('span','ext. '+crew.lead.ext));band.append(pill);}
+ section.append(band);
+ const cols=node('div',null,'know-cols snap-cols');cols.append(deptList('We do',d.provides,'k1'),deptList('We need from you',d.needs,'k2'),deptList('Our work touches',d.influences,'k3'));section.append(cols);
+ if(d.when?.length){const w=node('section',null,'snap-block');w.append(node('h4','Bring us in when'));const ul=node('ul',null,'snap-when');for(const x of d.when)ul.append(node('li',x));w.append(ul);section.append(w);}
  const resources=state.resources.filter(r=>r.department===name);
- const rs=node('section',null,'know-block');rs.append(node('h4','Our resources ('+resources.length+')'));const rl=node('ul',null,'know-res');for(const r of resources){const li=node('li');if(/\.chatgpt\.site/i.test(r.href||'')){li.append(node('span',r.title+' · link coming soon'));}else{const a=extLink(r);a.textContent=r.title+' ↗';li.append(a);}li.append(node('small',resourceKind(r)+(r.restricted?' · GRPS sign-in':'')));rl.append(li);}rs.append(rl);grid.append(rs);
- section.append(grid);
+ if(resources.length){const rs=node('section',null,'snap-block');rs.append(node('h4','Our resources'));const g=node('div',null,'snap-tiles');
+  for(const r of resources){if(/\.chatgpt\.site/i.test(r.href||''))continue;const a=extLink(r,'snap-tile');a.append(kindTag(r),node('strong',r.title),node('small',resourceWhere(r)+' ↗'));g.append(a);}rs.append(g);section.append(rs);}
+ if(crew){const tm=node('section',null,'snap-block');tm.append(node('h4','Our team'));const ul=node('ul',null,'snap-team');for(const p of [crew.lead,...crew.team]){const li=node('li');li.append(node('strong',p.name),node('span',p.title.split(' · ')[0]+' · ext. '+p.ext));ul.append(li);}tm.append(ul);section.append(tm);}
  const positives=(state.highlights||[]).filter(x=>x.departments.includes(name));
- if(positives.length){const ev=node('section',null,'know-block dept-evidence');ev.append(node('h4','Progress to build on'));for(const x of positives){const row=node('article',null,'department-highlight');row.append(node('small',x.period),node('strong',x.metric,'positive-metric'),node('p',x.finding));const det=node('details');det.append(node('summary','Read the context'),node('p',x.meaning),node('p',x.source),node('p',x.context),node('small','Source checked '+x.reviewed));if(x.href)det.append(link('Open source report',x.href));row.append(det);ev.append(row);}section.append(ev);}
+ if(positives.length){const ev=node('section',null,'snap-block dept-evidence');ev.append(node('h4','Progress to build on'));const g=node('div',null,'snap-wins');for(const x of positives){const row=node('article',null,'department-highlight snap-win');row.append(node('strong',x.metric,'positive-metric'),node('p',x.title),node('small',x.period));const det=node('details');det.append(node('summary','Context'),node('p',x.finding),node('p',x.context),node('small',x.source));if(x.href)det.append(link('Open source report',x.href));row.append(det);g.append(row);}ev.append(g);section.append(ev);}
  const pn=node('nav',null,'know-pager');pn.setAttribute('aria-label','Other departments');
  const prev=state.departments[(i-1+n)%n],next=state.departments[(i+1)%n];
  const pa=node('a','← '+prev.name);pa.href=deptHref(prev.name);const na=node('a','Next: '+next.name+' →');na.href=deptHref(next.name);pn.append(pa,na);section.append(pn);

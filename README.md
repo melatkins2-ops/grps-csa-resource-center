@@ -22,7 +22,7 @@ The main audience is the CSA Leadership Team, and the goal is knowing each other
 
 Views use the URL hash: `#departments` (all ten as tiles), `#departments/<slug>` (one department), `#month`, `#help` and `#help/<situation-id>`, `#resources`, `#leadership/...`.
 
-Each department page is built from `data.json`: `purpose`, "What we do" (`provides`), "What we need from you" (`needs`), "Where our work touches yours" (`influences`), "Bring us in when" (`when`), "What we own" (`owns`), the team from `people`, every resource for that department, any `highlights`, and previous/next links through all ten.
+Each department page is built from `data.json`: `purpose`, a navy band with the lead, three colored statements — "We do" (`provides`), "We need from you" (`needs`), "Our work touches" (`influences`) — then "Bring us in when" (`when`), resource tiles, the team from `people`, any `highlights`, and previous/next links through all ten.
 
 Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (`office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; `verify.mjs` fails if a phone number appears. Situations can name specific `contacts` (name, role, ext, dept); the first is the main contact. Resources with a `featured` number appear at the top of Resources; `kind` sets their tag.
 
