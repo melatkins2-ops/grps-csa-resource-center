@@ -86,7 +86,7 @@ assert.equal(data.highlights[0].metric,'436 fewer scholars');
 assert.ok(data.resources.some(r=>r.title.includes('Chronic Absenteeism: End of Year Report')&&r.report));
 
 assert.equal(data.resources.filter(r=>r.report).length,3);
-for(const name of ["State & Federal Programs","Social Emotional Learning"]){run("renderDepartment("+JSON.stringify(name)+");");assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Resources and guidance')"));}
+for(const name of ["State & Federal Programs","Social Emotional Learning"]){run("renderDepartment("+JSON.stringify(name)+");");assert.ok(run("descendants($('department-detail')).some(x=>/^Our resources/.test(x.textContent))"));}
 // Leadership connections: panels, real department data, and direct resource paths.
 assert.equal(data.leadership.priorities.length,3);
 assert.equal(run("$('priority-list').children.length"),3);
@@ -100,8 +100,7 @@ for(const d of data.departments){
  assert.equal(run("$('spotlight-content').children[0].textContent"),d.name);
  assert.equal(run("$('spotlight-content').children.filter(x=>x.className==='spotlight-prompt').length"),4);
  run("$('spotlight-content').children.at(-1).events.click();");
- assert.equal(run('state.department'),d.name);
- assert.equal(context.location.hash,'departments');
+ assert.equal(context.location.hash,'#departments/'+run('slug('+JSON.stringify(d.name)+')'));
 }
 assert.ok(!data.leadership.expectations.some(([t])=>t==='Bring a recommendation'));
 assert.ok(!html.includes('Open the complete leadership guide'));
@@ -110,16 +109,17 @@ assert.ok(data.leadership.priorities.every(p=>p.href&&p.next&&p.bringBack));
 console.log('PASS: 3 dated CSA priorities, 10 department spotlights with direct resources and profile navigation, all 6 leadership panels, revised expectations, and explicit October slide-review limits.');
 
 for(const d of data.departments){
- run("$('department-list').value="+JSON.stringify(d.name)+";$('department-list').events.change();");
+ run("renderDepartment("+JSON.stringify(d.name)+");");
  assert.equal(run('state.department'),d.name);
- assert.equal(run("$('department-detail').children[0].children[0].textContent"),d.name);
+ assert.equal(run("$('department-detail').children[0].children[0].children[0].textContent"),d.name);
+ assert.equal(run("descendants($('department-detail')).filter(x=>/^know-col /.test(x.className||'')).length"),3);
  const count=data.resources.filter(r=>r.department===d.name).length;
- assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='dept-resource').length"),count);
+ assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='know-res')[0].children.length"),count);
  assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='department-highlight').length"),data.highlights.filter(h=>h.departments.includes(d.name)).length);
 }
 assert.ok(html.includes('<select id="department-list">'));
 assert.ok(!html.includes('class="dept-shell"'));
-console.log('PASS: 10 selectable department profiles, all direct resource destinations, collapsed additional resources, responsive profile layout, and compact department-only evidence.');
+console.log('PASS: 10 selectable department profiles, all direct resource destinations, what we do / need from you / where our work touches yours, open team and resource lists, and compact department-only evidence.');
 
 // 2026-12 redesign: situations, people, grouped browsing, weekly pulse
 assert.equal(data.situations.length,10);
@@ -137,12 +137,12 @@ assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='resou
 run("$('search').value='Petros';renderResources();");
 assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Petros')"));
 run("renderDepartment('Health Services');");
-assert.ok(run("descendants($('department-detail')).some(x=>x.className==='dept-contact')"));
+assert.ok(run("descendants($('department-detail')).some(x=>x.className==='know-lead')"));
 assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
 run("renderWin(0);");assert.equal(run("$('win').hidden"),false);run("renderWin(-1);");assert.equal(run("state.win"),data.highlights.length-1);
 console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');
 assert.equal(run("$('featured-list').children.length"),8);
 assert.equal(data.resources.filter(r=>r.featured).length,8);
-assert.equal(run("$('team-list').children.length"),10);
+assert.equal(run("$('dept-grid').children.length"),10);run("renderWeekSpotlight();");assert.equal(run("$('spotlight').hidden"),false);
 for(const [dept,g] of Object.entries(data.people)){assert.equal(g.top.length,2);for(const t of g.top)assert.ok(data.resources.some(r=>r.title===t),`Team resource missing: ${t}`);}
-console.log('PASS: 8 featured items of mixed types, 10 team cards with lead and top resources.');
+console.log('PASS: 8 featured items of mixed types, 10 department tiles, weekly spotlight.');

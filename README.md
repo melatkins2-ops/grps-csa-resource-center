@@ -16,15 +16,15 @@ Leadership > Priorities & follow-through links to the CSA Leadership Team Tracke
 
 Resource entries in `data.json` accept optional `owner` and `reviewed` (YYYY-MM-DD) fields. When `reviewed` is set, the resource shows "Reviewed Mon YYYY", or "Review due" after 12 months. Copy these from the sheet's Resource Review tab, update both `data.json` and the embedded copy in `index.html`, and bump the data-request version.
 
-## Front door, people, and progress card
+## Front door and views
 
-The home page starts with "How can CSA help?" Each situation chip opens three steps: check the process (SOP Center), use these (three resources), and call (the department lead). Situations live in `data.json` under `situations`; `use` must match resource titles exactly and `call` must match department names. Links like `#help/attendance` open a situation directly and can be shared.
+The main audience is the CSA Leadership Team, and the goal is knowing each other's work. The home page is a short front door: "Ten departments. One team.", search, four doors (Meet the departments, This month across CSA, Who to call, Resources), and a weekly department spotlight that rotates through all ten departments by ISO week and shows what that department needs from everyone else.
 
-Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (linked in `office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; the site is public, and `verify.mjs` fails if a phone number appears. When the directory changes, update `people` in `data.json` and the embedded copy, then bump the data-request version.
+Views use the URL hash: `#departments` (all ten as tiles), `#departments/<slug>` (one department), `#month`, `#help` and `#help/<situation-id>`, `#resources`, `#leadership/...`.
 
-The home page shows everything without extra clicks: "This month in CSA" headlines and a "Progress to build on" card; **Featured** (resources with a `featured` number in `data.json`, sorted by it; an optional `kind` sets the tag, such as Form, Playbook, Directory); **Need help? Here's who to call** (all 10 situations with the contact showing; selecting one opens tiles and a call bar under it); and **Our teams** (each department's lead plus the two titles in `people[dept].top`). To change what's featured, move the `featured` numbers and update the embedded copy.
+Each department page is built from `data.json`: `purpose`, "What we do" (`provides`), "What we need from you" (`needs`), "Where our work touches yours" (`influences`), "Bring us in when" (`when`), "What we own" (`owns`), the team from `people`, every resource for that department, any `highlights`, and previous/next links through all ten.
 
-Situations can name specific `contacts` (name, role, ext, dept); the first is the main contact. Attendance calls Matt Kaindl; Loretta English and Jeana McCollum are listed for Family Support Specialists.
+Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (`office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; `verify.mjs` fails if a phone number appears. Situations can name specific `contacts` (name, role, ext, dept); the first is the main contact. Resources with a `featured` number appear at the top of Resources; `kind` sets their tag.
 
 ## Share out (home page updates)
 
