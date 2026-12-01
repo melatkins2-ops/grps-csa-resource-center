@@ -1614,13 +1614,13 @@
     "State & Federal Programs": {
       "lead": {
         "name": "Loretta English",
-        "title": "Director of State & Federal Programs",
+        "title": "Director of State & Federal Programs · Oversees Family Support Specialists",
         "ext": "7774"
       },
       "team": [
         {
           "name": "Jeana McCollum",
-          "title": "Attendance Outreach Liaison",
+          "title": "Attendance Outreach Liaison · Oversees Family Support Specialists",
           "ext": "7012"
         },
         {
@@ -1629,8 +1629,8 @@
           "ext": "3276"
         },
         {
-          "name": "Matthew Kaindl",
-          "title": "Title I Instructional Facilitator",
+          "name": "Matt Kaindl",
+          "title": "Title I Instructional Facilitator · Attendance lead",
           "ext": "4995"
         }
       ]
@@ -1687,8 +1687,27 @@
         "Chronic Absenteeism: End of Year Report — 2025–26"
       ],
       "call": [
-        "State & Federal Programs",
-        "Community & Student Services"
+        "State & Federal Programs"
+      ],
+      "contacts": [
+        {
+          "name": "Matt Kaindl",
+          "role": "Attendance lead",
+          "ext": "4995",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Loretta English",
+          "role": "Family Support Specialists",
+          "ext": "7774",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Jeana McCollum",
+          "role": "Family Support Specialists",
+          "ext": "7012",
+          "dept": "State & Federal Programs"
+        }
       ]
     },
     {
@@ -1725,6 +1744,26 @@
       ],
       "call": [
         "Community & Student Services"
+      ],
+      "contacts": [
+        {
+          "name": "Natasha Neal",
+          "role": "Community & Student Services",
+          "ext": "6577",
+          "dept": "Community & Student Services"
+        },
+        {
+          "name": "Loretta English",
+          "role": "Family Support Specialists",
+          "ext": "7774",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Jeana McCollum",
+          "role": "Family Support Specialists",
+          "ext": "7012",
+          "dept": "State & Federal Programs"
+        }
       ]
     },
     {

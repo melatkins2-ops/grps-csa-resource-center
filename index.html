@@ -274,13 +274,14 @@ function showSituation(id,scroll=true){
   if(/\.chatgpt\.site/i.test(r.href||''))continue;
   const a=node('a',null,'sit-tile');a.href=r.href;a.target='_blank';a.rel='noopener noreferrer';
   a.append(node('span',resourceKind(r),'sit-tag'),node('strong',r.title),node('span',resourceWhere(r)+' ↗','sit-where'));tiles.append(a);}
- const leads=s.call.map(d=>[d,state.people?.[d]?.lead]).filter(x=>x[1]);
+ const contacts=(s.contacts&&s.contacts.length)?s.contacts:s.call.map(d=>{const p=state.people?.[d]?.lead;return p&&{name:p.name,role:d,ext:p.ext,dept:d};}).filter(Boolean);
  const parts=[head,tiles];
- if(leads.length){const [dept,p]=leads[0];const bar=node('div',null,'call-bar');const who=node('div',null,'call-who');
-  who.append(node('span','Call','call-label'),node('strong',p.name));const team=node('a',dept+' →','call-team');team.href='#departments';team.addEventListener('click',()=>renderDepartment(dept));who.append(team);
-  bar.append(who,node('span','ext. '+p.ext,'call-ext'));parts.push(bar);}
+ if(contacts.length){const c=contacts[0];const bar=node('div',null,'call-bar');const who=node('div',null,'call-who');
+  who.append(node('span','Call','call-label'),node('strong',c.name));const team=node('a',c.role+' →','call-team');team.href='#departments';team.addEventListener('click',()=>renderDepartment(c.dept));who.append(team);
+  bar.append(who,node('span','ext. '+c.ext,'call-ext'));parts.push(bar);}
  const also=node('p',null,'sit-also');
- for(const [dept,p] of leads.slice(1)){also.append(node('span','Also: '),node('strong',p.name),document.createTextNode(', '+dept+', ext. '+p.ext+' · '));}
+ const rest=contacts.slice(1);const groups=[...new Set(rest.map(c=>c.role))];
+ for(const role of groups){const ppl=rest.filter(c=>c.role===role);also.append(node('span',role+': '));ppl.forEach((c,i)=>{if(i)also.append(document.createTextNode(' or '));also.append(node('strong',c.name),document.createTextNode(', ext. '+c.ext));});also.append(document.createTextNode(' · '));}
  also.append(link('Written process in the SOP Center ↗','https://melatkins2-ops.github.io/grps-written-processes/'));parts.push(also);
  out.replaceChildren(...parts);out.hidden=false;
  if(scroll&&out.scrollIntoView)out.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -2035,13 +2036,13 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
     "State & Federal Programs": {
       "lead": {
         "name": "Loretta English",
-        "title": "Director of State & Federal Programs",
+        "title": "Director of State & Federal Programs · Oversees Family Support Specialists",
         "ext": "7774"
       },
       "team": [
         {
           "name": "Jeana McCollum",
-          "title": "Attendance Outreach Liaison",
+          "title": "Attendance Outreach Liaison · Oversees Family Support Specialists",
           "ext": "7012"
         },
         {
@@ -2050,8 +2051,8 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
           "ext": "3276"
         },
         {
-          "name": "Matthew Kaindl",
-          "title": "Title I Instructional Facilitator",
+          "name": "Matt Kaindl",
+          "title": "Title I Instructional Facilitator · Attendance lead",
           "ext": "4995"
         }
       ]
@@ -2108,8 +2109,27 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
         "Chronic Absenteeism: End of Year Report — 2025–26"
       ],
       "call": [
-        "State & Federal Programs",
-        "Community & Student Services"
+        "State & Federal Programs"
+      ],
+      "contacts": [
+        {
+          "name": "Matt Kaindl",
+          "role": "Attendance lead",
+          "ext": "4995",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Loretta English",
+          "role": "Family Support Specialists",
+          "ext": "7774",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Jeana McCollum",
+          "role": "Family Support Specialists",
+          "ext": "7012",
+          "dept": "State & Federal Programs"
+        }
       ]
     },
     {
@@ -2146,6 +2166,26 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
       ],
       "call": [
         "Community & Student Services"
+      ],
+      "contacts": [
+        {
+          "name": "Natasha Neal",
+          "role": "Community & Student Services",
+          "ext": "6577",
+          "dept": "Community & Student Services"
+        },
+        {
+          "name": "Loretta English",
+          "role": "Family Support Specialists",
+          "ext": "7774",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Jeana McCollum",
+          "role": "Family Support Specialists",
+          "ext": "7012",
+          "dept": "State & Federal Programs"
+        }
       ]
     },
     {

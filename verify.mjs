@@ -130,7 +130,7 @@ assert.ok(!/\b\d{3}\.\d{3}\.\d{4}\b/.test(JSON.stringify(data.people)+JSON.strin
 assert.equal(run("$('situation-chips').children.length"),11);
 run("showSituation('attendance',false);");
 assert.equal(run("$('situation-answer').hidden"),false);
-assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Loretta English')"));
+assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Matt Kaindl')"));assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Jeana McCollum')"));
 run("showSituation('',false);");assert.equal(run("$('situation-answer').hidden"),true);
 run("$('search').value='';$('department').value='';renderResources();");
 assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='resource-group').length"),new Set(data.resources.map(r=>r.department)).size);
