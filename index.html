@@ -149,6 +149,29 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 .footer-note{display:block;margin-top:8px}
 @media(max-width:950px){.month{grid-template-columns:minmax(0,1fr);gap:28px}.help-row .home-search{flex:1 1 100%}}
 @media(max-width:600px){.newsroom{padding-top:26px}.month-main h1{font-size:36px}.headlines h3{font-size:19px}.headlines .update-row.lead h3{font-size:23px}.help-band{padding:22px 16px 18px;margin:0 -2px 36px}.help-row h2{font-size:22px}.win{padding:22px 20px 16px}}
+
+/* 2026-12 situation answer: tiles + call bar */
+.help-band .situation-answer{border:0;border-radius:14px;padding:24px 26px 20px;background:#fff;box-shadow:0 1px 0 #dfe7ec}
+.help-band .answer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap;margin:0 0 16px}
+.answer-head h2{font-size:24px;margin:0;color:var(--blue)}
+.answer-head .answer-close{text-decoration:none;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--muted);font-size:16px;padding:0;flex:0 0 44px}
+.answer-head .answer-close:hover{border-color:var(--blue);color:var(--blue)}
+.sit-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.sit-tile{display:flex;flex-direction:column;gap:8px;padding:16px 18px;border:1px solid #d9e3e9;border-radius:12px;text-decoration:none;color:var(--ink);background:#fff;min-height:0}
+.sit-tile:hover{border-color:var(--blue);background:#f7fafc}
+.sit-tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:5px;background:#fde7d6;color:#8a3a00}
+.sit-tile strong{font-size:18px;line-height:1.3}
+.sit-where{margin-top:auto;font-size:14px;color:var(--muted)}
+.call-bar{display:flex;align-items:center;gap:16px;padding:14px 18px 14px 22px;border-radius:12px;background:var(--blue);color:#fff}
+.call-who{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;min-width:0}
+.call-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffb98a}
+.call-who strong{font-size:19px}
+.call-team{color:#d3e0ea;font-size:15px;text-decoration:none;min-height:0}.call-team:hover{color:#fff;text-decoration:underline}
+.call-ext{margin-left:auto;flex:0 0 auto;background:#fff;color:var(--blue);font-weight:700;font-size:18px;border-radius:999px;padding:8px 18px}
+.help-band .sit-also{margin:12px 2px 0;font-size:15px;color:var(--muted);line-height:1.6}.sit-also strong{color:var(--ink);font-weight:700}
+.sit-also a{min-height:0;font-size:15px}
+@media(max-width:800px){.sit-tiles{grid-template-columns:minmax(0,1fr);gap:10px}.sit-tile{padding:14px 16px}.sit-tile strong{font-size:17px}}
+@media(max-width:600px){.help-band .situation-answer{padding:18px 14px 16px}.answer-head h2{font-size:20px}.call-bar{padding:12px 14px;gap:10px}.call-who strong{font-size:17px}.call-ext{font-size:16px;padding:7px 13px}}
 </style>
 </head>
 <body id="top">
@@ -223,17 +246,43 @@ const initials=n=>n.replace(/\(.*?\)/g,'').split(/\s+/).filter(Boolean).map(w=>w
 const tones=['','warm','gold'];
 function personNode(p,dept,i=0,label){const row=node('div',null,'person');const av=node('span',initials(p.name),'avatar '+tones[i%3]);av.setAttribute('aria-hidden','true');row.append(av);if(label)row.append(node('small',label));row.append(node('strong',p.name),node('span',p.title+(p.ext?' · ext. '+p.ext:'')));if(dept){const a=node('a',dept+' →');a.href='#departments';a.addEventListener('click',()=>{renderDepartment(dept);});row.append(a);}return row;}
 function resourceByTitle(t){return state.resources.find(r=>r.title===t);}
+function resourceKind(r){
+ const s=(r.status||'')+' '+r.title,href=r.href||'';
+ if(/report/i.test(s))return 'Report';
+ if(/\.pdf(?:$|\?)/i.test(href)||/PDF/.test(s))return 'PDF';
+ if(/Working GRPS tool/.test(s))return 'GRPS tool';
+ if(/External reference/.test(s))return 'Outside source';
+ if(/drive\.google|docs\.google/.test(href))return 'Google Drive';
+ if(href.startsWith('./'))return 'Guidance';
+ return 'GRPS page';
+}
+function resourceWhere(r){
+ const href=r.href||'';let where='CSA hub';
+ if(/drive\.google|docs\.google/.test(href))where='Google Drive';
+ else if(/^https?:/.test(href)){try{where=new URL(href).hostname.replace(/^www\./,'');}catch{}}
+ if(/melatkins2-ops\.github\.io/.test(href))where=/grps-csa-resource-center/.test(href)?'CSA hub':'CSA tool';
+ return where+(r.restricted?' · GRPS sign-in':'');
+}
 function showSituation(id,scroll=true){
  const out=$('situation-answer');for(const b of document.querySelectorAll('#situation-chips button[data-situation]'))b.setAttribute('aria-pressed',String(b.dataset.situation===id));
  const s=(state.situations||[]).find(x=>x.id===id);if(!s){out.hidden=true;out.replaceChildren();return;}
  const more=$('situation-chips').querySelector('.more-chip');if(more&&state.situations.findIndex(x=>x.id===id)>=6){for(const b of document.querySelectorAll('#situation-chips [data-extra]'))b.hidden=false;more.hidden=true;}
- const head=node('div',null,'answer-head');head.append(node('h2',s.label));const close=node('button','Close');close.type='button';close.addEventListener('click',()=>{if(location.hash.startsWith('#help/'))history.replaceState(null,'','#home');showSituation('',false);});head.append(close);
- const steps=node('div',null,'answer-steps');
- const step=(n,title)=>{const d=node('div',null,'answer-step');const h=node('h3');h.append(node('span',String(n)),document.createTextNode(title));d.append(h);steps.append(d);return d;};
- const a=step(1,'Check the process');a.append(node('p','See whether a written CSA process already covers this, and who owns it.'));const sop=link('Open the SOP Center ↗︎','https://melatkins2-ops.github.io/grps-written-processes/');a.append(sop);
- const b=step(2,'Use these');const ul=node('ul');for(const t of s.use){const r=resourceByTitle(t);if(!r)continue;const li=node('li');li.append(link(r.title+' ↗︎',r.href));li.append(node('small',(r.href||'').includes('.chatgpt.site')?'Moving to Google Drive':r.restricted?accessNote(r):r.status));ul.append(li);}b.append(ul);
- const c=step(3,'Call');s.call.forEach((dept,i)=>{const p=state.people?.[dept]?.lead;if(p)c.append(personNode(p,dept,i));});
- out.replaceChildren(head,steps);out.hidden=false;
+ const head=node('div',null,'answer-head');head.append(node('h2',s.label));
+ const close=node('button','✕','answer-close');close.type='button';close.setAttribute('aria-label','Close');close.addEventListener('click',()=>{if(location.hash.startsWith('#help/'))history.replaceState(null,'','#home');showSituation('',false);});head.append(close);
+ const tiles=node('div',null,'sit-tiles');
+ for(const t of s.use){const r=resourceByTitle(t);if(!r)continue;
+  if(/\.chatgpt\.site/i.test(r.href||''))continue;
+  const a=node('a',null,'sit-tile');a.href=r.href;a.target='_blank';a.rel='noopener noreferrer';
+  a.append(node('span',resourceKind(r),'sit-tag'),node('strong',r.title),node('span',resourceWhere(r)+' ↗','sit-where'));tiles.append(a);}
+ const leads=s.call.map(d=>[d,state.people?.[d]?.lead]).filter(x=>x[1]);
+ const parts=[head,tiles];
+ if(leads.length){const [dept,p]=leads[0];const bar=node('div',null,'call-bar');const who=node('div',null,'call-who');
+  who.append(node('span','Call','call-label'),node('strong',p.name));const team=node('a',dept+' →','call-team');team.href='#departments';team.addEventListener('click',()=>renderDepartment(dept));who.append(team);
+  bar.append(who,node('span','ext. '+p.ext,'call-ext'));parts.push(bar);}
+ const also=node('p',null,'sit-also');
+ for(const [dept,p] of leads.slice(1)){also.append(node('span','Also: '),node('strong',p.name),document.createTextNode(', '+dept+', ext. '+p.ext+' · '));}
+ also.append(link('Written process in the SOP Center ↗','https://melatkins2-ops.github.io/grps-written-processes/'));parts.push(also);
+ out.replaceChildren(...parts);out.hidden=false;
  if(scroll&&out.scrollIntoView)out.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function initFrontDoor(data){
