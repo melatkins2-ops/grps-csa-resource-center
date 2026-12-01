@@ -49,17 +49,11 @@ body > header .brand{flex-shrink:0}
 #department-detail .dept-panel{scroll-margin-top:24px}
 
 /* 2026-12 redesign: front door, people, weekly pulse */
-.front{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;padding:44px 0 28px}
-.front-copy h1{font-size:clamp(40px,5vw,64px);line-height:1.04;letter-spacing:-.04em;margin:10px 0 14px;color:var(--blue)}
-.front-lede{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 22px;max-width:560px}
-.front-photo{margin:0;position:relative}.front-photo img{display:block;width:100%;height:auto;aspect-ratio:1400/856;object-fit:cover;border-radius:18px}
-.front-photo::after{content:"";position:absolute;left:-14px;bottom:-14px;width:38%;height:38%;border-left:6px solid var(--orange);border-bottom:6px solid var(--orange);border-radius:0 0 0 22px;pointer-events:none}
 .situation-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
 .situation-chips button{border:1px solid #c9d6df;background:#fff;color:var(--blue);border-radius:999px;padding:9px 16px;font-size:16px;line-height:1.3;text-align:left}
 .situation-chips button:hover{border-color:var(--blue);background:#f4f8fb}
 .situation-chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
 .situation-chips .more-chip{border-style:dashed;color:var(--muted)}
-.front .home-search{max-width:560px}
 .situation-answer{margin:4px 0 8px;padding:26px 28px 28px;border:1px solid var(--line);border-top:5px solid var(--orange);border-radius:12px;background:#fff;scroll-margin-top:20px}
 .answer-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
 .answer-head h2{font-size:26px;margin:0;color:var(--blue)}.answer-head button{border:0;background:none;color:var(--muted);font-size:15px;text-decoration:underline;text-underline-offset:4px}
@@ -77,12 +71,6 @@ body > header .brand{flex-shrink:0}
 .front-desk{font-size:16px;color:var(--muted);margin:14px 0 30px}.front-desk strong{color:var(--ink)}
 .pulse{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:44px;align-items:start;padding-top:8px}
 .pulse-main h2{margin:8px 0 6px}
-.win{background:var(--blue);color:#fff;border-radius:14px;padding:26px 26px 22px;position:sticky;top:20px}
-.win .eyebrow{color:#ffb98a}.win-metric{display:block;font-size:clamp(34px,4vw,46px);font-weight:700;line-height:1.05;margin:12px 0 8px}
-.win h3{font-size:20px;margin:0 0 8px;color:#fff}.win p{font-size:16px;line-height:1.5;color:#dbe6ef;margin:0 0 12px}.win small{display:block;font-size:13px;color:#b8cad8;margin:0 0 14px}
-.win a{color:#fff;font-size:15px;min-height:0}.win-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.22);padding-top:12px;margin-top:6px}
-.win-nav button{background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:6px 14px;font-size:15px;min-height:40px}
-.win-nav span{font-size:14px;color:#b8cad8}
 .dept-contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;align-items:start;margin:0 0 18px;padding:24px 26px;border:1px solid var(--line);border-radius:12px;background:#f6f9fb}
 .dept-contact .person{margin:0}.dept-contact .person .avatar{width:56px;height:56px;font-size:18px}.dept-contact .person{grid-template-columns:56px minmax(0,1fr)}
 .dept-contact .person small{grid-column:2;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--orange);font-weight:700}
@@ -99,8 +87,39 @@ body > header .brand{flex-shrink:0}
 .people-matches{margin:0 0 18px;padding:16px 18px;border-left:4px solid var(--orange);background:#f6f9fb}.people-matches h3{font-size:16px;margin:0 0 10px;color:var(--muted);font-weight:700}
 .people-matches .person{margin:0 0 10px}
 a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-weight:700}
-@media(max-width:950px){.front{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:26px}.front-photo{order:-1}.front-photo img{aspect-ratio:16/8;border-radius:14px}.front-photo::after{display:none}.answer-steps{grid-template-columns:minmax(0,1fr);gap:22px}.pulse{grid-template-columns:minmax(0,1fr);gap:28px}.win{position:static}.dept-contact{grid-template-columns:minmax(0,1fr);gap:18px}}
-@media(max-width:600px){.front-copy h1{font-size:38px}.front-lede{font-size:18px}.situation-chips button{font-size:15px;padding:8px 13px}.situation-answer{padding:20px 18px 22px}.answer-head h2{font-size:22px}.dept-contact{padding:18px}}
+@media(max-width:950px){.answer-steps{grid-template-columns:minmax(0,1fr);gap:22px}.dept-contact{grid-template-columns:minmax(0,1fr);gap:18px}}
+@media(max-width:600px){.situation-chips button{font-size:15px;padding:8px 13px}.situation-answer{padding:20px 18px 22px}.answer-head h2{font-size:22px}.dept-contact{padding:18px}}
+
+/* 2026-12 newsroom home */
+.newsroom{border-top:0;padding:40px 0 0}
+.masthead{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;border-bottom:4px solid var(--blue);padding-bottom:12px}
+.masthead h1{font-size:clamp(40px,5.2vw,66px);line-height:1;letter-spacing:-.04em;margin:0;color:var(--blue)}
+.masthead p{margin:0;font-size:16px;color:var(--muted)}.masthead p span{color:var(--orange);font-weight:700}
+.newsroom .updates-meta{margin:10px 0 0;font-size:14px}
+.stories{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);column-gap:48px;padding:8px 0 30px}
+.stories .update-row{grid-column:2;grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0;border-bottom:1px solid var(--line)}
+.stories .update-row:last-child{border-bottom:0}
+.stories .update-row h3{font-size:20px;line-height:1.3;margin:0}
+.stories .update-row p:not(.update-label){font-size:16px;line-height:1.5;margin:4px 0 0;color:var(--muted)}
+.stories .update-row>a{justify-self:start;font-size:16px}
+.stories .update-row.lead{grid-column:1;grid-row:1/span 6;border-bottom:0;padding:22px 0 0;align-self:start}
+.stories .update-row.lead .update-label strong::after{content:" · Lead story";color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.stories .update-row.lead h3{font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.02em;color:var(--blue);margin:4px 0 10px}
+.stories .update-row.lead p:not(.update-label){font-size:19px;line-height:1.6;color:var(--ink)}
+.stories .update-row.lead>a{font-size:18px;margin-top:8px}
+.results-band{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--blue);border-radius:14px;overflow:hidden}
+.results-band a{display:block;padding:22px 20px 20px;color:#fff;text-decoration:none;border-left:1px solid rgba(255,255,255,.16);min-height:0}
+.results-band a:first-child{border-left:0}.results-band a:hover{background:#0b4a78}
+.results-band strong{display:block;font-size:clamp(22px,2vw,27px);line-height:1.1;margin:0 0 8px}
+.results-band span{display:block;font-size:15px;line-height:1.4;color:#dbe6ef}
+.results-band small{display:block;margin-top:10px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#ffb98a}
+.results-cap{grid-column:1/-1;padding:10px 20px;font-size:13px;color:#b8cad8;border-top:1px solid rgba(255,255,255,.16)}
+.help-desk{padding:40px 0 10px}
+.help-row{display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;margin:0 0 16px}
+.help-row h2{font-size:28px;margin:0;color:var(--blue)}.help-row .home-search{flex:0 1 420px;margin:0}
+.help-desk .updates-how{margin:6px 0 30px;font-size:15px;line-height:1.5}.help-desk .front-desk{font-size:17px;margin:16px 0 8px}
+@media(max-width:950px){.stories{grid-template-columns:minmax(0,1fr)}.stories .update-row,.stories .update-row.lead{grid-column:1;grid-row:auto}.stories .update-row.lead{border-bottom:1px solid var(--line);padding-bottom:20px}.results-band{grid-template-columns:repeat(2,minmax(0,1fr))}.results-band a{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.results-band a:nth-child(-n+2){border-top:0}.results-band a:nth-child(5){grid-column:1/-1}.help-row .home-search{flex:1 1 100%}}
+@media(max-width:600px){.newsroom{padding-top:24px}.masthead h1{font-size:40px}.stories .update-row.lead h3{font-size:27px}.stories .update-row.lead p:not(.update-label){font-size:17px}.results-band a{padding:16px}.help-row h2{font-size:23px}}
 </style>
 </head>
 <body id="top">
@@ -109,27 +128,19 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#resources">Resources</a><a href="#departments">Departments</a><a href="https://melatkins2-ops.github.io/grps-written-processes/" target="_blank" rel="noopener">SOP Center ↗︎</a><a href="#leadership">Leadership</a></nav>
 </header>
 <main>
-<section class="hub-home" id="home" aria-labelledby="home-heading">
-<div class="front">
-<div class="front-copy">
-<span class="eyebrow">CSA Operating Hub</span>
-<h1 id="home-heading">How can CSA help?</h1>
-<p class="front-lede">Pick what you’re working on. You’ll get the process, the resources, and the person to call.</p>
-<div class="situation-chips" id="situation-chips" role="group" aria-label="What are you working on?"></div>
-<form class="home-search" id="home-search-form" action="#resources"><label for="home-search-input" class="sr-only">Search CSA resources and people</label><span aria-hidden="true">⌕</span><input id="home-search-input" type="search" placeholder="Search resources or people" autocomplete="off"><button type="submit" aria-label="Search">→</button></form>
-</div>
-<figure class="front-photo"><img src="./hub-photo-scholars.jpg" alt="Two GRPS scholars working together at a classroom table" width="1400" height="856"></figure>
-</div>
+<section class="home-updates newsroom" id="updates" aria-labelledby="updates-heading">
+<div class="masthead"><h1 id="updates-heading">This month in CSA</h1><p><span id="masthead-month"></span> · from the CSA Leadership Team</p></div>
+<p class="updates-meta" id="updates-meta"></p>
+<div id="update-list" class="stories"></div>
+<div class="results-band" id="results-band" aria-label="Progress to build on" hidden></div>
+</section>
+<section class="hub-home help-desk" id="home" aria-labelledby="help-heading">
+<div class="help-row"><h2 id="help-heading">Need help with something?</h2>
+<form class="home-search" id="home-search-form" action="#resources"><label for="home-search-input" class="sr-only">Search CSA resources and people</label><span aria-hidden="true">⌕</span><input id="home-search-input" type="search" placeholder="Search resources or people" autocomplete="off"><button type="submit" aria-label="Search">→</button></form></div>
+<div class="situation-chips" id="situation-chips" role="group" aria-labelledby="help-heading"></div>
 <div class="situation-answer" id="situation-answer" aria-live="polite" hidden></div>
 <p class="front-desk" id="front-desk"></p>
-</section>
-<section class="home-updates" id="updates" aria-labelledby="updates-heading">
-<div class="pulse">
-<div class="pulse-main"><span class="eyebrow">Share out · from the CSA Leadership Team</span><h2 id="updates-heading">This month in CSA</h2><p class="updates-meta" id="updates-meta"></p>
-<div id="update-list"></div>
-<p class="updates-how">Directors: tick <strong>Share out</strong> on any row of your CSA Monthly Updates file. Add an <strong>Until</strong> date to keep it up longer than this month.</p></div>
-<aside class="win" id="win" aria-labelledby="win-heading" hidden></aside>
-</div>
+<p class="updates-how">Directors: tick <strong>Share out</strong> on any row of your CSA Monthly Updates file. Add an <strong>Until</strong> date to keep it up longer than this month.</p>
 </section>
 <section class="search-area" id="resources" aria-labelledby="resources-heading" hidden>
 <h2 id="resources-heading">Find a resource</h2>
@@ -198,16 +209,13 @@ function initFrontDoor(data){
  state.situations.forEach((s,i)=>{const b=node('button',s.label);b.type='button';b.dataset.situation=s.id;b.setAttribute('aria-pressed','false');if(i>=6){b.hidden=true;b.dataset.extra='1';}b.addEventListener('click',()=>{const open=b.getAttribute('aria-pressed')==='true';if(open){history.replaceState(null,'','#home');showSituation('',false);}else{history.replaceState(null,'','#help/'+s.id);showSituation(s.id);}});wrap.append(b);});
  if(state.situations.length>6){const more=node('button','More situations ('+(state.situations.length-6)+')','more-chip');more.type='button';more.addEventListener('click',()=>{for(const b of wrap.querySelectorAll('[data-extra]'))b.hidden=false;more.hidden=true;wrap.querySelector('[data-extra]')?.focus();});wrap.append(more);}
  const fd=$('front-desk');fd.replaceChildren();if(state.office?.frontDesk){const p=state.office.frontDesk;fd.append(document.createTextNode('Not sure who to call? Start with '),node('strong',p.name),document.createTextNode(' in the CSA office, ext. '+p.ext+'.'));}
- renderWin(0);
+ renderBand();
+ const mm=$('masthead-month');if(mm)mm.textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
 }
-function renderWin(i){
- const list=state.highlights||[],box=$('win');if(!list.length){box.hidden=true;return;}
- const n=list.length,k=((i%n)+n)%n,h=list[k];state.win=k;box.replaceChildren();
- box.append(node('span','Progress to build on','eyebrow'),node('strong',h.metric,'win-metric'),node('h3',h.title),node('p',h.finding),node('small',h.label+' · '+h.period));
- if(h.href)box.append(link('View source ↗︎',h.href));
- const nav=node('div',null,'win-nav');const prev=node('button','← Previous');prev.type='button';prev.setAttribute('aria-label','Previous result');prev.addEventListener('click',()=>renderWin(state.win-1));
- const count=node('span',(k+1)+' of '+n);count.setAttribute('aria-live','polite');const next=node('button','Next →');next.type='button';next.setAttribute('aria-label','Next result');next.addEventListener('click',()=>renderWin(state.win+1));
- nav.append(prev,count,next);box.append(nav);box.hidden=false;
+function renderBand(){
+ const list=state.highlights||[],box=$('results-band');if(!list.length){box.hidden=true;return;}box.replaceChildren();
+ for(const hl of list){const a=node('a');a.href='#departments';const dept=hl.departments[0];a.addEventListener('click',()=>{renderDepartment(dept);});a.setAttribute('aria-label',hl.metric+': '+hl.title+'. Open '+dept);a.append(node('strong',hl.metric),node('span',hl.title),node('small',hl.label.split(' · ')[0]));box.append(a);}
+ box.append(node('p','Progress to build on · select a result for its source and full context.','results-cap'));box.hidden=false;
 }
 function peopleMatches(query){
  if(normalize(query).length<3)return [];const out=[];
@@ -324,6 +332,7 @@ function renderUpdates(u){
   if(item.ask){const ask=node('p',null,'update-ask');ask.append(node('strong','Ask of the team: '),node('span',item.ask));body.append(ask);}
   row.append(body);
   if(item.href)row.append(localOrExternalLink(item.cta||'Open →',item.href,''));
+  if(!list.children.length)row.classList.add('lead');
   list.append(row);
  }
 }

@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const data=JSON.parse(fs.readFileSync(new URL('./data.json',import.meta.url),'utf8'));
 class Element {
-  constructor(tag){this.tagName=tag;this.children=[];this.value='';this.textContent='';this.events={};this.attributes={};this.dataset={};this.hidden=false;}
+  constructor(tag){this.tagName=tag;this.children=[];this.value='';this.textContent='';this.events={};this.attributes={};this.dataset={};this.hidden=false;const self=this;this.classList={add(c){self.className=((self.className||'')+' '+c).trim();}};}
   getAttribute(name){return this.attributes[name];}
   querySelectorAll(){return [];}
   querySelector(){return null;}
@@ -139,6 +139,5 @@ assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Pe
 run("renderDepartment('Health Services');");
 assert.ok(run("descendants($('department-detail')).some(x=>x.className==='dept-contact')"));
 assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
-run("renderWin(0);");assert.equal(run("$('win').hidden"),false);
-assert.ok(fs.existsSync(new URL('./hub-photo-scholars.jpg',import.meta.url)));
-console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');
+run("renderBand();");assert.equal(run("$('results-band').hidden"),false);assert.equal(run("$('results-band').children.length"),data.highlights.length+1);
+console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, results band, no personal numbers.');

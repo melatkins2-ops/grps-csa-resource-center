@@ -22,7 +22,7 @@ The home page starts with "How can CSA help?" Each situation chip opens three st
 
 Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (linked in `office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; the site is public, and `verify.mjs` fails if a phone number appears. When the directory changes, update `people` in `data.json` and the embedded copy, then bump the data-request version.
 
-The blue "Progress to build on" card cycles through `highlights`. The hero photo (`hub-photo-scholars.jpg`) is one of the cover photos already approved for the MTSS planning document.
+The home page is laid out like a monthly front page: "This month in CSA" (Share out items; the first live item becomes the lead story), a navy results band built from `highlights` (each result opens its department), then "Need help with something?"
 
 ## Share out (home page updates)
 
