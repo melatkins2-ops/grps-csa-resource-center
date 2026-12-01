@@ -22,7 +22,7 @@ const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("fetch('./data.
 const context=vm.createContext({document,data,location:{hash:''},history:{replaceState(){}},window:{addEventListener(){},scrollTo(){}}});
 vm.runInContext(script+';start(data);',context);
 const run=code=>vm.runInContext(code,context);
-vm.runInContext("function descendants(n){return [n,...n.children.flatMap(descendants)];}function resourceRows(){return descendants($('resource-list')).filter(x=>x.className==='resource').length;}",context);
+vm.runInContext("function descendants(n){return [n,...n.children.flatMap(descendants)];}function resourceRows(){return descendants($('resource-list')).filter(x=>/^res-tile/.test(x.className||'')).length;}",context);
 assert.equal(data.departments.length,10);
 assert.equal(document.getElementById('department-list').children.length,10);
 assert.equal(run("state.resources.length"),data.resources.length);
@@ -133,7 +133,7 @@ assert.equal(run("$('situation-answer').hidden"),false);
 assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Matt Kaindl')"));assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Jeana McCollum')"));
 run("showSituation('',false);");assert.equal(run("$('situation-answer').hidden"),true);
 run("$('search').value='';$('department').value='';renderResources();");
-assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='resource-group').length"),new Set(data.resources.map(r=>r.department)).size);
+assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='res-group').length"),new Set(data.resources.map(r=>r.department)).size);
 run("$('search').value='Petros';renderResources();");
 assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Petros')"));
 run("renderDepartment('Health Services');");

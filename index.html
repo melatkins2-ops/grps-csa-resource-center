@@ -337,6 +337,44 @@ main{max-width:1440px}
 .hp-head h2{font-weight:700}
 .home-win strong{font-size:clamp(26px,2.4vw,32px)}
 @media(min-width:1260px) and (max-width:1420px){header nav{gap:14px;flex-wrap:nowrap}header nav a{font-size:15px;white-space:nowrap}header{gap:16px}}
+
+/* 2026-12 consistent views: page bands + resource tiles */
+.page-band{border-radius:18px;padding:30px 32px;margin:8px 0 28px;color:#fff}
+.band-navy{background:#083c63}.band-teal{background:#1f6f7f}.band-orange{background:#c4540f}.band-gold{background:#8f640b}
+.band-eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd2b0;margin:0 0 8px}
+.band-navy .band-eyebrow{color:#ffb98a}.band-orange .band-eyebrow{color:#ffe0c9}
+.page-band .band-title{font-size:clamp(30px,3.8vw,48px);line-height:1.08;letter-spacing:-.025em;font-weight:500;margin:0 0 10px;color:#fff}
+.page-band .band-lede{font-size:18px;line-height:1.5;margin:0;color:#eef3f7;max-width:780px}
+.band-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.45fr);gap:12px;margin-top:20px}
+.band-controls label{margin:0}
+.band-controls input,.band-controls select{width:100%;height:52px;border:0;border-radius:12px;padding:0 16px;font-size:17px;background:#fff;color:var(--ink)}
+.band-controls input:focus,.band-controls select:focus{outline:3px solid #ffb98a;outline-offset:2px}
+#resources.search-area{border-top:0;padding-top:0}
+#resources .result-meta{border-bottom:0;padding:0 0 10px}
+.sec-title{font-size:24px;color:var(--blue);margin:6px 0 14px}
+#resources .featured-grid{margin:0 0 36px}
+.res-group{margin:0 0 34px}
+.res-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:3px solid var(--blue);padding-bottom:8px;margin:0 0 14px}
+.res-group-head h3{font-size:22px;margin:0;color:var(--blue)}.res-group-head a{font-size:15px;font-weight:700;min-height:0;white-space:nowrap}
+.res-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.res-tile{display:flex;flex-direction:column;gap:8px;padding:15px 16px;border:1px solid #d9e3e9;border-radius:12px;text-decoration:none;color:var(--ink);background:#fff;min-height:0}
+a.res-tile:hover{border-color:var(--blue);background:#f7fafc}
+.res-tile strong{font-size:16px;line-height:1.3}
+.res-tile .res-desc{margin:0;font-size:14px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.res-tile small{margin-top:auto;font-size:13px;color:var(--muted)}
+.res-tile.is-moving{background:#f6f8fa}
+#updates .month{margin-top:0}
+.help-view .sit-list{margin-top:4px}
+#leadership.view-intro{padding-top:0}
+@media(max-width:1100px){.res-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:950px){.res-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.band-controls{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.page-band{padding:22px 18px;border-radius:14px}.page-band .band-lede{font-size:16px}.res-grid{grid-template-columns:minmax(0,1fr)}.res-group-head{flex-wrap:wrap}}
+#leadership .leadership-tabs{display:flex;flex-wrap:wrap;gap:10px;border:0;padding:0;margin:0 0 30px}
+#leadership .leadership-tabs button{border:1px solid #c9d6df;border-radius:999px;background:#fff;color:var(--blue);padding:10px 18px;font-size:15px;font-weight:700;min-height:44px;box-shadow:none}
+#leadership .leadership-tabs button:hover{border-color:var(--blue);background:#f4f8fb}
+#leadership .leadership-tabs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#leadership .leadership-tabs button[aria-pressed=true]::after,#leadership .leadership-tabs button::after{content:none}
+@media(max-width:600px){.res-tile .res-desc{display:none}.res-tile{padding:13px 14px}}
 </style>
 </head>
 <body id="top">
@@ -368,10 +406,9 @@ main{max-width:1440px}
 </section>
 <section class="home-updates newsroom" id="updates" aria-labelledby="updates-heading" hidden>
 <p class="crumb"><a href="#home">← Home</a></p>
+<div class="page-band band-teal"><span class="band-eyebrow"><span id="masthead-month"></span> · Share out</span><h2 id="updates-heading" class="band-title">This month across CSA</h2><p class="band-lede">What every department is sharing with the CSA Leadership Team.</p></div>
 <div class="month">
 <div class="month-main">
-<p class="month-eyebrow"><span id="masthead-month"></span> · Share out</p>
-<h2 id="updates-heading" class="view-title">This month across CSA</h2>
 <p class="updates-meta sr-only" id="updates-meta"></p>
 <div id="update-list" class="headlines"></div>
 </div>
@@ -380,27 +417,25 @@ main{max-width:1440px}
 </section>
 <section class="help-view" id="help" aria-labelledby="help-heading" hidden>
 <p class="crumb"><a href="#home">← Home</a></p>
-<span class="eyebrow">Who to call</span>
-<h2 id="help-heading" class="view-title">Common situations, and the right person</h2>
+<div class="page-band band-orange"><span class="band-eyebrow">Who to call</span><h2 id="help-heading" class="band-title">Common situations, and the right person</h2><p class="band-lede">Pick a situation to see three resources and the person to call.</p></div>
 <div class="sit-list" id="situation-chips" role="list" aria-labelledby="help-heading"></div>
 <div class="situation-answer" id="situation-answer" aria-live="polite" hidden></div>
 <p class="front-desk" id="help-desk"></p>
 </section>
 <section class="search-area" id="resources" aria-labelledby="resources-heading" hidden>
-<p class="crumb"><a href="#home">← Home</a></p><h2 id="resources-heading" class="view-title">Resources</h2><div class="featured-grid" id="featured-list" aria-label="Featured resources"></div>
-<div class="search-controls">
-<label for="search">Search by resource, program, or topic<input id="search" type="search" placeholder="Attendance, Title I, mental health…" autocomplete="off"></label>
-<label for="department">Department<select id="department"><option value="">All departments</option></select></label>
-</div>
+<p class="crumb"><a href="#home">← Home</a></p><div class="page-band band-gold"><span class="band-eyebrow">Resources</span><h2 id="resources-heading" class="band-title">Guides, forms, reports, and tools</h2><p class="band-lede">Everything from all ten departments, in one place.</p><div class="search-controls band-controls">
+<label for="search"><span class="sr-only">Search by resource, program, or topic</span><input id="search" type="search" placeholder="Search resources or people" autocomplete="off"></label>
+<label for="department"><span class="sr-only">Department</span><select id="department"><option value="">All departments</option></select></label>
+</div></div><h3 class="sec-title" id="featured-title">Featured</h3><div class="featured-grid" id="featured-list" aria-label="Featured resources"></div>
 <div class="result-meta"><p id="result-count" role="status" aria-live="polite">Loading resources…</p><button class="reset" id="reset">Clear search &amp; filters</button></div>
 <div id="resource-list"></div><div id="load-error" hidden>Resources are temporarily unavailable. Please refresh this page.</div>
 </section>
 <section id="departments" aria-labelledby="departments-heading" hidden>
-<div id="dept-index"><p class="crumb"><a href="#home">← Home</a></p><span class="eyebrow">Meet the departments</span><h2 id="departments-heading" class="view-title">Ten departments. Here’s what each one does.</h2><p class="view-lede">Open any department to see what they do, what they need from you, and where their work touches yours.</p><div class="dept-grid" id="dept-grid"></div></div>
+<div id="dept-index"><p class="crumb"><a href="#home">← Home</a></p><div class="page-band band-navy"><span class="band-eyebrow">Meet the departments</span><h2 id="departments-heading" class="band-title">Ten departments. Here’s what each one does.</h2><p class="band-lede">Open any department to see what they do, what they need from you, and where their work touches yours.</p></div><div class="dept-grid" id="dept-grid"></div></div>
 <div id="dept-view" hidden><div class="dept-nav-top"><a href="#departments">← All departments</a><span id="dept-pos"></span><label class="sr-only" for="department-list">Jump to a department</label><select id="department-list"></select></div><article id="department-detail" aria-live="polite"></article></div>
 </section>
 <section id="leadership" class="view-intro" hidden>
-<span class="eyebrow">CSA Leadership Team</span><h2>Leadership</h2><p>Keep scholars at the center. Know the work. Lead together. Follow through.</p>
+<p class="crumb"><a href="#home">← Home</a></p><div class="page-band band-navy band-lead"><span class="band-eyebrow">CSA Leadership Team</span><h2 class="band-title">Leadership</h2><p class="band-lede">Keep scholars at the center. Know the work. Lead together. Follow through.</p></div>
 <nav class="leadership-tabs" aria-label="Leadership topics"><button type="button" data-leadership="expectations" aria-pressed="true">Leadership expectations</button><button type="button" data-leadership="priorities" aria-pressed="false">Priorities &amp; follow-through</button><button type="button" data-leadership="spotlights" aria-pressed="false">Department spotlights</button><button type="button" data-leadership="presentations" aria-pressed="false">Leading the GRPS Way</button><button type="button" data-leadership="cases" aria-pressed="false">Case library</button><button type="button" data-leadership="facilitation" aria-pressed="false">Facilitator guide</button></nav>
 <section id="lead-expectations" class="lead-panel"><h3>How we lead in CSA</h3><p>Each of us leads a department. Together, we are responsible for how CSA supports scholars, families, and schools. These expectations should show up in our decisions, our relationships, and our follow-through.</p><p class="leadership-document-link"><a href="https://docs.google.com/document/d/19f7PhMNxvRPAW2RRJ7R_WpD8S3mBf2vC/edit" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:14px 18px;border:2px solid #24536c;border-radius:8px;font-weight:700;font-size:1.05rem;color:#123c54;background:#f4f8f6;text-decoration:underline;">Open CSA Leadership Operating Expectations &amp; Reminders (2026–27) ↗</a><br><small style="display:block;margin-top:8px;">Seven-page Word guide · leadership responsibilities, approvals, deadlines, communication, and follow-through</small></p><div id="expectation-list"></div></section>
 <section id="lead-priorities" class="lead-panel" hidden><h3>The work that needs our attention</h3><p id="priority-date"></p><p>Use these priorities to prepare for our conversations and connect department work. Bring the progress, the questions, and the help you need.</p><div class="tracker-strip" id="leadership-tracker"><div class="tracker-copy"><h4>Leadership Team tracker</h4><p>Priority status, decisions, owners, and due dates live in one shared sheet. Open the overview at the start of each Leadership Team meeting, and log decisions and actions as we make them.</p></div><ul class="tracker-links"><li><a href="https://docs.google.com/spreadsheets/d/1OUgjPZxg6O0rn3DfpxODFT_V5lcU6RSLXyYdSsTHywU/edit#gid=0" target="_blank" rel="noopener noreferrer">Open this month’s overview&nbsp;↗︎</a></li><li><a href="https://docs.google.com/spreadsheets/d/1OUgjPZxg6O0rn3DfpxODFT_V5lcU6RSLXyYdSsTHywU/edit#gid=2" target="_blank" rel="noopener noreferrer">Log a decision or action&nbsp;↗︎</a></li><li><a href="https://docs.google.com/spreadsheets/d/1OUgjPZxg6O0rn3DfpxODFT_V5lcU6RSLXyYdSsTHywU/edit#gid=1" target="_blank" rel="noopener noreferrer">Update a priority&nbsp;↗︎</a></li><li><a href="https://docs.google.com/spreadsheets/d/1OUgjPZxg6O0rn3DfpxODFT_V5lcU6RSLXyYdSsTHywU/edit#gid=3" target="_blank" rel="noopener noreferrer">Review your department’s resources&nbsp;↗︎</a></li></ul><small>Opens in Google Sheets with your GRPS account. Do not enter scholar names or family details.</small></div><div id="priority-list"></div></section>
@@ -547,14 +582,14 @@ function renderResources(){
  $('result-count').textContent=results.length+' resource'+(results.length===1?'':'s')+(department?' · '+department:'');
  const fragment=document.createDocumentFragment();
  const ppl=peopleMatches(query);if(ppl.length){const box=node('div',null,'people-matches');box.append(node('h3','People'));ppl.forEach(([p,d],i)=>box.append(personNode(p,d,i)));fragment.append(box);}
- const rowFor=r=>{
-  const row=node('article',null,'resource'),body=node('div'),action=node('div',null,'action');
-  body.append(node('span',r.department,'department'),node('h3',r.title),node('p',r.description));
-  action.append(link('Open resource ↗︎',r.href));
-  action.append(node('small',((r.href||'').includes('.chatgpt.site')?'Moving to Google Drive':r.restricted?accessNote(r):r.status)+reviewNote(r)));
-  row.append(body,action);return row;};
- if(!query&&!department){const list=node('div',null,'resource-groups');for(const name of [...new Set(results.map(r=>r.department))]){const items=results.filter(r=>r.department===name);const g=node('details',null,'resource-group');g.open=true;const s=node('summary');s.append(node('span',name),node('small',items.length+' resource'+(items.length===1?'':'s')));g.append(s);for(const r of items)g.append(rowFor(r));list.append(g);}fragment.append(list);}
- else{const list=node('div');for(const r of results)list.append(rowFor(r));fragment.append(list);}
+ const rowFor=(r,showDept)=>{
+  const moving=(r.href||'').includes('.chatgpt.site');
+  const row=moving?node('div',null,'res-tile is-moving'):extLink(r,'res-tile');row.dataset.resource='1';
+  row.append(kindTag(r),node('strong',r.title),node('p',r.description,'res-desc'));
+  row.append(node('small',(showDept?r.department+' · ':'')+(moving?'Moving to Google Drive':resourceWhere(r)+' ↗')));return row;};
+ const filtering=!!(query||department);const ft=$('featured-title'),fl=$('featured-list');if(ft)ft.hidden=filtering;if(fl)fl.hidden=filtering;
+ if(!query){const list=node('div',null,'resource-groups');for(const name of [...new Set(results.map(r=>r.department))]){const items=results.filter(r=>r.department===name);const g=node('section',null,'res-group');const hd=node('div',null,'res-group-head');hd.append(node('h3',name));const more=node('a',items.length+' · Department page →');more.href=deptHref(name);hd.append(more);g.append(hd);const grid=node('div',null,'res-grid');for(const r of items)grid.append(rowFor(r,false));g.append(grid);list.append(g);}fragment.append(list);}
+ else{const grid=node('div',null,'res-grid');for(const r of results)grid.append(rowFor(r,true));fragment.append(grid);}
  if(!results.length&&!ppl.length)fragment.append(node('p','No matching resource. Try fewer words or clear the department filter.','empty'));
  $('resource-list').replaceChildren(fragment);
 }
