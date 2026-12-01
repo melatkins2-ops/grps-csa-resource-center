@@ -295,6 +295,48 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 #department-detail .snap-band .snap-purpose{color:#dbe7f0}#department-detail .snap-band .snap-pos{color:#ffb98a}
 #department-detail .snap-cols .know-col h4{font-size:13px;line-height:1.3;display:block;padding:0;border:0}#department-detail .snap-cols .know-col h4::before{content:none}
 #department-detail .snap-block h4{display:block;padding:0;border:0;font-size:22px}#department-detail .snap-block h4::before{content:none}
+
+/* 2026-12 home: department mosaic, previews, full footer */
+header{padding-left:max(5vw,calc((100vw - 1440px)/2 + 5vw));padding-right:max(5vw,calc((100vw - 1440px)/2 + 5vw))}
+.front-door{max-width:none;padding:48px 0 30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;margin:0 0 34px}
+.hero-copy .home-search{margin:0}
+.front-door h1{font-size:clamp(42px,5vw,70px);line-height:1;margin:10px 0 14px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mtile{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;min-height:104px;padding:12px 13px;border-radius:14px;color:#fff;text-decoration:none;transition:transform .12s ease,filter .12s ease;min-width:0}
+.mtile:hover{transform:translateY(-3px);filter:brightness(1.08)}.mtile:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.mtile strong{font-size:15px;line-height:1.2;overflow-wrap:anywhere}.mtile span{font-size:12px;opacity:.85}
+.mtile.wide{grid-column:span 2}
+.m-n{background:#083c63}.m-o{background:#c4540f}.m-t{background:#1f6f7f}.m-g{background:#9a6c0c}
+.doors{margin:0 0 40px}.door{min-height:150px}
+.home-preview{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:40px;align-items:start;border-top:1px solid var(--line);padding-top:32px}
+.hp-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 0 6px}
+.hp-head h2{font-size:26px;margin:0;color:var(--blue)}.hp-head a{font-weight:700;font-size:16px;min-height:0}
+#home-headlines .update-row{display:block;padding:14px 0;border-top:1px solid var(--line)}
+#home-headlines .update-label{margin:0 0 2px;font-size:13px}
+#home-headlines h3{font-size:20px;line-height:1.3;margin:0}#home-headlines .update-row.lead h3{font-size:24px}
+#home-headlines h3 a{text-decoration:none;color:var(--ink);min-height:0;white-space:normal;font-weight:inherit}#home-headlines h3 a::after{content:" →";color:var(--orange)}
+#home-headlines h3 a:hover{color:var(--blue);text-decoration:underline}
+.hp-side{display:flex;flex-direction:column;gap:14px}
+.hp-side .spotlight{flex-direction:column;align-items:flex-start;gap:6px;border-left-width:6px}.hp-side .sp-more{margin-left:0}.hp-side .sp-need{flex:none}
+.home-win{display:block;background:var(--blue);color:#fff;border-radius:14px;padding:20px 22px;text-decoration:none;min-height:0}
+.home-win:hover{background:#0b4a78}.home-win .eyebrow{color:#ffb98a}
+.home-win strong{display:block;font-size:38px;line-height:1.05;margin:8px 0 6px}.home-win p{margin:0 0 8px;font-size:16px;color:#dbe6ef}.home-win small{font-size:14px;font-weight:700;color:#fff}
+footer.site-footer{background:var(--blue);color:#d6e3ec;border-top:0;margin-top:40px;padding:40px max(5vw,calc((100vw - 1440px)/2 + 5vw)) 30px;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:0 0 28px}
+.site-footer h2{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#ffb98a;margin:0 0 10px}
+.site-footer p{margin:0 0 8px;line-height:1.55;color:#d6e3ec}.site-footer strong{color:#fff}
+.site-footer ul{list-style:none;margin:0;padding:0}.site-footer li{margin:0 0 6px}
+.site-footer a{color:#fff;min-height:0}.site-footer .footer-note{display:block;font-size:14px;color:#b8cad8;margin-top:10px}
+.foot-base{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:16px;font-size:14px;color:#b8cad8}
+.site-footer .to-top{margin:0;color:#fff}
+@media(max-width:1050px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:950px){.home-preview{grid-template-columns:minmax(0,1fr);gap:26px}.foot-grid{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:600px){.front-door{padding-top:28px}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mtile{min-height:78px;padding:10px}.mtile strong{font-size:14px}.mtile.wide{grid-column:span 1}.door{min-height:0}.hp-head h2{font-size:22px}#home-headlines .update-row.lead h3{font-size:21px}}
+main{max-width:1440px}
+.hp-head h2{font-weight:700}
+.home-win strong{font-size:clamp(26px,2.4vw,32px)}
+@media(min-width:1260px) and (max-width:1420px){header nav{gap:14px;flex-wrap:nowrap}header nav a{font-size:15px;white-space:nowrap}header{gap:16px}}
 </style>
 </head>
 <body id="top">
@@ -304,18 +346,25 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 </header>
 <main>
 <section class="front-door" id="home" aria-labelledby="home-heading">
+<div class="hero-grid">
+<div class="hero-copy">
 <span class="eyebrow">CSA Leadership Team</span>
-<h1 id="home-heading">Ten departments. One team.</h1>
+<h1 id="home-heading">Ten departments.<br>One team.</h1>
 <p class="front-lede">Know each other’s work, and bring each other in sooner.</p>
 <form class="home-search" id="home-search-form" action="#resources"><label for="home-search-input" class="sr-only">Search CSA people, programs, and resources</label><span aria-hidden="true">⌕</span><input id="home-search-input" type="search" placeholder="Search people or resources" autocomplete="off"><button type="submit" aria-label="Search">→</button></form>
+</div>
+<div class="mosaic" id="mosaic" role="list" aria-label="The ten CSA departments"></div>
+</div>
 <div class="doors" role="navigation" aria-label="Hub sections">
 <a class="door door-dept" href="#departments"><strong>Meet the departments</strong><span>What each team does, needs, and touches</span><em id="door-dept-count">10 departments →</em></a>
 <a class="door door-month" href="#month"><strong>This month across CSA</strong><span>Share out from every department</span><em id="door-month-count">Open →</em></a>
 <a class="door door-help" href="#help"><strong>Who to call</strong><span>Common situations and the right person</span><em id="door-help-count">Open →</em></a>
 <a class="door door-res" href="#resources"><strong>Resources</strong><span>Guides, forms, reports, and tools</span><em id="door-res-count">Open →</em></a>
 </div>
-<a class="spotlight" id="spotlight" href="#departments" hidden></a>
-<p class="front-desk" id="front-desk"></p>
+<div class="home-preview">
+<div class="hp-month"><div class="hp-head"><h2>This month across CSA</h2><a href="#month">All updates →</a></div><div class="headlines" id="home-headlines"></div></div>
+<div class="hp-side"><a class="spotlight" id="spotlight" href="#departments" hidden></a><a class="home-win" id="home-win" href="#departments" hidden></a></div>
+</div>
 </section>
 <section class="home-updates newsroom" id="updates" aria-labelledby="updates-heading" hidden>
 <p class="crumb"><a href="#home">← Home</a></p>
@@ -362,7 +411,11 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 </section>
 </main>
 <a class="home" href="#home">Home ↑</a>
-<footer>Grand Rapids Public Schools · Community &amp; Student Affairs<br>For the CSA Leadership Team and CSA staff. Some documents require your GRPS Google account or existing file access.<br><span class="footer-note">Directors: tick <strong>Share out</strong> in your CSA Monthly Updates file to add an item here. Add an <strong>Until</strong> date to keep it up longer.</span><a class="to-top" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">Back to top ↑</a></footer>
+<footer class="site-footer"><div class="foot-grid">
+<div><h2>CSA office</h2><p id="front-desk">Not sure who to call? Start with the CSA office.</p></div>
+<div><h2>Quick links</h2><ul><li><a href="https://melatkins2-ops.github.io/grps-written-processes/" target="_blank" rel="noopener noreferrer">SOP Center ↗</a></li><li><a href="https://docs.google.com/document/d/1yU7lInOq8JKsetnH3en2VTHZv4jrp9QneM9I6iAyQZY/edit" target="_blank" rel="noopener noreferrer">CSA staff directory ↗</a></li><li><a href="#leadership">Leadership</a></li><li><a href="#help">Who to call</a></li></ul></div>
+<div><h2>For the CSA Leadership Team</h2><p>Some documents require your GRPS Google account or existing file access.</p><p class="footer-note">Directors: tick <strong>Share out</strong> in your CSA Monthly Updates file to add an item here. Add an <strong>Until</strong> date to keep it up longer.</p></div>
+</div><div class="foot-base"><span>Grand Rapids Public Schools · Community &amp; Student Affairs</span><a class="to-top" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">Back to top ↑</a></div></footer>
 <script>
 'use strict';
 const state={resources:[],departments:[],department:''};
@@ -448,6 +501,16 @@ function showSituation(id,scroll=true){
  const row=document.querySelector('#situation-chips button[data-situation="'+id+'"]');if(row&&row.after)row.after(out);
  if(scroll&&out.scrollIntoView)out.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
+const MOSAIC_TONES=['n','o','t','g','t','g','n','o','o','n'];
+function renderMosaic(){const box=$('mosaic');if(!box)return;box.replaceChildren();
+ state.departments.forEach((d,i)=>{const a=node('a',null,'mtile m-'+MOSAIC_TONES[i%10]+(i>=8?' wide':''));a.href=deptHref(d.name);a.setAttribute('role','listitem');
+  const lead=state.people?.[d.name]?.lead;a.append(node('strong',d.name));if(lead)a.append(node('span',lead.name));box.append(a);});}
+function renderHomeHeadlines(items){const box=$('home-headlines');if(!box)return;box.replaceChildren();
+ items.slice(0,3).forEach((item,i)=>{const row=node('article',null,'update-row'+(i?'':' lead'));const label=node('p',null,'update-label');label.append(node('strong',item.department));row.append(label);
+  const h3=node('h3');if(item.href)h3.append(localOrExternalLink(item.title,item.href,''));else h3.textContent=item.title;row.append(h3);box.append(row);});}
+function renderHomeWin(){const box=$('home-win');const list=state.highlights||[];if(!box||!list.length)return;
+ const hl=list[weekNumber(new Date())%list.length],dept=hl.departments[0];box.replaceChildren();box.href=deptHref(dept);
+ box.append(node('span','Progress to build on','eyebrow'),node('strong',hl.metric),node('p',hl.title),node('small',dept+' →'));box.hidden=false;}
 function renderDoorCounts(){const set=(id,t)=>{const e=$(id);if(e)e.textContent=t;};
  set('door-dept-count',state.departments.length+' departments →');set('door-help-count',(state.situations||[]).length+' situations →');set('door-res-count',state.resources.length+' resources →');}
 function initFrontDoor(data){
@@ -536,7 +599,7 @@ function start(data){
  for(const d of data.departments){const option=node('option',d.name);option.value=d.name;$('department-list').append(option);}$('department-list').addEventListener('change',()=>{location.hash=deptHref($('department-list').value);});
  $('search').addEventListener('input',renderResources);$('department').addEventListener('change',renderResources);
  $('reset').addEventListener('click',()=>{$('search').value='';$('department').value='';renderResources();$('search').focus();});
- initLeadership(data.leadership);renderResources();renderDeptIndex();renderWeekSpotlight();renderDoorCounts();showView();
+ initLeadership(data.leadership);renderResources();renderDeptIndex();renderWeekSpotlight();renderDoorCounts();renderMosaic();renderHomeWin();showView();
 }
 const leadTabs=['expectations','priorities','spotlights','presentations','cases','facilitation'];
 function showLeadership(tab){
@@ -575,7 +638,7 @@ function renderUpdates(u){
  const today=new Date(),iso=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
  const live=x=>!x.until||x.until>=iso;
  const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
- const shared=(u.items||[]).filter(live),pinned=(u.pinned||[]).filter(live),list=$('update-list');{const e=$('door-month-count');const n=shared.length+pinned.length;if(e)e.textContent=n+' update'+(n===1?'':'s')+' →';}
+ const shared=(u.items||[]).filter(live),pinned=(u.pinned||[]).filter(live),list=$('update-list');renderHomeHeadlines([...shared,...pinned]);{const e=$('door-month-count');const n=shared.length+pinned.length;if(e)e.textContent=n+' update'+(n===1?'':'s')+' →';}
  list.replaceChildren();
  $('updates-meta').textContent=u.updated?`Updated ${fmt(u.updated)} from the ${u.month||''} monthly updates.`:'';
  if(!shared.length)$('updates-meta').textContent=(u.updated?`Updated ${fmt(u.updated)}. `:'')+'New Share out items from directors appear here after review.';

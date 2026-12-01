@@ -18,7 +18,7 @@ Resource entries in `data.json` accept optional `owner` and `reviewed` (YYYY-MM-
 
 ## Front door and views
 
-The main audience is the CSA Leadership Team, and the goal is knowing each other's work. The home page is a short front door: "Ten departments. One team.", search, four doors (Meet the departments, This month across CSA, Who to call, Resources), and a weekly department spotlight that rotates through all ten departments by ISO week and shows what that department needs from everyone else.
+The main audience is the CSA Leadership Team, and the goal is knowing each other's work. The home page has "Ten departments. One team." with search beside a mosaic of the ten departments (each tile opens that department), then four doors (Meet the departments, This month across CSA, Who to call, Resources), a preview of this month's headlines, and a weekly department spotlight that rotates through all ten departments by ISO week and shows what that department needs from everyone else.
 
 Views use the URL hash: `#departments` (all ten as tiles), `#departments/<slug>` (one department), `#month`, `#help` and `#help/<situation-id>`, `#resources`, `#leadership/...`.
 
