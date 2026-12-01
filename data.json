@@ -509,7 +509,8 @@
       "description": "As of October 2026, schools no longer issue work permits. Minors under 18 apply through the State of Michigan portal with MiLogin.",
       "status": "External reference",
       "href": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/youth-employment-standards-act-yesa/yepp",
-      "restricted": false
+      "restricted": false,
+      "kind": "Application"
     },
     {
       "title": "Golden Age Pass Application",

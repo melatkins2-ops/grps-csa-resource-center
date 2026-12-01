@@ -114,7 +114,7 @@ for(const d of data.departments){
  assert.equal(run("$('department-detail').children[0].children[0].children[1].textContent"),d.name);
  assert.equal(run("descendants($('department-detail')).filter(x=>/^know-col /.test(x.className||'')).length"),3);
  const count=data.resources.filter(r=>r.department===d.name).length;
- assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='snap-tile').length"),data.resources.filter(r=>r.department===d.name&&!/chatgpt\.site/.test(r.href)).length);
+ assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='res-item').length"),data.resources.filter(r=>r.department===d.name).length);
  assert.equal(run("descendants($('department-detail')).filter(x=>/department-highlight/.test(x.className||'')).length"),data.highlights.filter(h=>h.departments.includes(d.name)).length);
 }
 assert.ok(html.includes('<select id="department-list">'));
