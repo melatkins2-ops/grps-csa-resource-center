@@ -404,7 +404,9 @@
       "description": "Find the counselor assigned to each GRPS building this school year.",
       "status": "Current district resource",
       "href": "https://drive.google.com/file/d/1-S9_hhIGws8IxT8cyhAJ-jKIkkhVnL3n/view?usp=drivesdk",
-      "restricted": true
+      "restricted": true,
+      "featured": 3,
+      "kind": "Directory"
     },
     {
       "title": "Counseling Processes and Procedures Guide",
@@ -476,7 +478,9 @@
       "description": "Request an appointment at a Cherry Health School-Based Health Center located at a GRPS school.",
       "status": "Current district resource",
       "href": "https://grps.org/departments/health-services/health-app/",
-      "restricted": false
+      "restricted": false,
+      "featured": 8,
+      "kind": "Request"
     },
     {
       "title": "Medication and Treatment Consent Form",
@@ -484,7 +488,9 @@
       "description": "Complete the required provider and caregiver authorization when medication or treatment must be provided during the school day.",
       "status": "Current district resource",
       "href": "https://grps-cdn.fxbrt.com/downloads/health_services/medconsent.pdf",
-      "restricted": false
+      "restricted": false,
+      "featured": 2,
+      "kind": "Form"
     },
     {
       "title": "Medication Self-Administration Consent Form",
@@ -524,7 +530,9 @@
       "description": "Find GRPS SEL practices, curriculum connections, and implementation support by audience, setting, and need.",
       "status": "Working GRPS tool",
       "href": "https://melatkins2-ops.github.io/grps-sel-resource-hub/",
-      "restricted": false
+      "restricted": false,
+      "featured": 4,
+      "kind": "GRPS tool"
     },
     {
       "title": "PBIS+ 2026–27 Resource Folder",
@@ -540,7 +548,9 @@
       "description": "Use the current-year guide to strengthen prevention, teaching, acknowledgement, and implementation.",
       "status": "Current district resource",
       "href": "https://drive.google.com/file/d/1CD4OfB65T6JkM2S205IBBAYI9V-D-AYX/view?usp=drivesdk",
-      "restricted": true
+      "restricted": true,
+      "featured": 6,
+      "kind": "Guide"
     },
     {
       "title": "Alternatives to Suspension",
@@ -572,7 +582,9 @@
       "description": "Connect SEL and mental health with academics, attendance, and behavior/PBIS decision-making.",
       "status": "Working GRPS tool",
       "href": "https://melatkins2-ops.github.io/grps-mtss-field-manual-review/",
-      "restricted": false
+      "restricted": false,
+      "featured": 7,
+      "kind": "GRPS tool"
     },
     {
       "title": "Kent ISD MTSS Tier One",
@@ -604,7 +616,9 @@
       "description": "Use the district playbook for attendance strategy, roles, routines, tools, staff learning, barrier response, progress monitoring, and implementation guidance.",
       "status": "Official GRPS PDF · May 22, 2026",
       "href": "https://grps.org/downloads/css/sflt5_playbook-5.22.26.pdf",
-      "restricted": false
+      "restricted": false,
+      "featured": 1,
+      "kind": "Playbook"
     },
     {
       "title": "Strive for 5 Attendance Toolkit",
@@ -789,7 +803,9 @@
       "status": "2025–26 report",
       "href": "https://melatkins2-ops.github.io/grps-csa-resource-center/grps-chronic-absenteeism-2025-26.pdf",
       "restricted": false,
-      "report": true
+      "report": true,
+      "featured": 5,
+      "kind": "Report"
     },
     {
       "title": "PBIS+ Installation Update — Tiered Fidelity Inventory",
@@ -1471,6 +1487,10 @@
           "title": "Technical Assistant",
           "ext": "3512"
         }
+      ],
+      "top": [
+        "GRPS Team Workspace",
+        "MI School Data"
       ]
     },
     "Behavioral Health": {
@@ -1485,6 +1505,10 @@
           "title": "Behavioral Health Manager",
           "ext": "4242"
         }
+      ],
+      "top": [
+        "GRPS School-Based Mental Health Services",
+        "Suicide Prevention One-Pagers"
       ]
     },
     "Counseling": {
@@ -1493,7 +1517,11 @@
         "title": "Director of Counseling",
         "ext": "2036"
       },
-      "team": []
+      "team": [],
+      "top": [
+        "School Counselor Directory 2026–27",
+        "Counseling Processes and Procedures Guide"
+      ]
     },
     "Community & Student Services": {
       "lead": {
@@ -1537,6 +1565,10 @@
           "title": "Coordinator of Special Programs",
           "ext": "3673"
         }
+      ],
+      "top": [
+        "GRPS Enrollment Support",
+        "Immigration & Family Preparedness Resources"
       ]
     },
     "Health Services": {
@@ -1556,6 +1588,10 @@
           "title": "Administrative Assistant",
           "ext": "1773"
         }
+      ],
+      "top": [
+        "Medication and Treatment Consent Form",
+        "School-Based Health Center Appointment Request"
       ]
     },
     "Extended Learning": {
@@ -1585,6 +1621,10 @@
           "title": "Administrative Assistant",
           "ext": "2165"
         }
+      ],
+      "top": [
+        "Extended Day Operations Hub",
+        "GRPS Extended Learning"
       ]
     },
     "Social Emotional Learning": {
@@ -1609,18 +1649,22 @@
           "title": "SEL Consultant",
           "ext": "6671"
         }
+      ],
+      "top": [
+        "GRPS SEL Resource Hub",
+        "MTSS Field Manual"
       ]
     },
     "State & Federal Programs": {
       "lead": {
         "name": "Loretta English",
-        "title": "Director of State & Federal Programs",
+        "title": "Director of State & Federal Programs · Oversees Family Support Specialists",
         "ext": "7774"
       },
       "team": [
         {
           "name": "Jeana McCollum",
-          "title": "Attendance Outreach Liaison",
+          "title": "Attendance Outreach Liaison · Oversees Family Support Specialists",
           "ext": "7012"
         },
         {
@@ -1629,10 +1673,14 @@
           "ext": "3276"
         },
         {
-          "name": "Matthew Kaindl",
-          "title": "Title I Instructional Facilitator",
+          "name": "Matt Kaindl",
+          "title": "Title I Instructional Facilitator · Attendance lead",
           "ext": "4995"
         }
+      ],
+      "top": [
+        "Title I NOW",
+        "Strive for Less Than 5 Playbook"
       ]
     },
     "Summer School": {
@@ -1641,7 +1689,11 @@
         "title": "Summer School Project Specialist",
         "ext": "2164"
       },
-      "team": []
+      "team": [],
+      "top": [
+        "Ignite: Summer Learning at GRPS",
+        "Ignite Summer Program Evaluation - 2025"
+      ]
     },
     "Family & Community Engagement": {
       "lead": {
@@ -1660,6 +1712,10 @@
           "title": "Family and Community Engagement Coordinator",
           "ext": "6025"
         }
+      ],
+      "top": [
+        "GRPS Parent University Family Hub",
+        "Parent Action Leaders (PALs) Hub"
       ]
     }
   },
@@ -1687,8 +1743,27 @@
         "Chronic Absenteeism: End of Year Report — 2025–26"
       ],
       "call": [
-        "State & Federal Programs",
-        "Community & Student Services"
+        "State & Federal Programs"
+      ],
+      "contacts": [
+        {
+          "name": "Matt Kaindl",
+          "role": "Attendance lead",
+          "ext": "4995",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Loretta English",
+          "role": "Family Support Specialists",
+          "ext": "7774",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Jeana McCollum",
+          "role": "Family Support Specialists",
+          "ext": "7012",
+          "dept": "State & Federal Programs"
+        }
       ]
     },
     {
@@ -1725,6 +1800,26 @@
       ],
       "call": [
         "Community & Student Services"
+      ],
+      "contacts": [
+        {
+          "name": "Natasha Neal",
+          "role": "Community & Student Services",
+          "ext": "6577",
+          "dept": "Community & Student Services"
+        },
+        {
+          "name": "Loretta English",
+          "role": "Family Support Specialists",
+          "ext": "7774",
+          "dept": "State & Federal Programs"
+        },
+        {
+          "name": "Jeana McCollum",
+          "role": "Family Support Specialists",
+          "ext": "7012",
+          "dept": "State & Federal Programs"
+        }
       ]
     },
     {
