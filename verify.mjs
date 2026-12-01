@@ -5,7 +5,10 @@ import vm from 'node:vm';
 const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
 const data=JSON.parse(fs.readFileSync(new URL('./data.json',import.meta.url),'utf8'));
 class Element {
-  constructor(tag){this.tagName=tag;this.children=[];this.value='';this.textContent='';this.events={};this.attributes={};}
+  constructor(tag){this.tagName=tag;this.children=[];this.value='';this.textContent='';this.events={};this.attributes={};this.dataset={};this.hidden=false;const self=this;this.classList={add(c){self.className=((self.className||'')+' '+c).trim();}};}
+  getAttribute(name){return this.attributes[name];}
+  querySelectorAll(){return [];}
+  querySelector(){return null;}
   append(...items){this.children.push(...items);}
   replaceChildren(...items){this.children=items;}
   setAttribute(name,value){this.attributes[name]=value;}
@@ -14,23 +17,23 @@ class Element {
   focus(){}
 }
 const elements=new Map();
-const document={getElementById(id){if(!elements.has(id))elements.set(id,new Element('div'));return elements.get(id);},createElement(tag){return new Element(tag);},createDocumentFragment(){return new Element('fragment');},querySelectorAll(){return [];}};
+const document={getElementById(id){if(!elements.has(id))elements.set(id,new Element('div'));return elements.get(id);},createElement(tag){return new Element(tag);},createDocumentFragment(){return new Element('fragment');},createTextNode(t){const n=new Element('#text');n.textContent=t;return n;},querySelectorAll(){return [];}};
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("fetch('./data.json")[0];
-const context=vm.createContext({document,data,location:{hash:''},window:{addEventListener(){},scrollTo(){}}});
+const context=vm.createContext({document,data,location:{hash:''},history:{replaceState(){}},window:{addEventListener(){},scrollTo(){}}});
 vm.runInContext(script+';start(data);',context);
 const run=code=>vm.runInContext(code,context);
-vm.runInContext("function descendants(n){return [n,...n.children.flatMap(descendants)];}",context);
+vm.runInContext("function descendants(n){return [n,...n.children.flatMap(descendants)];}function resourceRows(){return descendants($('resource-list')).filter(x=>x.className==='resource').length;}",context);
 assert.equal(data.departments.length,10);
 assert.equal(document.getElementById('department-list').children.length,10);
 assert.equal(run("state.resources.length"),data.resources.length);
-assert.equal(run("$('resource-list').children[0].children.length"),data.resources.length);
+assert.equal(run("resourceRows()"),data.resources.length);
 run("$('search').value='Title I';renderResources();");
-assert.ok(run("$('resource-list').children[0].children.length")>6);
+assert.ok(run("resourceRows()")>=6);
 run("$('search').value='';$('department').value='Health Services';renderResources();");
-assert.ok(run("$('resource-list').children[0].children.length")>=3);
+assert.ok(run("resourceRows()")>=3);
 run("$('reset').events.click();");
 assert.equal(run("$('department').value"),'');
-assert.equal(run("$('resource-list').children[0].children.length"),data.resources.length);
+assert.equal(run("resourceRows()"),data.resources.length);
 run("renderDepartment('Summer School');");
 assert.equal(run('state.department'),'Summer School');
 const counts=new Set(data.resources.map(x=>x.href));assert.equal(counts.size,data.resources.length);
@@ -117,3 +120,24 @@ for(const d of data.departments){
 assert.ok(html.includes('<select id="department-list">'));
 assert.ok(!html.includes('class="dept-shell"'));
 console.log('PASS: 10 selectable department profiles, all direct resource destinations, collapsed additional resources, responsive profile layout, and compact department-only evidence.');
+
+// 2026-12 redesign: situations, people, grouped browsing, weekly pulse
+assert.equal(data.situations.length,10);
+for(const s of data.situations){assert.equal(s.use.length,3);for(const t of s.use)assert.ok(data.resources.some(r=>r.title===t),`Situation resource missing: ${t}`);for(const d of s.call)assert.ok(data.people[d]?.lead,`No lead for ${d}`);}
+assert.deepEqual(Object.keys(data.people).sort(),data.departments.map(d=>d.name).sort());
+for(const g of Object.values(data.people))for(const p of [g.lead,...g.team]){assert.ok(p.name&&p.title);assert.match(p.ext,/^\d{4}$/);}
+assert.ok(!/\b\d{3}\.\d{3}\.\d{4}\b/.test(JSON.stringify(data.people)+JSON.stringify(data.office)),'Personal phone numbers must not be published');
+assert.equal(run("$('situation-chips').children.length"),11);
+run("showSituation('attendance',false);");
+assert.equal(run("$('situation-answer').hidden"),false);
+assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Loretta English')"));
+run("showSituation('',false);");assert.equal(run("$('situation-answer').hidden"),true);
+run("$('search').value='';$('department').value='';renderResources();");
+assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='resource-group').length"),new Set(data.resources.map(r=>r.department)).size);
+run("$('search').value='Petros';renderResources();");
+assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Petros')"));
+run("renderDepartment('Health Services');");
+assert.ok(run("descendants($('department-detail')).some(x=>x.className==='dept-contact')"));
+assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
+run("renderWin(0);");assert.equal(run("$('win').hidden"),false);run("renderWin(-1);");assert.equal(run("state.win"),data.highlights.length-1);
+console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');

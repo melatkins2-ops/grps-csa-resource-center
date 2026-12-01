@@ -16,6 +16,14 @@ Leadership > Priorities & follow-through links to the CSA Leadership Team Tracke
 
 Resource entries in `data.json` accept optional `owner` and `reviewed` (YYYY-MM-DD) fields. When `reviewed` is set, the resource shows "Reviewed Mon YYYY", or "Review due" after 12 months. Copy these from the sheet's Resource Review tab, update both `data.json` and the embedded copy in `index.html`, and bump the data-request version.
 
+## Front door, people, and progress card
+
+The home page starts with "How can CSA help?" Each situation chip opens three steps: check the process (SOP Center), use these (three resources), and call (the department lead). Situations live in `data.json` under `situations`; `use` must match resource titles exactly and `call` must match department names. Links like `#help/attendance` open a situation directly and can be shared.
+
+Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (linked in `office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; the site is public, and `verify.mjs` fails if a phone number appears. When the directory changes, update `people` in `data.json` and the embedded copy, then bump the data-request version.
+
+The home page leads with "This month in CSA": Share out items show as headlines only (the title is the link; items without a link get a "Read more"). Beside it, one "Progress to build on" card steps through `highlights` and opens the matching department. "Need help with something?" sits below in a light band.
+
 ## Share out (home page updates)
 
 The home page's "What to know right now" section comes from `updates.json`, with a fallback copy embedded in `index.html` (`embedded-updates`).
