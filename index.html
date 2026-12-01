@@ -120,6 +120,35 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 .help-desk .updates-how{margin:6px 0 30px;font-size:15px;line-height:1.5}.help-desk .front-desk{font-size:17px;margin:16px 0 8px}
 @media(max-width:950px){.stories{grid-template-columns:minmax(0,1fr)}.stories .update-row,.stories .update-row.lead{grid-column:1;grid-row:auto}.stories .update-row.lead{border-bottom:1px solid var(--line);padding-bottom:20px}.results-band{grid-template-columns:repeat(2,minmax(0,1fr))}.results-band a{border-left:0;border-top:1px solid rgba(255,255,255,.16)}.results-band a:nth-child(-n+2){border-top:0}.results-band a:nth-child(5){grid-column:1/-1}.help-row .home-search{flex:1 1 100%}}
 @media(max-width:600px){.newsroom{padding-top:24px}.masthead h1{font-size:40px}.stories .update-row.lead h3{font-size:27px}.stories .update-row.lead p:not(.update-label){font-size:17px}.results-band a{padding:16px}.help-row h2{font-size:23px}}
+
+/* 2026-12 lean home: month headlines + one result + help band */
+.newsroom{border-top:0;padding:44px 0 36px}
+.month{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:48px;align-items:start}
+.month-eyebrow{margin:0 0 6px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+.month-main h1{font-size:clamp(38px,4.6vw,58px);line-height:1.02;letter-spacing:-.04em;margin:0 0 18px;color:var(--blue)}
+.headlines .update-row{display:block;padding:14px 0;border-top:1px solid var(--line);border-bottom:0}
+.headlines .update-row:last-child{border-bottom:1px solid var(--line)}
+.headlines .update-label{margin:0 0 2px;font-size:13px}.headlines .update-label span{display:none}
+.headlines h3{font-size:21px;line-height:1.3;margin:0}
+.headlines h3 a{text-decoration:none;color:var(--ink);min-height:0;white-space:normal;font-weight:inherit}.headlines h3 a:hover{color:var(--blue);text-decoration:underline}
+.headlines h3 a::after{content:" →";color:var(--orange)}
+.headlines .update-row.lead h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.015em}
+.headlines details{margin-top:4px}.headlines details summary{font-size:15px;color:var(--blue);cursor:pointer}
+.headlines details p{font-size:16px;color:var(--muted);margin:6px 0 0}
+.win{background:var(--blue);color:#fff;border-radius:16px;padding:26px 26px 18px}
+.win .eyebrow{color:#ffb98a}.win-metric{display:block;font-size:clamp(40px,4vw,54px);font-weight:700;line-height:1;letter-spacing:-.02em;margin:14px 0 10px}
+.win h3{font-size:19px;line-height:1.35;margin:0 0 6px;color:#fff;font-weight:400}.win small{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ffb98a;margin:0 0 16px}
+.win-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid rgba(255,255,255,.22);padding-top:12px}
+.win-nav button{background:none;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;width:44px;height:44px;padding:0;font-size:18px}
+.win-mid{display:flex;flex-direction:column;align-items:center;gap:2px}.win-nav a{color:#fff;font-size:15px;min-height:0}.win-nav span{font-size:14px;color:#b8cad8}
+.help-band{background:#f1f6f9;border-radius:16px;padding:28px 30px 22px;margin:0 0 44px}
+.help-row{display:flex;align-items:center;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;margin:0 0 16px}
+.help-row h2{font-size:26px;margin:0;color:var(--blue)}.help-row .home-search{flex:0 1 380px;margin:0}
+.help-band .situation-chips{margin:0 0 6px}.help-band .situation-answer{margin:14px 0 6px}
+.help-band .front-desk{font-size:15px;margin:10px 0 0;color:var(--muted)}
+.footer-note{display:block;margin-top:8px}
+@media(max-width:950px){.month{grid-template-columns:minmax(0,1fr);gap:28px}.help-row .home-search{flex:1 1 100%}}
+@media(max-width:600px){.newsroom{padding-top:26px}.month-main h1{font-size:36px}.headlines h3{font-size:19px}.headlines .update-row.lead h3{font-size:23px}.help-band{padding:22px 16px 18px;margin:0 -2px 36px}.help-row h2{font-size:22px}.win{padding:22px 20px 16px}}
 </style>
 </head>
 <body id="top">
@@ -129,18 +158,22 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 </header>
 <main>
 <section class="home-updates newsroom" id="updates" aria-labelledby="updates-heading">
-<div class="masthead"><h1 id="updates-heading">This month in CSA</h1><p><span id="masthead-month"></span> · from the CSA Leadership Team</p></div>
-<p class="updates-meta" id="updates-meta"></p>
-<div id="update-list" class="stories"></div>
-<div class="results-band" id="results-band" aria-label="Progress to build on" hidden></div>
+<div class="month">
+<div class="month-main">
+<p class="month-eyebrow"><span id="masthead-month"></span> · Share out</p>
+<h1 id="updates-heading">This month in CSA</h1>
+<p class="updates-meta sr-only" id="updates-meta"></p>
+<div id="update-list" class="headlines"></div>
+</div>
+<aside class="win" id="win" aria-label="Progress to build on" hidden></aside>
+</div>
 </section>
-<section class="hub-home help-desk" id="home" aria-labelledby="help-heading">
+<section class="hub-home help-band" id="home" aria-labelledby="help-heading">
 <div class="help-row"><h2 id="help-heading">Need help with something?</h2>
 <form class="home-search" id="home-search-form" action="#resources"><label for="home-search-input" class="sr-only">Search CSA resources and people</label><span aria-hidden="true">⌕</span><input id="home-search-input" type="search" placeholder="Search resources or people" autocomplete="off"><button type="submit" aria-label="Search">→</button></form></div>
 <div class="situation-chips" id="situation-chips" role="group" aria-labelledby="help-heading"></div>
 <div class="situation-answer" id="situation-answer" aria-live="polite" hidden></div>
 <p class="front-desk" id="front-desk"></p>
-<p class="updates-how">Directors: tick <strong>Share out</strong> on any row of your CSA Monthly Updates file. Add an <strong>Until</strong> date to keep it up longer than this month.</p>
 </section>
 <section class="search-area" id="resources" aria-labelledby="resources-heading" hidden>
 <h2 id="resources-heading">Find a resource</h2>
@@ -164,7 +197,7 @@ a.home{display:none!important}.to-top{display:inline-block;margin-top:10px;font-
 </section>
 </main>
 <a class="home" href="#home">Home ↑</a>
-<footer>Grand Rapids Public Schools · Community &amp; Student Affairs<br>For the CSA Leadership Team and CSA staff. Some documents require your GRPS Google account or existing file access.<br><a class="to-top" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">Back to top ↑</a></footer>
+<footer>Grand Rapids Public Schools · Community &amp; Student Affairs<br>For the CSA Leadership Team and CSA staff. Some documents require your GRPS Google account or existing file access.<br><span class="footer-note">Directors: tick <strong>Share out</strong> in your CSA Monthly Updates file to add an item here. Add an <strong>Until</strong> date to keep it up longer.</span><a class="to-top" href="#top" onclick="event.preventDefault();window.scrollTo({top:0,behavior:'smooth'});">Back to top ↑</a></footer>
 <script>
 'use strict';
 const state={resources:[],departments:[],department:''};
@@ -209,13 +242,19 @@ function initFrontDoor(data){
  state.situations.forEach((s,i)=>{const b=node('button',s.label);b.type='button';b.dataset.situation=s.id;b.setAttribute('aria-pressed','false');if(i>=6){b.hidden=true;b.dataset.extra='1';}b.addEventListener('click',()=>{const open=b.getAttribute('aria-pressed')==='true';if(open){history.replaceState(null,'','#home');showSituation('',false);}else{history.replaceState(null,'','#help/'+s.id);showSituation(s.id);}});wrap.append(b);});
  if(state.situations.length>6){const more=node('button','More situations ('+(state.situations.length-6)+')','more-chip');more.type='button';more.addEventListener('click',()=>{for(const b of wrap.querySelectorAll('[data-extra]'))b.hidden=false;more.hidden=true;wrap.querySelector('[data-extra]')?.focus();});wrap.append(more);}
  const fd=$('front-desk');fd.replaceChildren();if(state.office?.frontDesk){const p=state.office.frontDesk;fd.append(document.createTextNode('Not sure who to call? Start with '),node('strong',p.name),document.createTextNode(' in the CSA office, ext. '+p.ext+'.'));}
- renderBand();
+ renderWin(0);
  const mm=$('masthead-month');if(mm)mm.textContent=new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
 }
-function renderBand(){
- const list=state.highlights||[],box=$('results-band');if(!list.length){box.hidden=true;return;}box.replaceChildren();
- for(const hl of list){const a=node('a');a.href='#departments';const dept=hl.departments[0];a.addEventListener('click',()=>{renderDepartment(dept);});a.setAttribute('aria-label',hl.metric+': '+hl.title+'. Open '+dept);a.append(node('strong',hl.metric),node('span',hl.title),node('small',hl.label.split(' · ')[0]));box.append(a);}
- box.append(node('p','Progress to build on · select a result for its source and full context.','results-cap'));box.hidden=false;
+function renderWin(i){
+ const list=state.highlights||[],box=$('win');if(!list.length){box.hidden=true;return;}
+ const n=list.length,k=((i%n)+n)%n,hl=list[k],dept=hl.departments[0];state.win=k;box.replaceChildren();
+ box.append(node('span','Progress to build on','eyebrow'),node('strong',hl.metric,'win-metric'),node('h3',hl.title),node('small',dept));
+ const nav=node('div',null,'win-nav');const prev=node('button','←');prev.type='button';prev.setAttribute('aria-label','Previous result');prev.addEventListener('click',()=>renderWin(state.win-1));
+ const more=node('a','See the context');more.href='#departments';more.addEventListener('click',()=>renderDepartment(dept));
+ const count=node('span',(k+1)+' of '+n);count.setAttribute('aria-live','polite');
+ const next=node('button','→');next.type='button';next.setAttribute('aria-label','Next result');next.addEventListener('click',()=>renderWin(state.win+1));
+ const mid=node('div',null,'win-mid');mid.append(more,count);
+ nav.append(prev,mid,next);box.append(nav);box.hidden=false;
 }
 function peopleMatches(query){
  if(normalize(query).length<3)return [];const out=[];
@@ -321,18 +360,10 @@ function renderUpdates(u){
  $('updates-meta').textContent=u.updated?`Updated ${fmt(u.updated)} from the ${u.month||''} monthly updates.`:'';
  if(!shared.length)$('updates-meta').textContent=(u.updated?`Updated ${fmt(u.updated)}. `:'')+'New Share out items from directors appear here after review.';
  for(const item of [...shared,...pinned]){
-  const row=node('article',null,'update-row'),body=node('div'),label=node('p',null,'update-label');
-  label.append(node('strong',item.department));
-  const meta=[item.director,item.month?`${item.month} update`:item.posted,item.until?`Shows until ${fmt(item.until)}`:''].filter(Boolean).join(' · ');
-  if(meta)label.append(node('span',meta));
-  body.append(label,node('h3',item.title));
-  const summary=item.summary||'';
-  if(summary.length>240){const cut=summary.slice(0,220).replace(/\s+\S*$/,'')+'…',text=node('p',cut),more=node('details'),label=node('summary','Read more');more.append(label);more.addEventListener('toggle',()=>{text.textContent=more.open?summary:cut;label.textContent=more.open?'Show less':'Read more';});body.append(text,more);}
-  else if(summary)body.append(node('p',summary));
-  if(item.ask){const ask=node('p',null,'update-ask');ask.append(node('strong','Ask of the team: '),node('span',item.ask));body.append(ask);}
-  row.append(body);
-  if(item.href)row.append(localOrExternalLink(item.cta||'Open →',item.href,''));
-  if(!list.children.length)row.classList.add('lead');
+  const row=node('article',null,'update-row'+(list.children.length?'':' lead')),label=node('p',null,'update-label');
+  label.append(node('strong',item.department));row.append(label);
+  const h3=node('h3');if(item.href)h3.append(localOrExternalLink(item.title,item.href,''));else h3.textContent=item.title;row.append(h3);
+  if(!item.href&&item.summary){const d=node('details');d.append(node('summary','Read more'),node('p',item.summary));if(item.ask){const ask=node('p');ask.append(node('strong','Ask of the team: '),node('span',item.ask));d.append(ask);}row.append(d);}
   list.append(row);
  }
 }

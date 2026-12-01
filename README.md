@@ -22,7 +22,7 @@ The home page starts with "How can CSA help?" Each situation chip opens three st
 
 Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (linked in `office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; the site is public, and `verify.mjs` fails if a phone number appears. When the directory changes, update `people` in `data.json` and the embedded copy, then bump the data-request version.
 
-The home page is laid out like a monthly front page: "This month in CSA" (Share out items; the first live item becomes the lead story), a navy results band built from `highlights` (each result opens its department), then "Need help with something?"
+The home page leads with "This month in CSA": Share out items show as headlines only (the title is the link; items without a link get a "Read more"). Beside it, one "Progress to build on" card steps through `highlights` and opens the matching department. "Need help with something?" sits below in a light band.
 
 ## Share out (home page updates)
 

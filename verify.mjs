@@ -139,5 +139,5 @@ assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Pe
 run("renderDepartment('Health Services');");
 assert.ok(run("descendants($('department-detail')).some(x=>x.className==='dept-contact')"));
 assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
-run("renderBand();");assert.equal(run("$('results-band').hidden"),false);assert.equal(run("$('results-band').children.length"),data.highlights.length+1);
-console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, results band, no personal numbers.');
+run("renderWin(0);");assert.equal(run("$('win').hidden"),false);run("renderWin(-1);");assert.equal(run("state.win"),data.highlights.length-1);
+console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');
