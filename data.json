@@ -104,8 +104,10 @@
       "name": "Community & Student Services",
       "purpose": "Supports scholars, families, and schools by connecting home, school, and community; removing barriers; and creating practical pathways for academic, social-emotional, and physical needs.",
       "provides": [
-        "Student-service coordination",
-        "Enrollment and support pathways"
+        "Enrollment, registration, theme-school applications, and transfers",
+        "Records: transcripts, proof of attendance, IEPs, and diploma copies",
+        "Scholar Resource & Responsibility Guide and disciplinary hearings",
+        "Golden Age Pass, volunteers, and alumni connections"
       ],
       "needs": [
         "School and family context",
@@ -119,18 +121,20 @@
       "owns": [
         "Enrollment, registration, transfers, and scholar-mobility systems",
         "Theme-school applications, School of Choice, and Section 6 releases",
-        "Records, transcripts, proof-of-attendance requests, diploma requests, and work permits",
-        "Scholar Resource & Responsibility Guide, disciplinary hearings, and coordinated student-service pathways"
+        "Records, transcripts, proof-of-attendance and diploma requests",
+        "Scholar Resource & Responsibility Guide, disciplinary hearings, Golden Age Pass, volunteers, and alumni resources"
       ],
       "influences": [
-        "Home-school-community coordination and attendance barrier response",
-        "Intervention access and service equity",
-        "Scholar and family service experience",
+        "Every school's enrollment, transfers, and scholar mobility",
+        "Attendance and barrier response across home, school, and community",
+        "Behavior expectations and hearings",
         "Academic, social-emotional, physical, and special-population support pathways"
       ],
       "when": [
-        "Enrollment, records, work permits, hearings, or student-service access is unclear",
-        "A school or family needs coordinated support across programs",
+        "A family needs help with enrollment, a theme-school application, or a transfer",
+        "Someone needs records: transcripts, proof of attendance, IEPs, or a diploma copy",
+        "A family asks about a work permit (since October 2026, minors apply through the state's Youth Employment Permit Portal, not schools)",
+        "A hearing or Scholar Resource & Responsibility Guide question comes up",
         "A scholar or family barrier crosses home, school, community, or district services"
       ]
     },
@@ -454,6 +458,82 @@
       "description": "Share legal-rights, preparedness, and access resources with immigrant scholars and families.",
       "status": "Current district resource",
       "href": "https://grps.org/district-resources/immigration-resources/",
+      "restricted": false
+    },
+    {
+      "title": "Scholar Resource & Responsibility Guide",
+      "department": "Community & Student Services",
+      "description": "Scholar behavior expectations, rights, and responsibilities. Use it before and during hearings or behavior conversations with families.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/scholar-resource-responsibility-guide/",
+      "restricted": false,
+      "kind": "Guide"
+    },
+    {
+      "title": "GRPS Enrollment and Registration",
+      "department": "Community & Student Services",
+      "description": "The district's enrollment and registration route for new and returning families.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/enrollment/",
+      "restricted": false
+    },
+    {
+      "title": "Theme School Application",
+      "department": "Community & Student Services",
+      "description": "How families apply to GRPS theme schools.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/enrollment/theme-app/",
+      "restricted": false,
+      "kind": "Form"
+    },
+    {
+      "title": "Transferring to a GRPS School",
+      "department": "Community & Student Services",
+      "description": "Steps for families transferring into or between GRPS schools.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/enrollment/transfer/",
+      "restricted": false
+    },
+    {
+      "title": "Records Request Form",
+      "department": "Community & Student Services",
+      "description": "Request high school transcripts, proof of attendance, or IEPs. Send a copy of photo ID to enrollment@grps.org; processing takes up to three business days.",
+      "status": "Current district resource",
+      "href": "https://fs19.formsite.com/zS9QJU/kszwjucrqj/index",
+      "restricted": false,
+      "kind": "Form"
+    },
+    {
+      "title": "Youth Employment Permit Portal (YEPP)",
+      "department": "Community & Student Services",
+      "description": "As of October 2026, schools no longer issue work permits. Minors under 18 apply through the State of Michigan portal with MiLogin.",
+      "status": "External reference",
+      "href": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/youth-employment-standards-act-yesa/yepp",
+      "restricted": false
+    },
+    {
+      "title": "Golden Age Pass Application",
+      "department": "Community & Student Services",
+      "description": "Free card for senior citizens: free or discounted school events, local discounts, and reduced Rapid fares.",
+      "status": "Current district resource",
+      "href": "https://grps-cdn.fxbrt.com/downloads/css/golden-age-pass.pdf",
+      "restricted": false,
+      "kind": "Form"
+    },
+    {
+      "title": "GRPS Volunteer",
+      "department": "Community & Student Services",
+      "description": "How community members volunteer in GRPS schools.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/volunteer/",
+      "restricted": false
+    },
+    {
+      "title": "GRPS Alumni Resources",
+      "department": "Community & Student Services",
+      "description": "Resources for GRPS alumni.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/alumni-resources/",
       "restricted": false
     },
     {
@@ -1794,9 +1874,9 @@
       "id": "family-barrier",
       "label": "Enrollment, records, or a barrier at home",
       "use": [
-        "GRPS Enrollment Support",
-        "GRPS Community & Student Services",
-        "Immigration & Family Preparedness Resources"
+        "GRPS Enrollment and Registration",
+        "Records Request Form",
+        "Scholar Resource & Responsibility Guide"
       ],
       "call": [
         "Community & Student Services"
