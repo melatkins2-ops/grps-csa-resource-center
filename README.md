@@ -22,7 +22,9 @@ The home page starts with "How can CSA help?" Each situation chip opens three st
 
 Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27 (linked in `office.directory`). Only names, titles, and office extensions are published. **Never add personal cell numbers**; the site is public, and `verify.mjs` fails if a phone number appears. When the directory changes, update `people` in `data.json` and the embedded copy, then bump the data-request version.
 
-The home page leads with "This month in CSA": Share out items show as headlines only (the title is the link; items without a link get a "Read more"). Beside it, one "Progress to build on" card steps through `highlights` and opens the matching department. "Need help with something?" sits below in a light band.
+The home page shows everything without extra clicks: "This month in CSA" headlines and a "Progress to build on" card; **Featured** (resources with a `featured` number in `data.json`, sorted by it; an optional `kind` sets the tag, such as Form, Playbook, Directory); **Need help? Here's who to call** (all 10 situations with the contact showing; selecting one opens tiles and a call bar under it); and **Our teams** (each department's lead plus the two titles in `people[dept].top`). To change what's featured, move the `featured` numbers and update the embedded copy.
+
+Situations can name specific `contacts` (name, role, ext, dept); the first is the main contact. Attendance calls Matt Kaindl; Loretta English and Jeana McCollum are listed for Family Support Specialists.
 
 ## Share out (home page updates)
 

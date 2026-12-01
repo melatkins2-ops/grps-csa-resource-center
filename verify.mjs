@@ -17,7 +17,7 @@ class Element {
   focus(){}
 }
 const elements=new Map();
-const document={getElementById(id){if(!elements.has(id))elements.set(id,new Element('div'));return elements.get(id);},createElement(tag){return new Element(tag);},createDocumentFragment(){return new Element('fragment');},createTextNode(t){const n=new Element('#text');n.textContent=t;return n;},querySelectorAll(){return [];}};
+const document={getElementById(id){if(!elements.has(id))elements.set(id,new Element('div'));return elements.get(id);},createElement(tag){return new Element(tag);},createDocumentFragment(){return new Element('fragment');},createTextNode(t){const n=new Element('#text');n.textContent=t;return n;},querySelectorAll(){return [];},querySelector(){return null;}};
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("fetch('./data.json")[0];
 const context=vm.createContext({document,data,location:{hash:''},history:{replaceState(){}},window:{addEventListener(){},scrollTo(){}}});
 vm.runInContext(script+';start(data);',context);
@@ -141,3 +141,8 @@ assert.ok(run("descendants($('department-detail')).some(x=>x.className==='dept-c
 assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
 run("renderWin(0);");assert.equal(run("$('win').hidden"),false);run("renderWin(-1);");assert.equal(run("state.win"),data.highlights.length-1);
 console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');
+assert.equal(run("$('featured-list').children.length"),8);
+assert.equal(data.resources.filter(r=>r.featured).length,8);
+assert.equal(run("$('team-list').children.length"),10);
+for(const [dept,g] of Object.entries(data.people)){assert.equal(g.top.length,2);for(const t of g.top)assert.ok(data.resources.some(r=>r.title===t),`Team resource missing: ${t}`);}
+console.log('PASS: 8 featured items of mixed types, 10 team cards with lead and top resources.');
