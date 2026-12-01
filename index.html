@@ -405,6 +405,14 @@ a.res-tile:hover{border-color:var(--blue);background:#f7fafc}
 @media(max-width:600px){.help-view .sit-list{grid-template-columns:minmax(0,1fr)}.help-view .sit-row{min-height:0}.bstat{padding:10px 12px;min-width:0}.bstat strong{font-size:24px}.bstat span{font-size:12px}}
 @media(min-width:1200px){.help-view .sit-list{grid-template-columns:repeat(5,minmax(0,1fr))}.help-view .sit-row .sit-label{font-size:17px}}
 @media(min-width:601px) and (max-width:1199px){.help-view .sit-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* department resources grouped by task */
+.res-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 34px}
+#department-detail .res-col h5{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin:0 0 6px;padding-bottom:8px;border-bottom:3px solid var(--blue)}
+.res-col ul{list-style:none;margin:0;padding:0}
+.res-item{padding:9px 0;border-bottom:1px solid #e6ecf0;font-size:16px;line-height:1.4}
+.res-item a{font-weight:700;color:var(--ink);text-decoration:none;min-height:0}.res-item a:hover{color:var(--blue);text-decoration:underline}
+.res-item small{display:inline-block;margin-left:8px;font-size:12px;color:var(--muted);background:#eef3f6;border-radius:4px;padding:1px 6px}
 </style>
 </head>
 <body id="top">
@@ -652,8 +660,14 @@ function renderDepartment(name){
  const cols=node('div',null,'know-cols snap-cols');cols.append(deptList('We do',d.provides,'k1'),deptList('We need from you',d.needs,'k2'),deptList('Our work touches',d.influences,'k3'));section.append(cols);
  if(d.when?.length){const w=node('section',null,'snap-block');w.append(node('h4','Bring us in when'));const ul=node('ul',null,'snap-when');for(const x of d.when)ul.append(node('li',x));w.append(ul);section.append(w);}
  const resources=state.resources.filter(r=>r.department===name);
- if(resources.length){const rs=node('section',null,'snap-block');rs.append(node('h4','Our resources'));const g=node('div',null,'snap-tiles');
-  for(const r of resources){if(/\.chatgpt\.site/i.test(r.href||''))continue;const a=extLink(r,'snap-tile');a.append(kindTag(r),node('strong',r.title),node('small',resourceWhere(r)+' ↗'));g.append(a);}rs.append(g);section.append(rs);}
+ if(resources.length){const rs=node('section',null,'snap-block');rs.append(node('h4','Our resources'));
+  const GROUPS=[['Forms and applications',['Form','Request','Application']],['Guides, reports, and documents',['Guide','Playbook','Directory','Report','PDF','Guidance','Google Drive']],['Tools',['GRPS tool']],['GRPS pages and outside sources',['GRPS page','Outside source']]];
+  const cols=node('div',null,'res-cols');
+  for(const [label,kinds] of GROUPS){const items=resources.filter(r=>kinds.includes(resourceKind(r)));if(!items.length)continue;
+   const col=node('div',null,'res-col');col.append(node('h5',label));const ul=node('ul');
+   for(const r of items){const li=node('li',null,'res-item');if(/\.chatgpt\.site/i.test(r.href||'')){li.append(node('span',r.title));li.append(node('small','Link coming soon'));}else{const a=extLink(r);a.textContent=r.title+' ↗';li.append(a);if(r.restricted)li.append(node('small','GRPS sign-in'));}ul.append(li);}
+   col.append(ul);cols.append(col);}
+  rs.append(cols);section.append(rs);}
  if(crew){const tm=node('section',null,'snap-block');tm.append(node('h4','Our team'));const ul=node('ul',null,'snap-team');for(const p of [crew.lead,...crew.team]){const li=node('li');li.append(node('strong',p.name),node('span',p.title.split(' · ')[0]+' · ext. '+p.ext));ul.append(li);}tm.append(ul);section.append(tm);}
  const positives=(state.highlights||[]).filter(x=>x.departments.includes(name));
  if(positives.length){const ev=node('section',null,'snap-block dept-evidence');ev.append(node('h4','Progress to build on'));const g=node('div',null,'snap-wins');for(const x of positives){const row=node('article',null,'department-highlight snap-win');row.append(node('strong',x.metric,'positive-metric'),node('p',x.title),node('small',x.period));const det=node('details');det.append(node('summary','Context'),node('p',x.finding),node('p',x.context),node('small',x.source));if(x.href)det.append(link('Open source report',x.href));row.append(det);g.append(row);}ev.append(g);section.append(ev);}
@@ -730,7 +744,7 @@ function renderUpdates(u){
   list.append(row);
  }
 }
-fetch('./data.json?v=20261201-front-door',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Resource loading failed');return r.json();}).catch(()=>JSON.parse(document.getElementById('embedded-resource-data').textContent)).then(start).catch(()=>{$('load-error').hidden=false;$('result-count').textContent='Resource directory unavailable';});
+fetch('./data.json?v=20261201-css',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Resource loading failed');return r.json();}).catch(()=>JSON.parse(document.getElementById('embedded-resource-data').textContent)).then(start).catch(()=>{$('load-error').hidden=false;$('result-count').textContent='Resource directory unavailable';});
 fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Updates loading failed');return r.json();}).catch(()=>JSON.parse(document.getElementById('embedded-updates').textContent)).then(renderUpdates).catch(()=>{$('updates-meta').textContent='Updates are unavailable right now.';});
 </script>
 <script type="application/json" id="embedded-resource-data">{
@@ -839,8 +853,10 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
       "name": "Community & Student Services",
       "purpose": "Supports scholars, families, and schools by connecting home, school, and community; removing barriers; and creating practical pathways for academic, social-emotional, and physical needs.",
       "provides": [
-        "Student-service coordination",
-        "Enrollment and support pathways"
+        "Enrollment, registration, theme-school applications, and transfers",
+        "Records: transcripts, proof of attendance, IEPs, and diploma copies",
+        "Scholar Resource & Responsibility Guide and disciplinary hearings",
+        "Golden Age Pass, volunteers, and alumni connections"
       ],
       "needs": [
         "School and family context",
@@ -854,18 +870,20 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
       "owns": [
         "Enrollment, registration, transfers, and scholar-mobility systems",
         "Theme-school applications, School of Choice, and Section 6 releases",
-        "Records, transcripts, proof-of-attendance requests, diploma requests, and work permits",
-        "Scholar Resource & Responsibility Guide, disciplinary hearings, and coordinated student-service pathways"
+        "Records, transcripts, proof-of-attendance and diploma requests",
+        "Scholar Resource & Responsibility Guide, disciplinary hearings, Golden Age Pass, volunteers, and alumni resources"
       ],
       "influences": [
-        "Home-school-community coordination and attendance barrier response",
-        "Intervention access and service equity",
-        "Scholar and family service experience",
+        "Every school's enrollment, transfers, and scholar mobility",
+        "Attendance and barrier response across home, school, and community",
+        "Behavior expectations and hearings",
         "Academic, social-emotional, physical, and special-population support pathways"
       ],
       "when": [
-        "Enrollment, records, work permits, hearings, or student-service access is unclear",
-        "A school or family needs coordinated support across programs",
+        "A family needs help with enrollment, a theme-school application, or a transfer",
+        "Someone needs records: transcripts, proof of attendance, IEPs, or a diploma copy",
+        "A family asks about a work permit (since October 2026, minors apply through the state's Youth Employment Permit Portal, not schools)",
+        "A hearing or Scholar Resource & Responsibility Guide question comes up",
         "A scholar or family barrier crosses home, school, community, or district services"
       ]
     },
@@ -1189,6 +1207,83 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
       "description": "Share legal-rights, preparedness, and access resources with immigrant scholars and families.",
       "status": "Current district resource",
       "href": "https://grps.org/district-resources/immigration-resources/",
+      "restricted": false
+    },
+    {
+      "title": "Scholar Resource & Responsibility Guide",
+      "department": "Community & Student Services",
+      "description": "Scholar behavior expectations, rights, and responsibilities. Use it before and during hearings or behavior conversations with families.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/scholar-resource-responsibility-guide/",
+      "restricted": false,
+      "kind": "Guide"
+    },
+    {
+      "title": "GRPS Enrollment and Registration",
+      "department": "Community & Student Services",
+      "description": "The district's enrollment and registration route for new and returning families.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/enrollment/",
+      "restricted": false
+    },
+    {
+      "title": "Theme School Application",
+      "department": "Community & Student Services",
+      "description": "How families apply to GRPS theme schools.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/enrollment/theme-app/",
+      "restricted": false,
+      "kind": "Form"
+    },
+    {
+      "title": "Transferring to a GRPS School",
+      "department": "Community & Student Services",
+      "description": "Steps for families transferring into or between GRPS schools.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/enrollment/transfer/",
+      "restricted": false
+    },
+    {
+      "title": "Records Request Form",
+      "department": "Community & Student Services",
+      "description": "Request high school transcripts, proof of attendance, or IEPs. Send a copy of photo ID to enrollment@grps.org; processing takes up to three business days.",
+      "status": "Current district resource",
+      "href": "https://fs19.formsite.com/zS9QJU/kszwjucrqj/index",
+      "restricted": false,
+      "kind": "Form"
+    },
+    {
+      "title": "Youth Employment Permit Portal (YEPP)",
+      "department": "Community & Student Services",
+      "description": "As of October 2026, schools no longer issue work permits. Minors under 18 apply through the State of Michigan portal with MiLogin.",
+      "status": "External reference",
+      "href": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/youth-employment-standards-act-yesa/yepp",
+      "restricted": false,
+      "kind": "Application"
+    },
+    {
+      "title": "Golden Age Pass Application",
+      "department": "Community & Student Services",
+      "description": "Free card for senior citizens: free or discounted school events, local discounts, and reduced Rapid fares.",
+      "status": "Current district resource",
+      "href": "https://grps-cdn.fxbrt.com/downloads/css/golden-age-pass.pdf",
+      "restricted": false,
+      "kind": "Form"
+    },
+    {
+      "title": "GRPS Volunteer",
+      "department": "Community & Student Services",
+      "description": "How community members volunteer in GRPS schools.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/volunteer/",
+      "restricted": false
+    },
+    {
+      "title": "GRPS Alumni Resources",
+      "department": "Community & Student Services",
+      "description": "Resources for GRPS alumni.",
+      "status": "Current district resource",
+      "href": "https://grps.org/departments/css/alumni-resources/",
       "restricted": false
     },
     {
@@ -2529,9 +2624,9 @@ fetch('./updates.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Up
       "id": "family-barrier",
       "label": "Enrollment, records, or a barrier at home",
       "use": [
-        "GRPS Enrollment Support",
-        "GRPS Community & Student Services",
-        "Immigration & Family Preparedness Resources"
+        "GRPS Enrollment and Registration",
+        "Records Request Form",
+        "Scholar Resource & Responsibility Guide"
       ],
       "call": [
         "Community & Student Services"
