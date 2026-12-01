@@ -1447,5 +1447,358 @@
       "reviewed": "2026-10-19",
       "href": "https://melatkins2-ops.github.io/grps-csa-resource-center/grps-tiered-fidelity-inventory-2025-26.pdf"
     }
+  ],
+  "people": {
+    "Assessment & Evaluation": {
+      "lead": {
+        "name": "Steve Petros",
+        "title": "Director of Assessment & Evaluation",
+        "ext": "2088"
+      },
+      "team": [
+        {
+          "name": "Peter Walblay",
+          "title": "Evaluation Specialist",
+          "ext": "3311"
+        },
+        {
+          "name": "Addie Collins",
+          "title": "Accountability and State Assessment Specialist",
+          "ext": "4714"
+        },
+        {
+          "name": "Heidi Talaga",
+          "title": "Technical Assistant",
+          "ext": "3512"
+        }
+      ]
+    },
+    "Behavioral Health": {
+      "lead": {
+        "name": "Stacie Rublein",
+        "title": "Director of Behavioral Health",
+        "ext": "4816"
+      },
+      "team": [
+        {
+          "name": "Jacques Green",
+          "title": "Behavioral Health Manager",
+          "ext": "4242"
+        }
+      ]
+    },
+    "Counseling": {
+      "lead": {
+        "name": "Emmanuel Armstrong",
+        "title": "Director of Counseling",
+        "ext": "2036"
+      },
+      "team": []
+    },
+    "Community & Student Services": {
+      "lead": {
+        "name": "Natasha Neal",
+        "title": "Director of Community & Student Affairs",
+        "ext": "6577"
+      },
+      "team": [
+        {
+          "name": "Parris McMurray",
+          "title": "Supervisor",
+          "ext": "4180"
+        },
+        {
+          "name": "Megan Persons",
+          "title": "Enrollment Equity Coordinator",
+          "ext": "1424"
+        },
+        {
+          "name": "José Juarez-Aguilar",
+          "title": "Generalist",
+          "ext": "2008"
+        },
+        {
+          "name": "Johnnie King",
+          "title": "Hearing Officer and SEL Interventionist",
+          "ext": "1620"
+        },
+        {
+          "name": "Zachary Knaus",
+          "title": "Tier II Implementation Coordinator",
+          "ext": "2306"
+        },
+        {
+          "name": "Chavon McMurray",
+          "title": "Program Coordinator",
+          "ext": "3446"
+        },
+        {
+          "name": "Edna Stewart",
+          "title": "Coordinator of Special Programs",
+          "ext": "3673"
+        }
+      ]
+    },
+    "Health Services": {
+      "lead": {
+        "name": "Kirstyn Wade",
+        "title": "Director of Health Services",
+        "ext": "3737"
+      },
+      "team": [
+        {
+          "name": "Michelle Compton",
+          "title": "Nursing Supervisor",
+          "ext": "6443"
+        },
+        {
+          "name": "Eli Floom",
+          "title": "Administrative Assistant",
+          "ext": "1773"
+        }
+      ]
+    },
+    "Extended Learning": {
+      "lead": {
+        "name": "Kyle Krol",
+        "title": "Director of Extended Learning",
+        "ext": "7394"
+      },
+      "team": [
+        {
+          "name": "LyRee Adams",
+          "title": "Extended Day Academic Coordinator",
+          "ext": "2114"
+        },
+        {
+          "name": "Bryana Pickett",
+          "title": "Program Coordinator, LOOP",
+          "ext": "3795"
+        },
+        {
+          "name": "Laura Brevis",
+          "title": "Extended Day Coordinator",
+          "ext": "3136"
+        },
+        {
+          "name": "Leonidia (Nia) Tolbert",
+          "title": "Administrative Assistant",
+          "ext": "2165"
+        }
+      ]
+    },
+    "Social Emotional Learning": {
+      "lead": {
+        "name": "Bianca Ambriz",
+        "title": "Director of SEL",
+        "ext": "1382"
+      },
+      "team": [
+        {
+          "name": "Alma Obande",
+          "title": "SEL Consultant",
+          "ext": "5864"
+        },
+        {
+          "name": "Duane Bacchus",
+          "title": "SEL Consultant",
+          "ext": "6168"
+        },
+        {
+          "name": "Heather Mackeller",
+          "title": "SEL Consultant",
+          "ext": "6671"
+        }
+      ]
+    },
+    "State & Federal Programs": {
+      "lead": {
+        "name": "Loretta English",
+        "title": "Director of State & Federal Programs",
+        "ext": "7774"
+      },
+      "team": [
+        {
+          "name": "Jeana McCollum",
+          "title": "Attendance Outreach Liaison",
+          "ext": "7012"
+        },
+        {
+          "name": "Marissa Stoutjesdyk",
+          "title": "Financial Analyst",
+          "ext": "3276"
+        },
+        {
+          "name": "Matthew Kaindl",
+          "title": "Title I Instructional Facilitator",
+          "ext": "4995"
+        }
+      ]
+    },
+    "Summer School": {
+      "lead": {
+        "name": "Sarah Ramirez",
+        "title": "Summer School Project Specialist",
+        "ext": "2164"
+      },
+      "team": []
+    },
+    "Family & Community Engagement": {
+      "lead": {
+        "name": "Jennifer Williams",
+        "title": "Director of Family and Community Engagement",
+        "ext": "7226"
+      },
+      "team": [
+        {
+          "name": "Koleta Moore",
+          "title": "Family and Community Engagement Facilitator",
+          "ext": "4670"
+        },
+        {
+          "name": "Ben Cannon",
+          "title": "Family and Community Engagement Coordinator",
+          "ext": "6025"
+        }
+      ]
+    }
+  },
+  "office": {
+    "source": "CSA Staff Directory 2026–27 (as of Oct 30, 2026)",
+    "directory": "https://docs.google.com/document/d/1yU7lInOq8JKsetnH3en2VTHZv4jrp9QneM9I6iAyQZY/edit",
+    "frontDesk": {
+      "name": "TeAnna Hernandez",
+      "title": "Administrative Assistant, CSA",
+      "ext": "2125"
+    },
+    "executive": {
+      "name": "Mel Atkins",
+      "title": "Executive Director of Community & Student Affairs",
+      "ext": "2130"
+    }
+  },
+  "situations": [
+    {
+      "id": "attendance",
+      "label": "A scholar keeps missing school",
+      "use": [
+        "Strive for Less Than 5 Playbook",
+        "Strive for 5 Attendance Toolkit",
+        "Chronic Absenteeism: End of Year Report — 2025–26"
+      ],
+      "call": [
+        "State & Federal Programs",
+        "Community & Student Services"
+      ]
+    },
+    {
+      "id": "mental-health",
+      "label": "A scholar needs mental-health support",
+      "use": [
+        "Suicide Prevention One-Pagers",
+        "GRPS School-Based Mental Health Services",
+        "Network180 Youth Mental Health Support"
+      ],
+      "call": [
+        "Behavioral Health"
+      ]
+    },
+    {
+      "id": "health",
+      "label": "A health, medication, or Medicaid question",
+      "use": [
+        "Medication and Treatment Consent Form",
+        "School-Based Health Center Appointment Request",
+        "Michigan Medicaid Coverage Changes — Fall 2026"
+      ],
+      "call": [
+        "Health Services"
+      ]
+    },
+    {
+      "id": "family-barrier",
+      "label": "Enrollment, records, or a barrier at home",
+      "use": [
+        "GRPS Enrollment Support",
+        "GRPS Community & Student Services",
+        "Immigration & Family Preparedness Resources"
+      ],
+      "call": [
+        "Community & Student Services"
+      ]
+    },
+    {
+      "id": "title-i",
+      "label": "Title I or grant spending",
+      "use": [
+        "Title I NOW",
+        "MDE Allowable Use FAQ",
+        "GRPS School Needs & Title I Planning"
+      ],
+      "call": [
+        "State & Federal Programs"
+      ]
+    },
+    {
+      "id": "behavior-sel",
+      "label": "Behavior, SEL, or PBIS at school",
+      "use": [
+        "GRPS SEL Resource Hub",
+        "PBIS Best Practices Guide",
+        "MTSS Field Manual"
+      ],
+      "call": [
+        "Social Emotional Learning"
+      ]
+    },
+    {
+      "id": "expanded-learning",
+      "label": "Planning after-school or summer",
+      "use": [
+        "Extended Day Operations Hub",
+        "Ignite: Summer Learning at GRPS",
+        "GRPS Extended Learning"
+      ],
+      "call": [
+        "Extended Learning",
+        "Summer School"
+      ]
+    },
+    {
+      "id": "families",
+      "label": "Bringing families into the work",
+      "use": [
+        "GRPS Parent University Family Hub",
+        "Parent Action Leaders (PALs) Hub",
+        "Parent University Resource Library"
+      ],
+      "call": [
+        "Family & Community Engagement"
+      ]
+    },
+    {
+      "id": "counseling",
+      "label": "Scheduling, credits, or life after high school",
+      "use": [
+        "School Counselor Directory 2026–27",
+        "Counseling Processes and Procedures Guide",
+        "Kent ISD Career Readiness Framework"
+      ],
+      "call": [
+        "Counseling"
+      ]
+    },
+    {
+      "id": "evidence",
+      "label": "Checking whether something is working",
+      "use": [
+        "GRPS Team Workspace",
+        "MI School Data",
+        "GRPS Annual Education Report"
+      ],
+      "call": [
+        "Assessment & Evaluation"
+      ]
+    }
   ]
 }
