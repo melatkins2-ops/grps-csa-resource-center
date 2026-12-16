@@ -80,7 +80,7 @@ try {
   assert.equal(await p.evaluate(() => navigator.clipboard.readText()), base + '#workflows/attendance');
   for (const s of data.situations) { await p.goto(base + '#workflows/' + s.id); await p.waitForTimeout(80); assert.equal(await p.textContent('#wf-title'), s.label); }
   for (const d of data.departments) { const slug = d.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-'); await p.goto(base + '#team/' + slug); await p.waitForTimeout(80); assert.equal(await p.textContent('#dept-title'), d.name); }
-  for (const [legacy, now] of [['#departments/health-services', '#team/health-services'], ['#help/attendance', '#workflows/attendance'], ['#month', '#asks'], ['#resources', '#library'], ['#departments', '#team']]) { await p.goto(base + legacy); await p.waitForTimeout(120); assert.equal(await p.evaluate(() => location.hash), now, `Old link ${legacy}`); }
+  for (const [legacy, now] of [['#departments/health-services', '#team/health-services'], ['#help/attendance', '#workflows/attendance'], ['#asks', '#month'], ['#updates', '#month'], ['#resources', '#library'], ['#departments', '#team']]) { await p.goto(base + legacy); await p.waitForTimeout(120); assert.equal(await p.evaluate(() => location.hash), now, `Old link ${legacy}`); }
   await p.goto(base + '#team'); await p.waitForTimeout(100); await p.fill('#people-search', 'Adams'); assert.match(await p.textContent('#people-results'), /LyRee Adams/);
   await p.goto(base + '#library'); await p.waitForTimeout(100);
   assert.equal(await p.$$eval('.lib-group', g => g.length), new Set(data.resources.map(r => r.department)).size);
@@ -93,18 +93,31 @@ try {
   assert.equal(await p.evaluate(() => location.hash), '#leadership/facilitation');
   await p.click('#copy-guide'); await p.waitForTimeout(150); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /DECISION TO FRAME[\s\S]*55–60/);
   for (const tab of ['expectations', 'priorities', 'spotlights', 'presentations']) { await p.goto(base + '#leadership/' + tab); await p.waitForTimeout(80); assert.equal(await p.$eval('#lead-' + tab, e => e.hidden), false); }
-  await p.goto(base + '#asks'); await p.waitForTimeout(150);
-  if (!(updates.items || []).some(x => x.ask)) assert.equal(await p.$eval('#ask-badge', e => getComputedStyle(e).display), 'none', 'Badge hidden when there are no asks');
-  if (!(updates.items || []).length) assert.match(await p.textContent('#ask-list'), /Nothing shared yet/);
-  const s = await open({ width: 1366, height: 900 }, { sample: true }); await s.goto(base + '#asks'); await s.waitForTimeout(200);
-  assert.match(await s.textContent('#ask-list'), /Needs: Sample ask/); assert.equal(await s.textContent('#ask-badge'), '1'); assert.match(await s.textContent('#asks-eyebrow'), /November/);
+  await p.goto(base + '#month'); await p.waitForTimeout(150);
+  assert.equal(await visible(p), 'view-month');
+  if (!(updates.items || []).some(x => x.ask)) { assert.equal(await p.$eval('#ask-badge', e => getComputedStyle(e).display), 'none', 'Badge hidden when there are no asks'); assert.match(await p.textContent('#across'), /No open asks yet/); }
+  assert.equal(await p.$$eval('#across .m-card', c => c.length), 3);
+  assert.equal(await p.$$eval('#across .c-navy li', l => l.length), Math.max(1, (updates.sharedWork || []).length), 'Shared work list');
+  assert.equal(await p.$eval('#my-view', e => e.hidden), true, 'Your view waits for a department');
+  await p.selectOption('#my-dept', 'Extended Learning'); await p.waitForTimeout(100);
+  assert.equal(await p.evaluate(() => location.hash), '#month/extended-learning');
+  assert.equal(await p.$$eval('#my-view .m-card', c => c.length), 3);
+  assert.match(await p.textContent('#my-view'), /Planning after-school or summer/);
+  assert.ok(await p.$$eval('#touch-tiles a', a => a.length) >= 2);
+  await p.goto(base + '#workflows'); await p.goto(base + '#month'); await p.waitForTimeout(150);
+  assert.equal(await p.$eval('#my-dept', e => e.value), 'Extended Learning', 'The department choice is remembered');
+  await p.goto(base + '#month/health-services'); await p.waitForTimeout(150);
+  assert.equal(await p.$eval('#my-dept', e => e.value), 'Health Services', 'A department link opens that view');
+  const s = await open({ width: 1366, height: 900 }, { sample: true }); await s.goto(base + '#month'); await s.waitForTimeout(200);
+  assert.match(await s.textContent('#across'), /Sample ask/); assert.equal(await s.textContent('#ask-badge'), '1'); assert.match(await s.textContent('#month-eyebrow'), /November/);
+  await s.selectOption('#my-dept', 'Extended Learning'); await s.waitForTimeout(100); assert.match(await s.textContent('#my-view'), /Sample ask/);
   const o = await open({ width: 1366, height: 900 }, { offline: true }); await o.goto(base + '#workflows/health'); await o.waitForTimeout(250);
   assert.equal(await o.textContent('#wf-title'), 'A health, medication, or Medicaid question', 'Backup copy works when data.json cannot load');
-  for (const h of ['', '#workflows', '#workflows/mental-health', '#team', '#team/extended-learning', '#asks', '#library', '#leadership/cases', '#leadership/facilitation']) {
+  for (const h of ['', '#workflows', '#workflows/mental-health', '#team', '#team/extended-learning', '#month', '#month/extended-learning', '#library', '#leadership/cases', '#leadership/facilitation']) {
     const m = await open({ width: 390, height: 844 }); await m.goto(base + h); await m.waitForTimeout(150);
     assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Sideways scroll on a phone at ${h || 'home'}`);
     await m.context().close();
   }
   assert.deepEqual(errors, [], 'The page logged errors');
-  console.log('PASS browser: search, workflows, copy link, departments, old links, people, library, cases, facilitator guide, asks (empty and with items), backup data, and phone width.');
+  console.log('PASS browser: search, workflows, copy link, departments, old links, people, library, cases, facilitator guide, this month (your view, asks, shared work, wins), backup data, and phone width.');
 } finally { await browser.close(); server.close(); }

@@ -174,11 +174,61 @@ button,input,select,textarea{font:inherit;color:inherit}
 .section{padding:12px 0 44px}
 .section > h2{font-size:24px;margin-bottom:6px}
 .section > p.muted{margin-bottom:12px}
-.standing{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;padding:8px 0 56px}
-.standing a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-decoration:none}
-.standing a:hover{border-color:var(--ink)}
-.standing strong{display:block;font-size:17px;margin-bottom:6px}
-.standing li{font-size:15px;color:var(--muted);padding:2px 0}
+
+/* this month */
+.m-band{background:#1f6f7f;color:#fff}
+.m-hero{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end;padding-top:52px;padding-bottom:48px}
+.m-hero-text{flex:999 1 520px;min-width:0}
+.m-hero .eyebrow{color:#ffd9bf}
+.m-hero h1{font-size:clamp(38px,5vw,56px);font-weight:800;letter-spacing:-.025em;margin-bottom:14px}
+.m-hero-text p:last-child{font-size:19px;color:#e6f1f3;max-width:620px}
+.m-hero-side{flex:1 1 340px;display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.m-stats{display:flex;flex-wrap:nowrap;gap:10px;justify-content:flex-end}
+.m-stat{background:rgba(255,255,255,.14);border-radius:12px;padding:12px 14px;min-width:92px}
+.m-stat strong{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.m-stat span{font-size:13px;color:#e6f1f3}
+.m-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.m-btn{display:inline-flex;align-items:center;min-height:44px;padding:11px 20px;border-radius:10px;font-weight:700;text-decoration:none}
+.m-btn.hot{background:#e2661b;color:#fff}.m-btn.hot:hover{background:#c4540f;color:#fff}
+.m-btn.light{background:#fff;color:var(--ink)}.m-btn.light:hover{background:#eef4f8;color:var(--ink)}
+.m-section{padding-top:44px}
+.m-section > h2,.m-view-head h2{font-size:26px;letter-spacing:-.01em}
+.m-section > p.muted{margin:6px 0 20px}
+.m-view-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-bottom:16px}
+.m-view-head label{color:var(--muted);font-weight:600;font-size:15px;margin-left:6px}
+.m-view-head select{font-weight:700;font-size:16px;color:#fff;border:0;border-radius:10px;padding:10px 14px;min-height:44px;background:#1f6f7f;max-width:100%}
+.m-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;align-items:start}
+.m-card{border-radius:16px;overflow:hidden;background:var(--c-soft)}
+.m-card.outline{background:#fff;border:2px solid var(--c)}
+.m-card > header{background:var(--c);color:#fff;padding:16px 22px}
+.m-card > header h3{font-size:20px;display:flex;gap:10px;align-items:baseline}
+.m-card > header h3 span{font-size:15px;font-weight:600;opacity:.85}
+.m-card > header p{font-size:14px;color:rgba(255,255,255,.86);margin-top:2px}
+.m-card ul{padding:4px 22px 12px}
+.m-card li{padding:14px 0;border-top:1px solid var(--c-line)}
+.m-card li:first-child{border-top:0}
+.m-card li small{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--c-ink)}
+.m-card li strong{display:block;font-size:17px;line-height:1.35;margin-top:4px}
+.m-card li p{font-size:15px;color:var(--muted);margin-top:4px}
+.m-card li .metric{font-size:32px;font-weight:800;letter-spacing:-.02em;color:#1f5f3c;line-height:1.1}
+.m-card li a{font-weight:600}
+.m-card .none{color:var(--muted);font-size:15px}
+.c-navy{--c:#0b3a5d;--c-soft:#eef4f8;--c-line:#d6e2ea;--c-ink:#0b3a5d}
+.c-orange{--c:#c4540f;--c-soft:#fff4ec;--c-line:#f3d6c3;--c-ink:#8a3507}
+.c-green{--c:#2f7d4f;--c-soft:#ecf6f1;--c-line:#cfe6d9;--c-ink:#1f5f3c}
+.c-teal{--c:#1f6f7f;--c-soft:#eaf4f6;--c-line:#cfe4e8;--c-ink:#164f5a}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--d)}
+.pill{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;border-radius:6px;padding:3px 9px}
+.pill.wait{color:#8a3507;background:#fde8db}.pill.done{color:#fff;background:#2f7d4f}.pill.info{color:#0b3a5d;background:#dde7ee}
+.m-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+.m-tiles a{display:block;background:var(--d);color:#fff;border-radius:14px;padding:20px;text-decoration:none}
+.m-tiles a:hover{filter:brightness(1.08);color:#fff}
+.m-tiles strong{display:block;font-size:17px}
+.m-tiles span{display:block;font-size:14px;color:rgba(255,255,255,.88);margin-top:6px}
+.m-remind{background:var(--ink);color:#fff;border-radius:16px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-bottom:56px}
+.m-remind > div{flex:999 1 420px;min-width:0}
+.m-remind h2{font-size:21px;margin-bottom:6px}
+.m-remind p{color:#d4e2ec}
 
 /* library */
 .res-list{padding:4px 0 56px}
@@ -248,6 +298,7 @@ h1[tabindex="-1"]:focus{outline:none}
  .num{width:30px;height:30px}
  .finder button{padding:10px 14px}
  .three .needs{margin:-20px -12px;padding:20px 12px}
+ .m-hero-side{align-items:flex-start}.m-stats,.m-actions{justify-content:flex-start}.m-stat{min-width:0;flex:1}
  .finder button .long{display:none}
 }
 @media print{.site-head nav,.site-foot,.actions,.finder{display:none}}
@@ -259,9 +310,9 @@ h1[tabindex="-1"]:focus{outline:none}
  <div class="wrap">
   <a class="brand" href="#"><img src="./grps-logo.png" alt="Grand Rapids Public Schools"><span>CSA Hub</span></a>
   <nav class="main-nav" aria-label="Main">
+   <a href="#month" data-nav="month">This month<span class="count-badge" id="ask-badge" hidden></span></a>
    <a href="#workflows" data-nav="workflows">Workflows</a>
    <a href="#team" data-nav="team">Our team</a>
-   <a href="#asks" data-nav="asks">Asks<span class="count-badge" id="ask-badge" hidden></span></a>
    <a href="#library" data-nav="library">Library</a>
   </nav>
  </div>
@@ -295,7 +346,7 @@ h1[tabindex="-1"]:focus{outline:none}
    </aside>
   </div>
   <div class="wrap home-links">
-   <div><h2 id="home-asks-title">Open asks across CSA</h2><p id="home-asks-text">See what each department needs from the rest of the team this month.</p><a class="more" href="#asks">See all asks →</a></div>
+   <div><h2 id="home-asks-title">Open asks across CSA</h2><p id="home-asks-text">See what each department needs from the rest of the team this month.</p><a class="more" href="#month">See this month →</a></div>
    <div><h2>Ten departments, one team</h2><p>What each one does, what they need from you, and who to call.</p><a class="more" href="#team">Meet the team →</a></div>
    <div><h2>Not sure where to start?</h2><p id="front-desk">Call the CSA office.</p><a class="more" href="#library">Browse the library →</a></div>
   </div>
@@ -364,16 +415,38 @@ h1[tabindex="-1"]:focus{outline:none}
   <div class="wrap pager" id="dept-pager"></div>
  </section>
 
- <!-- ASKS -->
- <section class="view" id="view-asks" hidden aria-labelledby="asks-title">
-  <div class="wrap page-head">
-   <p class="eyebrow" id="asks-eyebrow">This month</p>
-   <h1 id="asks-title" tabindex="-1">Asks across CSA</h1>
-   <p class="lede">What departments are sharing with the whole team, and what they need from you. Directors add items in their monthly update.</p>
+ <!-- THIS MONTH -->
+ <section class="view" id="view-month" hidden aria-labelledby="month-title">
+  <div class="m-band">
+   <div class="wrap m-hero">
+    <div class="m-hero-text">
+     <p class="eyebrow" id="month-eyebrow">This month across CSA</p>
+     <h1 id="month-title" tabindex="-1">Ask. Offer. Hand off.</h1>
+     <p>What your department is waiting on, who is counting on you, and what the whole team needs this month.</p>
+    </div>
+    <div class="m-hero-side">
+     <div class="m-stats" id="month-stats"></div>
+     <div class="m-actions"><a class="m-btn hot" id="post-ask" target="_blank" rel="noopener">Post an ask ↗</a><a class="m-btn light" id="share-win" target="_blank" rel="noopener">Share a win ↗</a></div>
+    </div>
+   </div>
   </div>
-  <div class="wrap section"><h2>Shared this month</h2><p class="muted small" id="asks-meta"></p><div id="ask-list"></div></div>
-  <div class="wrap section" id="pinned-section"><h2>Also worth knowing</h2><div class="ask-grid" id="pinned-list"></div></div>
-  <div class="band"><div class="wrap section" style="padding-top:40px;padding-bottom:0"><h2>What every department needs from you</h2><p class="muted">Their standing asks. Open a department for the full picture.</p></div><div class="wrap standing" id="standing"></div></div>
+  <div class="wrap m-section">
+   <div class="m-view-head">
+    <h2>Your view</h2>
+    <label for="my-dept">I work in</label>
+    <select id="my-dept"><option value="">Choose your department</option></select>
+   </div>
+   <p class="muted" id="my-hint">Pick your department to see what you're waiting on, who is counting on you, and your workflows.</p>
+   <div class="m-cols" id="my-view" hidden></div>
+  </div>
+  <div class="wrap m-section">
+   <h2>Across CSA</h2>
+   <p class="muted" id="month-meta">Every department's open asks, shared work and wins.</p>
+   <div class="m-cols" id="across"></div>
+  </div>
+  <div class="wrap m-section" id="also-section"><h2>Also shared</h2><div class="ask-grid" id="also-list"></div></div>
+  <div class="wrap m-section" id="touch-section" hidden><h2>Departments your work touches</h2><p class="muted">Bring them in early. Each one names the person to call.</p><div class="m-tiles" id="touch-tiles"></div></div>
+  <div class="wrap m-section"><div class="m-remind"><div><h2>Add to your monthly update</h2><p>Tick Share out on anything the whole team should see. Name the department you need in your ask.</p></div><a class="m-btn hot" id="open-update" target="_blank" rel="noopener">Open the monthly updates ↗</a></div></div>
  </section>
 
  <!-- LIBRARY -->
@@ -442,7 +515,7 @@ h1[tabindex="-1"]:focus{outline:none}
  <div class="wrap">
   <div><h2>CSA office</h2><p id="foot-office">Not sure who to call? Start with the CSA office.</p></div>
   <div><h2>Quick links</h2><ul><li><a href="https://melatkins2-ops.github.io/grps-written-processes/" target="_blank" rel="noopener">SOP Center ↗</a></li><li><a id="foot-directory" href="#" target="_blank" rel="noopener">CSA staff directory ↗</a></li><li><a href="#leadership">CSA Leadership Team</a></li></ul></div>
-  <div><h2>For directors</h2><p>Tick <strong>Share out</strong> in your monthly update to add an item to Asks. Add an <strong>Until</strong> date to keep it up longer. Never include scholar, family or personnel details.</p></div>
+  <div><h2>For directors</h2><p>Tick <strong>Share out</strong> in your monthly update to add an item to This month. Add an <strong>Until</strong> date to keep it up longer. Never include scholar, family or personnel details.</p></div>
  </div>
  <div class="wrap foot-base">Grand Rapids Public Schools · Community &amp; Student Affairs</div>
 </footer>
@@ -2671,8 +2744,8 @@ h1[tabindex="-1"]:focus{outline:none}
  ]
 }</script>
 <script type="application/json" id="embedded-updates">{
- "updated": "2026-11-30",
- "month": "Oct.",
+ "updated": "2026-12-15",
+ "month": "Nov.",
  "items": [],
  "pinned": [
   {
@@ -2701,6 +2774,61 @@ h1[tabindex="-1"]:focus{outline:none}
    "href": "#leadership/presentations",
    "cta": "Open presentations →",
    "until": null
+  }
+ ],
+ "sharedWork": [
+  {
+   "title": "BTAM procedure and training",
+   "departments": [
+    "Behavioral Health"
+   ],
+   "owner": "",
+   "agreement": "",
+   "status": "Needs owner"
+  },
+  {
+   "title": "32n grant with KSSN",
+   "departments": [
+    "Assessment & Evaluation",
+    "Extended Learning"
+   ],
+   "owner": "",
+   "agreement": "",
+   "status": "Needs owner"
+  },
+  {
+   "title": "Summer program evaluation",
+   "departments": [
+    "Assessment & Evaluation"
+   ],
+   "owner": "",
+   "agreement": "",
+   "status": "Needs owner"
+  },
+  {
+   "title": "LOOP and 21st CCLC evaluation",
+   "departments": [
+    "Extended Learning"
+   ],
+   "owner": "",
+   "agreement": "",
+   "status": "Needs owner"
+  },
+  {
+   "title": "Clothing closet",
+   "departments": [],
+   "owner": "",
+   "agreement": "",
+   "status": "Needs owner"
+  },
+  {
+   "title": "Trunk-or-Treat events",
+   "departments": [
+    "Social Emotional Learning"
+   ],
+   "owner": "",
+   "agreement": "",
+   "status": "Needs owner"
   }
  ]
 }</script>
@@ -2731,10 +2859,10 @@ function resLine(title){const r=resByTitle(title);if(!r)return el('li',{class:'r
 function bullets(items){return el('ul',{class:'bullets'},(items||[]).map(t=>el('li',null,t)));}
 
 /* ---------- routing ---------- */
-const VIEWS=['home','workflows','workflow','team','dept','asks','library','leadership'];
+const VIEWS=['home','workflows','workflow','team','dept','month','library','leadership'];
 function route(){
  let h=decodeURIComponent(location.hash.replace(/^#\/?/,''));
- const legacy={departments:'team',help:'workflows',month:'asks',updates:'asks',resources:'library',home:''};
+ const legacy={departments:'team',help:'workflows',asks:'month',updates:'month',resources:'library',home:''};
  const [head,...rest]=h.split('/');
  if(head in legacy){const to=legacy[head]+(rest.length&&legacy[head]?'/'+rest.join('/'):'');history.replaceState(null,'',to?'#'+to:location.pathname+location.search);h=to;}
  const [a,b]=h.split('/');
@@ -2743,12 +2871,12 @@ function route(){
  else if(a==='workflows'){view='workflows';nav='workflows';}
  else if(a==='team'&&b&&deptBySlug(b)){view='dept';nav='team';renderDept(deptBySlug(b));}
  else if(a==='team'){view='team';nav='team';}
- else if(a==='asks'){view='asks';nav='asks';}
+ else if(a==='month'){view='month';nav='month';if(b&&deptBySlug(b))setMyDept(deptBySlug(b).name,false);}
  else if(a==='library'){view='library';nav='library';}
  else if(a==='leadership'){view='leadership';nav='library';showLeadTab(b||state.leadTab);}
  for(const v of VIEWS)$('view-'+v).hidden=v!==view;
  for(const n of document.querySelectorAll('[data-nav]')){if(n.dataset.nav===nav)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');}
- const titles={home:'CSA Hub',workflows:'Workflows',workflow:$('wf-title').textContent,team:'Our team',dept:$('dept-title').textContent,asks:'Asks across CSA',library:'Library',leadership:'CSA Leadership Team'};
+ const titles={home:'CSA Hub',workflows:'Workflows',workflow:$('wf-title').textContent,team:'Our team',dept:$('dept-title').textContent,month:'This month',library:'Library',leadership:'CSA Leadership Team'};
  document.title=(view==='home'?'':titles[view]+' · ')+'CSA Hub · Grand Rapids Public Schools';
  if(state.routed){window.scrollTo(0,0);const h1=document.querySelector('#view-'+view+' h1');if(h1)h1.focus({preventScroll:true});}
  state.routed=true;
@@ -2852,24 +2980,57 @@ function renderDept(d){
 }
 function highlight(h){return el('article',{class:'highlight'},el('small',{class:'muted'},h.label+' · '+h.period),el('div',{class:'metric'},h.metric),el('h3',null,h.title),el('p',{style:'color:var(--ink)'},h.finding),h.meaning?el('p',null,h.meaning):null,h.context?el('p',null,h.context):null,h.href?el('p',null,ext('Source: '+h.source,h.href)):el('p',null,'Source: '+h.source));}
 
-/* ---------- asks ---------- */
-function renderAsks(){
- const u=state.updates,items=(u.items||[]).filter(live),pinned=(u.pinned||[]).filter(live),list=$('ask-list');
- const month=monthName(u.month);
- $('asks-eyebrow').textContent=month?'From the '+month+' monthly updates':'This month';
- $('asks-meta').textContent=u.updated?'Updated '+new Date(u.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'. Every item is approved before it appears here.':'';
- const asks=items.filter(x=>x.ask);
+/* ---------- this month ---------- */
+const DEPT_COLORS=['#0b3a5d','#c4540f','#1f6f7f','#2f7d4f'];
+const deptColor=name=>DEPT_COLORS[Math.max(0,state.data.departments.findIndex(d=>d.name===name))%DEPT_COLORS.length];
+const dot=name=>el('span',{class:'dot',style:'--d:'+deptColor(name),'aria-hidden':'true'});
+function card(color,title,count,sub,items,empty,outline){return el('section',{class:'m-card c-'+color+(outline?' outline':'')},el('header',null,el('h3',null,title,count!=null?el('span',null,String(count)):null),sub?el('p',null,sub):null),items.length?el('ul',null,items):el('ul',null,el('li',{class:'none'},empty)));}
+function monthItems(){const u=state.updates;return {items:(u.items||[]).filter(live),pinned:(u.pinned||[]).filter(live),shared:(u.sharedWork||[]),wins:(state.data.highlights||[])};}
+function connections(name){const D=state.data,out=new Map();
+ for(const s of D.situations){if(s.call.includes(name))for(const l of s.loopIn||[])if(l.dept!==name&&!out.has(l.dept))out.set(l.dept,l.when);
+  if((s.loopIn||[]).some(l=>l.dept===name))for(const c of s.call)if(c!==name&&!out.has(c))out.set(c,'');}
+ return [...out.keys()];}
+function setMyDept(name,remember=true){const sel=$('my-dept');sel.value=name||'';if(remember){try{localStorage.setItem('csa-my-dept',name||'');}catch{}}renderMyView();}
+function renderMyView(){
+ const D=state.data,name=$('my-dept').value,view=$('my-view'),{items}=monthItems();
+ $('my-hint').hidden=!!name;view.hidden=!name;$('touch-section').hidden=!name;if(!name)return;
+ const mine=items.filter(x=>x.department===name&&x.ask);
+ const waiting=mine.map(x=>el('li',null,el('small',null,x.title),el('strong',null,x.ask),x.summary?el('p',null,x.summary):null));
+ const conns=connections(name),words=name.toLowerCase();
+ const mention=items.filter(x=>x.department!==name&&x.ask&&(x.ask+' '+x.title).toLowerCase().includes(words.split(' &')[0]));
+ const counting=[...mention.map(x=>el('li',null,el('small',null,dot(x.department),x.department,' · this month'),el('strong',null,x.ask))),...conns.map(c=>{const d=D.departments.find(x=>x.name===c);return el('li',null,el('small',null,dot(c),c),el('strong',null,d.needs.join('; ')));})];
+ const lead=D.situations.filter(s=>s.call.includes(name)),joins=D.situations.filter(s=>(s.loopIn||[]).some(l=>l.dept===name));
+ const flows=[...lead.map(s=>el('li',null,el('a',{href:'#workflows/'+s.id},s.label),el('p',null,'You lead'))),...joins.map(s=>el('li',null,el('a',{href:'#workflows/'+s.id},s.label),el('p',null,'You get brought in'))),el('li',null,el('a',{href:SOP,target:'_blank',rel:'noopener'},'Open the SOP Center ↗'),el('p',null,'Written processes with owners and steps'))];
+ view.replaceChildren(
+  card('navy','You’re waiting on',mine.length,'Asks '+name+' has shared this month',waiting,'Nothing open this month. Add an ask to your monthly update and tick Share out.'),
+  card('orange','Others count on you for',null,'From their “we need from you”',counting,'No connected departments yet.'),
+  card('green','Your workflows',null,'Paths you lead or join',flows,''));
+ $('touch-tiles').replaceChildren(...conns.slice(0,8).map(c=>{const l=leadOf(c);return el('a',{href:deptHref(c),style:'--d:'+deptColor(c)},el('strong',null,c),el('span',null,l?l.name+', ext. '+l.ext:'Open department'));}));
+}
+function renderMonth(){
+ const u=state.updates,{items,pinned,shared,wins}=monthItems(),month=monthName(u.month),asks=items.filter(x=>x.ask);
+ $('month-eyebrow').textContent=(month||'This month')+' across CSA';
+ $('month-meta').textContent='Every department’s open asks, shared work and wins'+(u.updated?'. Updated '+new Date(u.updated+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})+'; every item is approved before it appears here.':'.');
+ $('month-stats').replaceChildren(...[[asks.length,'open ask'+(asks.length===1?'':'s')],[shared.length,'shared work'],[wins.length,'wins']].map(([n,t])=>el('div',{class:'m-stat'},el('strong',null,String(n)),el('span',null,t))));
+ for(const id of ['post-ask','share-win','open-update'])$(id).href=TRACKER+'#gid=10';
  const badge=$('ask-badge');badge.hidden=!asks.length;badge.textContent=asks.length;
  $('home-asks-title').textContent=asks.length?asks.length+' open ask'+(asks.length===1?'':'s')+' across CSA':'Open asks across CSA';
  if(asks.length)$('home-asks-text').textContent=asks[0].department+' needs: '+asks[0].ask;
- if(items.length){list.replaceChildren(el('div',{class:'ask-grid'},items.map(x=>el('article',{class:'ask'},el('small',null,x.department+(x.director?' · '+x.director:'')),el('h3',null,x.title),x.summary?el('p',null,x.summary):null,x.ask?el('div',{class:'need'},'Needs: '+x.ask):null))));}
- else list.replaceChildren(el('div',{class:'empty'},el('h3',null,'Nothing shared yet'+(month?' from the '+month+' updates':'')),el('p',null,'Directors add items by ticking Share out on a row of their monthly update. Each item is reviewed before it appears here.'),ext('Open the Monthly updates tab',TRACKER+'#gid=10','more')));
- $('pinned-section').hidden=!pinned.length;
- $('pinned-list').replaceChildren(...pinned.map(p=>el('article',{class:'ask'},el('small',null,p.department+(p.posted?' · '+p.posted:'')),el('h3',null,p.title),el('p',null,p.summary),el('p',{style:'margin-top:10px'},p.href.startsWith('#')||p.href.startsWith('./')?el('a',{class:'more',href:p.href},p.cta||'Open →'):el('a',{class:'more',href:p.href,target:'_blank',rel:'noopener'},p.cta||'Open ↗')))));
- const now=$('now-list'),feed=[...items.map(x=>({kicker:x.department,title:x.title,text:x.ask?'Needs: '+x.ask:x.summary,href:'#asks'})),...pinned.map(p=>({kicker:p.department,title:p.title,text:p.summary,href:p.href}))].slice(0,4);
- now.replaceChildren(...feed.map(f=>{const internal=f.href.startsWith('#')||f.href.startsWith('./');return el('a',internal?{class:'now-item',href:f.href}:{class:'now-item',href:f.href,target:'_blank',rel:'noopener'},el('small',null,f.kicker),el('strong',null,f.title+(internal?'':' ↗')),el('span',null,f.text));}),el('p',{style:'margin-top:14px'},el('a',{class:'more',href:'#asks'},'See all asks →')));
+ const statusPill=st=>{const t=String(st||'').trim();if(!t)return null;return el('span',{class:'pill '+(/done|complete/i.test(t)?'done':/need|wait|pending|late/i.test(t)?'wait':'info')},t);};
+ $('across').replaceChildren(
+  card('orange','Open asks',asks.length,null,asks.map(x=>el('li',null,el('small',null,dot(x.department),x.department+(x.director?' · '+x.director:'')),el('strong',null,x.ask),el('p',null,x.title+(x.summary?': '+x.summary:'')))),'No open asks yet'+(month?' from the '+month+' updates':'')+'. Directors add them by ticking Share out in their monthly update.',true),
+  card('navy','Shared work',shared.length,'Work that crosses departments',shared.map(w=>el('li',null,el('small',null,...(w.departments&&w.departments.length?[dot(w.departments[0]),w.departments.join(' · ')]:['Not mentioned this month'])),el('strong',null,w.title),w.owner?el('p',null,'Lead: '+w.owner+(w.agreement?' · '+w.agreement:'')):null,statusPill(w.status))),'No shared work listed yet.',true),
+  card('green','Wins to build on',wins.length,'Verified results',wins.map(h=>el('li',null,el('div',{class:'metric'},h.metric),el('strong',null,h.title),el('p',null,h.label+' · '+h.period))),'No wins listed yet.',true));
+ const others=items.filter(x=>!x.ask);
+ $('also-section').hidden=!(others.length||pinned.length);
+ $('also-list').replaceChildren(...others.map(x=>el('article',{class:'ask'},el('small',null,x.department+(x.director?' · '+x.director:'')),el('h3',null,x.title),x.summary?el('p',null,x.summary):null)),...pinned.map(p=>el('article',{class:'ask'},el('small',null,p.department+(p.posted?' · '+p.posted:'')),el('h3',null,p.title),el('p',null,p.summary),el('p',{style:'margin-top:10px'},p.href.startsWith('#')||p.href.startsWith('./')?el('a',{class:'more',href:p.href},p.cta||'Open →'):el('a',{class:'more',href:p.href,target:'_blank',rel:'noopener'},p.cta||'Open ↗')))));
+ const now=$('now-list'),feed=[...items.map(x=>({kicker:x.department,title:x.title,text:x.ask?'Needs: '+x.ask:x.summary,href:'#month'})),...pinned.map(p=>({kicker:p.department,title:p.title,text:p.summary,href:p.href}))].slice(0,4);
+ now.replaceChildren(...feed.map(f=>{const internal=f.href.startsWith('#')||f.href.startsWith('./');return el('a',internal?{class:'now-item',href:f.href}:{class:'now-item',href:f.href,target:'_blank',rel:'noopener'},el('small',null,f.kicker),el('strong',null,f.title+(internal?'':' ↗')),el('span',null,f.text));}),el('p',{style:'margin-top:14px'},el('a',{class:'more',href:'#month'},'See this month →')));
+ const sel=$('my-dept');for(const d of state.data.departments)sel.append(el('option',{value:d.name},d.name));
+ sel.addEventListener('change',()=>{setMyDept(sel.value);history.replaceState(null,'','#month'+(sel.value?'/'+slug(sel.value):''));});
+ let saved='';try{saved=localStorage.getItem('csa-my-dept')||'';}catch{}
+ if(saved&&state.data.departments.some(d=>d.name===saved))setMyDept(saved,false);
 }
-function renderStanding(){$('standing').replaceChildren(...state.data.departments.map(d=>el('a',{href:deptHref(d.name)},el('strong',null,d.name),el('ul',null,d.needs.map(t=>el('li',null,t))))));}
 
 /* ---------- library ---------- */
 function resRow(r){return el('article',{class:'res'},el('a',{class:'title',href:r.href,target:'_blank',rel:'noopener'},r.title+' ↗'),el('div',{class:'meta'},el('span',null,r.department),r.kind?el('span',{class:'tag'},r.kind):null,el('span',null,r.status)),el('p',null,r.description),r.restricted?el('p',{class:'small'},'GRPS sign-in or existing file access may be required.'):null);}
@@ -2917,7 +3078,7 @@ function renderLeadership(){
 /* ---------- start ---------- */
 function start(data){
  state.data=data;
- renderHome();renderWorkflowList();renderTeam();renderStanding();renderLibrary();renderLeadership();renderAsks();
+ renderHome();renderWorkflowList();renderTeam();renderLibrary();renderLeadership();renderMonth();
  $('copy-path').addEventListener('click',()=>copyText(location.href.split('#')[0]+'#workflows/'+state.workflow,$('copy-status'),'Link copied. Paste it into an email or chat.'));
  window.addEventListener('hashchange',route);route();
 }

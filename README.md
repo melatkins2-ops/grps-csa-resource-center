@@ -9,7 +9,7 @@ Views use the URL hash. Older links (`#departments`, `#help`, `#month`, `#resour
 - **Home** (`#`): "What are you working on?" One search covers workflows, people, departments and resources. Six common workflows sit under the search, with "Across CSA right now" beside them (Share out items and pinned items).
 - **Workflows** (`#workflows`, `#workflows/<id>`): each workflow is built from `situations` in `data.json`. Its path lists what the lead department needs from you (their `needs`), the resources to start with (`use`), who to call (`contacts`, or the department lead), the departments to bring in (`loopIn`), and a link to the SOP Center. "Copy link to share" copies the workflow's link.
 - **Our team** (`#team`, `#team/<slug>`): the ten departments, a people search and the CSA office. Each department page shows We do, We need from you, Our work touches, Bring us in when, the workflows it leads or joins, the team, resources and verified highlights.
-- **Asks** (`#asks`): Share out items for the month (with each one's ask), pinned items, and the standing "what we need from you" for every department. The menu shows a count when there are open asks.
+- **This month** (`#month`, `#month/<department-slug>`): a teal banner with the month's counts. *Your view* (pick "I work in"; the choice is remembered on that device) shows what your department is waiting on (its Share out asks), what others count on you for (connected departments' needs and asks that name you), and your workflows. *Across CSA* shows open asks, shared work (from `sharedWork`) and wins (verified `highlights`), then other Share out items, pinned items, and tiles for the departments your work touches. The menu shows a count when there are open asks.
 - **Library** (`#library`): resource search and department filter, the most-used resources, and every resource grouped by department. Links to the SOP Center, the staff directory and the Leadership section.
 - **Leadership** (`#leadership/<tab>`): expectations, priorities (with tracker links), department spotlight, presentations, the 40-case library, and the facilitator guide with copy.
 
@@ -25,15 +25,16 @@ Run `node verify.mjs` to check the data and privacy rules, then open the page in
 
 ## Leadership Team tracker
 
-Leadership > Priorities links to the CSA Leadership Team Tracker Google Sheet (Overview, Priorities, Decisions & Actions, Resource Review), and Asks links to its Monthly updates tab. The sheet requires a GRPS Google account with access; it holds no scholar or family information.
+Leadership > Priorities links to the CSA Leadership Team Tracker Google Sheet (Overview, Priorities, Decisions & Actions, Resource Review), and This month links to its Monthly updates tab. The sheet requires a GRPS Google account with access; it holds no scholar or family information.
 
 Department leads and teams live under `people`, copied from the CSA Staff Directory 2026–27. Only names, titles, and office extensions are published. **Never add personal cell numbers**; `verify.mjs` fails if a phone number appears.
 
-## Share out (Asks page)
+## Share out (This month page)
 
-The Asks page and the home page's "Across CSA right now" come from `updates.json`, with a fallback copy embedded in `index.html` (`embedded-updates`).
+The This month page and the home page's "Across CSA right now" come from `updates.json`, with a fallback copy embedded in `index.html` (`embedded-updates`).
 
 - **items** are rows directors ticked **Share out** in their CSA Monthly Updates files. They flow into the tracker's Monthly updates tab (columns F and G). Run `node tools/share-out-sync.mjs rows.json` with that tab's rows to refresh both copies. Items with an **Until** date stay up until that date; items without one stay while their month is in review.
+- **sharedWork** comes from the tracker's Shared work tab (columns A:F without the header). Pass it as `sharedWork` in rows.json; if it is left out, the current list is kept.
 - **pinned** items are edited by hand in `updates.json`; then run `node tools/embed-data.mjs` to refresh the embedded copy. Set `until` (YYYY-MM-DD) so a pinned item drops off on its own, or `null` for standing links.
 
 Anything ticked is visible to anyone with the hub link. The column note asks directors not to include scholar, family, or personnel details.

@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30",
-  "month": "Oct.",
+  "updated": "2026-12-15",
+  "month": "Nov.",
   "items": [],
   "pinned": [
     {
@@ -29,6 +29,61 @@
       "href": "#leadership/presentations",
       "cta": "Open presentations →",
       "until": null
+    }
+  ],
+  "sharedWork": [
+    {
+      "title": "BTAM procedure and training",
+      "departments": [
+        "Behavioral Health"
+      ],
+      "owner": "",
+      "agreement": "",
+      "status": "Needs owner"
+    },
+    {
+      "title": "32n grant with KSSN",
+      "departments": [
+        "Assessment & Evaluation",
+        "Extended Learning"
+      ],
+      "owner": "",
+      "agreement": "",
+      "status": "Needs owner"
+    },
+    {
+      "title": "Summer program evaluation",
+      "departments": [
+        "Assessment & Evaluation"
+      ],
+      "owner": "",
+      "agreement": "",
+      "status": "Needs owner"
+    },
+    {
+      "title": "LOOP and 21st CCLC evaluation",
+      "departments": [
+        "Extended Learning"
+      ],
+      "owner": "",
+      "agreement": "",
+      "status": "Needs owner"
+    },
+    {
+      "title": "Clothing closet",
+      "departments": [],
+      "owner": "",
+      "agreement": "",
+      "status": "Needs owner"
+    },
+    {
+      "title": "Trunk-or-Treat events",
+      "departments": [
+        "Social Emotional Learning"
+      ],
+      "owner": "",
+      "agreement": "",
+      "status": "Needs owner"
     }
   ]
 }
