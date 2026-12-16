@@ -1,148 +1,110 @@
+// Site check for the CSA Hub. Run: node verify.mjs
+// Part 1 checks the data and privacy rules. Part 2 opens the real page in a
+// headless browser (Playwright) and exercises every view, search, copy and filter.
 import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
 import assert from 'node:assert/strict';
-import vm from 'node:vm';
+import { createRequire } from 'node:module';
 
-const html=fs.readFileSync(new URL('./index.html',import.meta.url),'utf8');
-const data=JSON.parse(fs.readFileSync(new URL('./data.json',import.meta.url),'utf8'));
-class Element {
-  constructor(tag){this.tagName=tag;this.children=[];this.value='';this.textContent='';this.events={};this.attributes={};this.dataset={};this.hidden=false;const self=this;this.classList={add(c){self.className=((self.className||'')+' '+c).trim();}};}
-  getAttribute(name){return this.attributes[name];}
-  querySelectorAll(){return [];}
-  querySelector(){return null;}
-  append(...items){this.children.push(...items);}
-  replaceChildren(...items){this.children=items;}
-  setAttribute(name,value){this.attributes[name]=value;}
-  addEventListener(name,handler){this.events[name]=handler;}
-  scrollIntoView(){}
-  focus(){}
+const root = path.dirname(new URL(import.meta.url).pathname);
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'data.json'), 'utf8'));
+const updates = JSON.parse(fs.readFileSync(path.join(root, 'updates.json'), 'utf8'));
+const deptNames = new Set(data.departments.map(d => d.name));
+
+/* ---------- Part 1: data and privacy ---------- */
+assert.equal(data.departments.length, 10);
+for (const d of data.departments) for (const k of ['purpose', 'provides', 'needs', 'influences', 'when']) assert.ok(d[k] && d[k].length, `${d.name} is missing ${k}`);
+for (const d of data.departments) assert.ok(data.people[d.name]?.lead, `${d.name} has no lead`);
+assert.equal(new Set(data.resources.map(r => r.href)).size, data.resources.length, 'Each resource link should appear once');
+for (const r of data.resources) {
+  assert.ok(deptNames.has(r.department), `Unknown department on ${r.title}`);
+  if (!/^https:\/\//.test(r.href)) { assert.match(r.href, /^\.\//, `Unexpected link: ${r.href}`); const local = path.join(root, r.href.endsWith('/') ? r.href + 'index.html' : r.href); assert.ok(fs.existsSync(local), `Missing local file ${r.href}`); }
 }
-const elements=new Map();
-const document={getElementById(id){if(!elements.has(id))elements.set(id,new Element('div'));return elements.get(id);},createElement(tag){return new Element(tag);},createDocumentFragment(){return new Element('fragment');},createTextNode(t){const n=new Element('#text');n.textContent=t;return n;},querySelectorAll(){return [];},querySelector(){return null;}};
-const script=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("fetch('./data.json")[0];
-const context=vm.createContext({document,data,location:{hash:''},history:{replaceState(){}},window:{addEventListener(){},scrollTo(){}}});
-vm.runInContext(script+';start(data);',context);
-const run=code=>vm.runInContext(code,context);
-vm.runInContext("function descendants(n){return [n,...n.children.flatMap(descendants)];}function resourceRows(){return descendants($('resource-list')).filter(x=>/^res-tile/.test(x.className||'')).length;}",context);
-assert.equal(data.departments.length,10);
-assert.equal(document.getElementById('department-list').children.length,10);
-assert.equal(run("state.resources.length"),data.resources.length);
-assert.equal(run("resourceRows()"),data.resources.length);
-run("$('search').value='Title I';renderResources();");
-assert.ok(run("resourceRows()")>=6);
-run("$('search').value='';$('department').value='Health Services';renderResources();");
-assert.ok(run("resourceRows()")>=3);
-run("$('reset').events.click();");
-assert.equal(run("$('department').value"),'');
-assert.equal(run("resourceRows()"),data.resources.length);
-run("renderDepartment('Summer School');");
-assert.equal(run('state.department'),'Summer School');
-const counts=new Set(data.resources.map(x=>x.href));assert.equal(counts.size,data.resources.length);
-for(const r of data.resources){if(/^https:\/\//.test(r.href)){}else{assert.match(r.href,/^\.\//,`Unexpected link: ${r.href}`);const local=new URL(r.href.endsWith('/')?r.href+'index.html':r.href,import.meta.url);assert.ok(fs.existsSync(local),`Missing local file: ${r.href}`);}assert.ok(r.title&&r.department);}
-for(const removed of ['CSS Connect','PBIS Celebration Help','Parent University Courses','GRPS ENDS Dashboard'])assert.ok(!data.resources.some(x=>x.title===removed));
-assert.ok(!data.resources.some(x=>x.href==='https://grps.org/'));
-assert.ok(html.includes('src="data:image/png;base64,'));
-assert.equal(run("$('home').hidden"),false);
-assert.equal(run("$('resources').hidden"),true);
-run("location.hash='#resources';showView();");
-assert.equal(run("$('resources').hidden"),false);
-assert.equal(run("$('home').hidden"),true);
-run("location.hash='#departments';showView();");
-assert.equal(run("$('departments').hidden"),false);
-run("location.hash='#home';showView();");
-assert.equal(run("$('home').hidden"),false);
-const approvedReports=['forecasting-mtss-grps-july-2025.pdf','grps-chronic-absenteeism-2025-26.pdf','grps-tiered-fidelity-inventory-2025-26.pdf'];
-assert.deepEqual(fs.readdirSync(new URL('.',import.meta.url)).filter(x=>/\.(pdf|docx)$/i.test(x)).sort(),approvedReports.sort());
-for(const name of approvedReports)assert.equal(fs.readFileSync(new URL('./'+name,import.meta.url)).subarray(0,5).toString(),'%PDF-');
-console.log('PASS: 10 department profiles, '+data.resources.length+' unique links, resource search, filters, reset, department selection, and protected-file exclusions.');
-assert.equal(data.leadership.expectations.length,6);
-assert.equal(data.leadership.decks.length,3);
-assert.equal(data.leadership.cases.length,40);
-assert.equal(run("$('case-list').children.length"),40);
-run("$('case-search').value='Compensation Reform';renderCases();");
-assert.equal(run("$('case-list').children.length"),1);
-assert.match(run("$('case-list').children[0].children[0].children[1].textContent"),/Compensation Reform/);
-run("$('case-reset').events.click();$('case-topic').value='Family Engagement';renderCases();");
-assert.ok(run("$('case-list').children.length")>=3);
-run("$('case-list').children[0].children[1].children[1].events.click();");
-assert.equal(run("$('lead-facilitation').hidden"),false);
-assert.match(run('guideText()'),/DECISION TO FRAME/);
-assert.match(run('guideText()'),/55–60/);
-assert.ok(!html.includes('Open internal CSA hub')&&!html.includes('Open the internal CSA hub'));
-assert.ok(!data.resources.some(r=>r.href==='https://csa-resource-center.melatkins2.chatgpt.site'));
-for(const c of data.leadership.cases){assert.match(c.href,/^https:\/\//);assert.ok(c.title&&c.access);}
-console.log('PASS: 40 case entries, topic and title filters, case-to-guide selection, full facilitator run sheet, 6 expectations, 3 decks, and no duplicate hub links.');
-
-assert.equal(data.leadership.decks[0].date,'October 2026');
-assert.match(data.leadership.decks[0].href,/^https:\/\/grpublicschools-my\.sharepoint\.com\//);
-
-assert.equal(data.highlights.length,5);
-assert.ok(!html.includes('id="positive-highlights"'));
-run("renderDepartment('Summer School');");
-assert.ok(run("descendants($('department-detail')).some(x=>/department-highlight/.test(x.className||''))"));
-for(const h of data.highlights){assert.ok(h.metric&&h.period&&h.source&&h.reviewed&&h.context);if(h.href)assert.match(h.href,/^https:\/\//);}
-console.log('PASS: sourced positive highlights, department placement, dates, context, and view visibility.');
-
-assert.equal(data.highlights[0].metric,'436 fewer scholars');
-assert.ok(data.resources.some(r=>r.title.includes('Chronic Absenteeism: End of Year Report')&&r.report));
-
-assert.equal(data.resources.filter(r=>r.report).length,3);
-for(const name of ["State & Federal Programs","Social Emotional Learning"]){run("renderDepartment("+JSON.stringify(name)+");");assert.ok(run("descendants($('department-detail')).some(x=>/^Our resources/.test(x.textContent))"));}
-// Leadership connections: panels, real department data, and direct resource paths.
-assert.equal(data.leadership.priorities.length,3);
-assert.equal(run("$('priority-list').children.length"),3);
-assert.equal(run("$('spotlight-department').children.length"),10);
-for(const name of ['expectations','priorities','spotlights','presentations','cases','facilitation']){
- run("showLeadership("+JSON.stringify(name)+");");
- assert.equal(run("$('lead-"+name+"').hidden"),false);
+for (const s of data.situations) {
+  for (const t of s.use) assert.ok(data.resources.some(r => r.title === t), `Workflow ${s.id} names a missing resource: ${t}`);
+  for (const n of s.call) assert.ok(deptNames.has(n), `Workflow ${s.id} has unknown lead ${n}`);
+  for (const l of s.loopIn || []) { assert.ok(deptNames.has(l.dept), `Workflow ${s.id} loops in unknown ${l.dept}`); assert.ok(!s.call.includes(l.dept), `Workflow ${s.id} loops in its own lead`); assert.ok(data.departments.find(d => d.name === l.dept).when.includes(l.when), `Workflow ${s.id}: "${l.when}" is not in ${l.dept}'s Bring us in when list`); }
 }
-for(const d of data.departments){
- run("$('spotlight-department').value="+JSON.stringify(d.name)+";renderSpotlight();");
- assert.equal(run("$('spotlight-content').children[0].textContent"),d.name);
- assert.equal(run("$('spotlight-content').children.filter(x=>x.className==='spotlight-prompt').length"),4);
- run("$('spotlight-content').children.at(-1).events.click();");
- assert.equal(context.location.hash,'#departments/'+run('slug('+JSON.stringify(d.name)+')'));
-}
-assert.ok(!data.leadership.expectations.some(([t])=>t==='Bring a recommendation'));
-assert.ok(!html.includes('Open the complete leadership guide'));
-assert.ok(data.leadership.decks[0].discussionStatus.includes('not yet been summarized'));
-assert.ok(data.leadership.priorities.every(p=>p.href&&p.next&&p.bringBack));
-console.log('PASS: 3 dated CSA priorities, 10 department spotlights with direct resources and profile navigation, all 6 leadership panels, revised expectations, and explicit October slide-review limits.');
+for (const removed of ['CSS Connect', 'PBIS Celebration Help', 'Parent University Courses', 'GRPS ENDS Dashboard']) assert.ok(!data.resources.some(x => x.title === removed));
+assert.ok(!data.resources.some(x => x.href === 'https://grps.org/' || x.href === 'https://csa-resource-center.melatkins2.chatgpt.site'));
+const approvedReports = ['forecasting-mtss-grps-july-2025.pdf', 'grps-chronic-absenteeism-2025-26.pdf', 'grps-tiered-fidelity-inventory-2025-26.pdf'];
+assert.deepEqual(fs.readdirSync(root).filter(x => /\.(pdf|docx)$/i.test(x)).sort(), approvedReports.sort());
+assert.ok(!/\b\d{3}[.\- ]\d{3}[.\- ]\d{4}\b/.test(JSON.stringify(data.people) + JSON.stringify(data.office) + html), 'Personal phone numbers must not be published');
+assert.equal(data.leadership.expectations.length, 6);
+assert.equal(data.leadership.cases.length, 40);
+for (const c of data.leadership.cases) { assert.match(c.href, /^https:\/\//); assert.ok(c.title && c.access); }
+const embedded = id => JSON.parse(html.match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`))[1].replace(/<\\\//g, '</'));
+assert.deepEqual(embedded('embedded-resource-data'), data, 'Run node tools/embed-data.mjs: the backup copy of data.json in index.html is out of date');
+assert.deepEqual(embedded('embedded-updates'), updates, 'Run node tools/embed-data.mjs: the backup copy of updates.json in index.html is out of date');
+console.log(`PASS data: 10 departments, ${data.situations.length} workflows, ${data.resources.length} unique resources, approved reports only, no phone numbers, backup copies current.`);
 
-for(const d of data.departments){
- run("renderDepartment("+JSON.stringify(d.name)+");");
- assert.equal(run('state.department'),d.name);
- assert.equal(run("$('department-detail').children[0].children[0].children[1].textContent"),d.name);
- assert.equal(run("descendants($('department-detail')).filter(x=>/^know-col /.test(x.className||'')).length"),3);
- const count=data.resources.filter(r=>r.department===d.name).length;
- assert.equal(run("descendants($('department-detail')).filter(x=>x.className==='res-item').length"),data.resources.filter(r=>r.department===d.name).length);
- assert.equal(run("descendants($('department-detail')).filter(x=>/department-highlight/.test(x.className||'')).length"),data.highlights.filter(h=>h.departments.includes(d.name)).length);
+/* ---------- Part 2: the page in a real browser ---------- */
+let chromium;
+try { chromium = createRequire(import.meta.url)('playwright').chromium; } catch { console.log('SKIP browser checks: Playwright is not installed here.'); process.exit(0); }
+const types = { '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.pdf': 'application/pdf', '.js': 'text/javascript', '.css': 'text/css' };
+const server = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(new URL(req.url, 'http://x').pathname)); const f = fs.existsSync(p) && fs.statSync(p).isDirectory() ? path.join(p, 'index.html') : p; if (!f.startsWith(root) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); });
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const base = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch();
+const errors = [];
+async function open(viewport, opts = {}) {
+  const ctx = await browser.newContext({ viewport });
+  await ctx.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base.slice(0, -1) });
+  const p = await ctx.newPage();
+  p.on('pageerror', e => errors.push(e.message));
+  p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
+  await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  if (opts.offline) await p.route(/(data|updates)\.json/, r => r.abort());
+  if (opts.sample) await p.route(/updates\.json/, r => r.fulfill({ json: { ...updates, month: 'Nov.', items: [{ department: 'Extended Learning', director: 'Sample Director', title: 'Sample item', summary: 'Summary', ask: 'Sample ask', month: 'Nov.', until: null }] } }));
+  return p;
 }
-assert.ok(html.includes('<select id="department-list">'));
-assert.ok(!html.includes('class="dept-shell"'));
-console.log('PASS: 10 selectable department profiles, all direct resource destinations, what we do / need from you / where our work touches yours, open team and resource lists, and compact department-only evidence.');
-
-// 2026-12 redesign: situations, people, grouped browsing, weekly pulse
-assert.equal(data.situations.length,10);
-for(const s of data.situations){assert.equal(s.use.length,3);for(const t of s.use)assert.ok(data.resources.some(r=>r.title===t),`Situation resource missing: ${t}`);for(const d of s.call)assert.ok(data.people[d]?.lead,`No lead for ${d}`);}
-assert.deepEqual(Object.keys(data.people).sort(),data.departments.map(d=>d.name).sort());
-for(const g of Object.values(data.people))for(const p of [g.lead,...g.team]){assert.ok(p.name&&p.title);assert.match(p.ext,/^\d{4}$/);}
-assert.ok(!/\b\d{3}\.\d{3}\.\d{4}\b/.test(JSON.stringify(data.people)+JSON.stringify(data.office)),'Personal phone numbers must not be published');
-assert.equal(run("$('situation-chips').children.length"),11);
-run("showSituation('attendance',false);");
-assert.equal(run("$('situation-answer').hidden"),false);
-assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Matt Kaindl')"));assert.ok(run("descendants($('situation-answer')).some(x=>x.textContent==='Jeana McCollum')"));
-run("showSituation('',false);");assert.equal(run("$('situation-answer').hidden"),true);
-run("$('search').value='';$('department').value='';renderResources();");
-assert.equal(run("descendants($('resource-list')).filter(x=>x.className==='res-group').length"),new Set(data.resources.map(r=>r.department)).size);
-run("$('search').value='Petros';renderResources();");
-assert.ok(run("descendants($('resource-list')).some(x=>x.textContent==='Steve Petros')"));
-run("renderDepartment('Health Services');");
-assert.ok(run("descendants($('department-detail')).some(x=>x.className==='snap-lead')"));
-assert.ok(run("descendants($('department-detail')).some(x=>x.textContent==='Kirstyn Wade')"));
-run("renderWin(0);");assert.equal(run("$('win').hidden"),false);run("renderWin(-1);");assert.equal(run("state.win"),data.highlights.length-1);
-console.log('PASS: 10 situations with real resources and leads, people on every department, person search, grouped browsing, progress card, no personal numbers.');
-assert.equal(run("$('featured-list').children.length"),8);
-assert.equal(data.resources.filter(r=>r.featured).length,8);
-assert.equal(run("$('dept-grid').children.length"),10);run("renderWeekSpotlight();");assert.equal(run("$('spotlight').hidden"),false);
-for(const [dept,g] of Object.entries(data.people)){assert.equal(g.top.length,2);for(const t of g.top)assert.ok(data.resources.some(r=>r.title===t),`Team resource missing: ${t}`);}
-console.log('PASS: 8 featured items of mixed types, 10 department tiles, weekly spotlight.');
+const visible = p => p.evaluate(() => [...document.querySelectorAll('.view')].filter(v => !v.hidden).map(v => v.id).join());
+try {
+  const p = await open({ width: 1366, height: 900 });
+  await p.goto(base); await p.waitForSelector('#home-chips a');
+  assert.equal(await visible(p), 'view-home');
+  assert.equal(await p.$$eval('#home-chips a', a => a.length), 7);
+  for (const [q, want] of [['kid keeps being absent', 'A scholar keeps missing school'], ['nurse medication', 'A health, medication, or Medicaid question'], ['grant spending', 'Title I or grant spending'], ['mental health crisis', 'A scholar needs mental-health support'], ['transcript', 'Enrollment, records, or a barrier at home']]) {
+    await p.fill('#finder-input', q); assert.equal(await p.textContent('#results-body .result strong'), want, `Search "${q}"`);
+  }
+  await p.fill('#finder-input', 'Kyle'); assert.match(await p.textContent('#results-body'), /Kyle Krol/);
+  await p.fill('#finder-input', 'xyzzy'); assert.match(await p.textContent('#results-title'), /Nothing found/);
+  await p.fill('#finder-input', 'absent'); await p.press('#finder-input', 'Enter'); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => location.hash), '#workflows/attendance');
+  assert.equal(await visible(p), 'view-workflow');
+  assert.ok(await p.$$eval('#wf-path > li', l => l.length) >= 4);
+  assert.match(await p.textContent('#wf-call'), /Matt Kaindl/);
+  await p.click('#copy-path'); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), base + '#workflows/attendance');
+  for (const s of data.situations) { await p.goto(base + '#workflows/' + s.id); await p.waitForTimeout(80); assert.equal(await p.textContent('#wf-title'), s.label); }
+  for (const d of data.departments) { const slug = d.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-'); await p.goto(base + '#team/' + slug); await p.waitForTimeout(80); assert.equal(await p.textContent('#dept-title'), d.name); }
+  for (const [legacy, now] of [['#departments/health-services', '#team/health-services'], ['#help/attendance', '#workflows/attendance'], ['#month', '#asks'], ['#resources', '#library'], ['#departments', '#team']]) { await p.goto(base + legacy); await p.waitForTimeout(120); assert.equal(await p.evaluate(() => location.hash), now, `Old link ${legacy}`); }
+  await p.goto(base + '#team'); await p.waitForTimeout(100); await p.fill('#people-search', 'Adams'); assert.match(await p.textContent('#people-results'), /LyRee Adams/);
+  await p.goto(base + '#library'); await p.waitForTimeout(100);
+  assert.equal(await p.$$eval('.lib-group', g => g.length), new Set(data.resources.map(r => r.department)).size);
+  await p.fill('#lib-search', 'Title I'); assert.ok(await p.$$eval('#lib-list .res', r => r.length) >= 4);
+  await p.fill('#lib-search', ''); await p.selectOption('#lib-dept', 'Health Services'); assert.equal(await p.$$eval('#lib-list .res', r => r.length), data.resources.filter(r => r.department === 'Health Services').length);
+  await p.goto(base + '#leadership/cases'); await p.waitForTimeout(100);
+  assert.equal(await p.$$eval('#case-list article', a => a.length), 40);
+  await p.fill('#case-search', 'Compensation Reform'); assert.equal(await p.$$eval('#case-list article', a => a.length), 1);
+  await p.click('#case-list button'); await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(() => location.hash), '#leadership/facilitation');
+  await p.click('#copy-guide'); await p.waitForTimeout(150); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /DECISION TO FRAME[\s\S]*55–60/);
+  for (const tab of ['expectations', 'priorities', 'spotlights', 'presentations']) { await p.goto(base + '#leadership/' + tab); await p.waitForTimeout(80); assert.equal(await p.$eval('#lead-' + tab, e => e.hidden), false); }
+  await p.goto(base + '#asks'); await p.waitForTimeout(150);
+  if (!(updates.items || []).some(x => x.ask)) assert.equal(await p.$eval('#ask-badge', e => getComputedStyle(e).display), 'none', 'Badge hidden when there are no asks');
+  if (!(updates.items || []).length) assert.match(await p.textContent('#ask-list'), /Nothing shared yet/);
+  const s = await open({ width: 1366, height: 900 }, { sample: true }); await s.goto(base + '#asks'); await s.waitForTimeout(200);
+  assert.match(await s.textContent('#ask-list'), /Needs: Sample ask/); assert.equal(await s.textContent('#ask-badge'), '1'); assert.match(await s.textContent('#asks-eyebrow'), /November/);
+  const o = await open({ width: 1366, height: 900 }, { offline: true }); await o.goto(base + '#workflows/health'); await o.waitForTimeout(250);
+  assert.equal(await o.textContent('#wf-title'), 'A health, medication, or Medicaid question', 'Backup copy works when data.json cannot load');
+  for (const h of ['', '#workflows', '#workflows/mental-health', '#team', '#team/extended-learning', '#asks', '#library', '#leadership/cases', '#leadership/facilitation']) {
+    const m = await open({ width: 390, height: 844 }); await m.goto(base + h); await m.waitForTimeout(150);
+    assert.ok(await m.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Sideways scroll on a phone at ${h || 'home'}`);
+    await m.context().close();
+  }
+  assert.deepEqual(errors, [], 'The page logged errors');
+  console.log('PASS browser: search, workflows, copy link, departments, old links, people, library, cases, facilitator guide, asks (empty and with items), backup data, and phone width.');
+} finally { await browser.close(); server.close(); }
