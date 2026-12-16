@@ -2,6 +2,10 @@
 
 GRPS Community & Student Affairs hub for the CSA Leadership Team and CSA staff. It is built around the work: start with what you are working on, and the hub gives you the path, the people to call, and which other departments to bring in.
 
+## Colors
+
+The hub uses three colors: GRPS navy `#0b3a5d` (page banners, "We do", "You're waiting on"), orange `#c4540f` (asks, "We need from you", the main buttons) and slate `#4a5b6b` (workflows, wins, "Our work touches"). Departments take one of the three for their dots and tiles. Teal, green, gold and cream are deliberately not used.
+
 ## Views
 
 Views use the URL hash. Older links (`#departments`, `#help`, `#month`, `#resources`) redirect to their new homes.
