@@ -69,6 +69,7 @@ try {
   for (const [q, want] of [['kid keeps being absent', 'A scholar keeps missing school'], ['nurse medication', 'A health, medication, or Medicaid question'], ['grant spending', 'Title I or grant spending'], ['mental health crisis', 'A scholar needs mental-health support'], ['transcript', 'Enrollment, records, or a barrier at home']]) {
     await p.fill('#finder-input', q); assert.equal(await p.textContent('#results-body .result strong'), want, `Search "${q}"`);
   }
+  for (const sel of ['#finder-input']) { const [fg, bg] = await p.$eval(sel, e => [getComputedStyle(e).color, getComputedStyle(e.closest('form')).backgroundColor]); assert.notEqual(fg, bg, 'Search text must be visible'); assert.notEqual(fg, 'rgb(255, 255, 255)', 'Search text must not be white'); }
   await p.fill('#finder-input', 'Kyle'); assert.match(await p.textContent('#results-body'), /Kyle Krol/);
   await p.fill('#finder-input', 'xyzzy'); assert.match(await p.textContent('#results-title'), /Nothing found/);
   await p.fill('#finder-input', 'absent'); await p.press('#finder-input', 'Enter'); await p.waitForTimeout(150);
@@ -81,7 +82,7 @@ try {
   for (const s of data.situations) { await p.goto(base + '#workflows/' + s.id); await p.waitForTimeout(80); assert.equal(await p.textContent('#wf-title'), s.label); }
   for (const d of data.departments) { const slug = d.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-'); await p.goto(base + '#team/' + slug); await p.waitForTimeout(80); assert.equal(await p.textContent('#dept-title'), d.name); }
   for (const [legacy, now] of [['#departments/health-services', '#team/health-services'], ['#help/attendance', '#workflows/attendance'], ['#asks', '#month'], ['#updates', '#month'], ['#resources', '#library'], ['#departments', '#team']]) { await p.goto(base + legacy); await p.waitForTimeout(120); assert.equal(await p.evaluate(() => location.hash), now, `Old link ${legacy}`); }
-  await p.goto(base + '#team'); await p.waitForTimeout(100); await p.fill('#people-search', 'Adams'); assert.match(await p.textContent('#people-results'), /LyRee Adams/);
+  await p.goto(base + '#team'); await p.waitForTimeout(100); assert.notEqual(await p.$eval('#people-search', e => getComputedStyle(e).color), 'rgb(255, 255, 255)', 'People search text must be visible'); await p.fill('#people-search', 'Adams'); assert.match(await p.textContent('#people-results'), /LyRee Adams/);
   await p.goto(base + '#library'); await p.waitForTimeout(100);
   assert.equal(await p.$$eval('.lib-group', g => g.length), new Set(data.resources.map(r => r.department)).size);
   await p.fill('#lib-search', 'Title I'); assert.ok(await p.$$eval('#lib-list .res', r => r.length) >= 4);
