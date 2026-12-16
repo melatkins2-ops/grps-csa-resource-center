@@ -60,6 +60,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .hero h1{font-size:clamp(38px,5vw,56px);font-weight:800;letter-spacing:-.025em;line-height:1.04;margin-bottom:16px}
 .finder{margin-top:28px;display:flex;gap:8px;align-items:center;border:2px solid var(--ink);border-radius:12px;padding:6px 6px 6px 16px;background:#fff}
 .finder svg{flex:none}
+.finder .btn{gap:0}
 .finder input{flex:1;min-width:0;border:0;font-size:17px;padding:10px 4px;background:transparent}
 .finder input:focus{outline:none}
 .finder:focus-within{box-shadow:0 0 0 3px var(--accent-soft)}
@@ -75,7 +76,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .now-item strong{display:block;font-size:18px;margin-top:2px}
 .now-item span{display:block;font-size:15px;color:var(--muted);margin-top:4px}
 .now-item:hover strong{color:var(--accent)}
-.results{margin:0 0 40px}
+.results{margin-top:26px}
 .results[hidden]{display:none}
 .results-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:12px}
 .results-head h2{font-size:22px}
@@ -280,18 +281,18 @@ h1[tabindex="-1"]:focus{outline:none}
      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4a5b6b" stroke-width="2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
      <label for="finder-input" class="skip">Describe the work, or search people and resources</label>
      <input id="finder-input" type="search" autocomplete="off" placeholder="e.g. a scholar keeps missing school">
-     <button class="btn solid" type="submit">Show me<span class="long">the path</span></button>
+     <button class="btn solid" type="submit">Show me<span class="long">&nbsp;the path</span></button>
     </form>
     <div class="chips" id="home-chips" aria-label="Common workflows"></div>
+    <div class="results" id="home-results" hidden aria-live="polite">
+     <div class="results-head"><h2 id="results-title">Results</h2><button type="button" class="more" id="clear-search" style="background:none;border:0;padding:0;cursor:pointer;font-size:15px">Clear</button></div>
+     <div id="results-body"></div>
+    </div>
    </div>
    <aside class="now" aria-labelledby="now-title">
     <h2 id="now-title">Across CSA right now</h2>
     <div id="now-list"></div>
    </aside>
-  </div>
-  <div class="wrap results" id="home-results" hidden aria-live="polite">
-   <div class="results-head"><h2 id="results-title">Results</h2><button type="button" class="more" id="clear-search" style="background:none;border:0;padding:0;cursor:pointer;font-size:15px">Clear</button></div>
-   <div id="results-body"></div>
   </div>
   <div class="wrap home-links">
    <div><h2 id="home-asks-title">Open asks across CSA</h2><p id="home-asks-text">See what each department needs from the rest of the team this month.</p><a class="more" href="#asks">See all asks →</a></div>
@@ -2778,6 +2779,7 @@ function searchAll(q){
 }
 function runSearch(){
  const q=$('finder-input').value.trim(),box=$('home-results'),body=$('results-body');
+ $('home-chips').hidden=!!q;
  if(!q){box.hidden=true;body.replaceChildren();return;}
  const r=searchAll(q);box.hidden=false;body.replaceChildren();
  const n=r?r.workflows.length+r.people.length+r.departments.length+r.resources.length:0;
