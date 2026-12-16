@@ -1845,6 +1845,31 @@
           "ext": "7012",
           "dept": "State & Federal Programs"
         }
+      ],
+      "loopIn": [
+        {
+          "dept": "Health Services",
+          "when": "A health condition or disability is affecting safe access, attendance, or participation"
+        },
+        {
+          "dept": "Behavioral Health",
+          "when": "A scholar or family needs school-based mental-health services or a referral path"
+        },
+        {
+          "dept": "Community & Student Services",
+          "when": "A scholar or family barrier crosses home, school, community, or district services"
+        }
+      ],
+      "keywords": [
+        "absent",
+        "absences",
+        "absenteeism",
+        "attendance",
+        "truancy",
+        "chronic",
+        "missing school",
+        "strive for 5",
+        "tardy"
       ]
     },
     {
@@ -1857,6 +1882,34 @@
       ],
       "call": [
         "Behavioral Health"
+      ],
+      "loopIn": [
+        {
+          "dept": "Counseling",
+          "when": "A scholar-support handoff spans counseling and another system"
+        },
+        {
+          "dept": "Health Services",
+          "when": "A health condition or disability is affecting safe access, attendance, or participation"
+        },
+        {
+          "dept": "State & Federal Programs",
+          "when": "A school needs help with attendance strategy, attendance-team practice, progress monitoring, or initiative evaluation"
+        }
+      ],
+      "keywords": [
+        "mental health",
+        "crisis",
+        "suicide",
+        "self-harm",
+        "anxiety",
+        "depression",
+        "counselor",
+        "therapist",
+        "clinician",
+        "referral",
+        "btam",
+        "threat"
       ]
     },
     {
@@ -1869,6 +1922,35 @@
       ],
       "call": [
         "Health Services"
+      ],
+      "loopIn": [
+        {
+          "dept": "Behavioral Health",
+          "when": "A scholar or family needs school-based mental-health services or a referral path"
+        },
+        {
+          "dept": "State & Federal Programs",
+          "when": "A school needs help with attendance strategy, attendance-team practice, progress monitoring, or initiative evaluation"
+        },
+        {
+          "dept": "Community & Student Services",
+          "when": "A scholar or family barrier crosses home, school, community, or district services"
+        }
+      ],
+      "keywords": [
+        "nurse",
+        "medication",
+        "medicine",
+        "immunization",
+        "vaccine",
+        "medicaid",
+        "illness",
+        "asthma",
+        "seizure",
+        "allergy",
+        "health center",
+        "dental",
+        "vision"
       ]
     },
     {
@@ -1901,6 +1983,35 @@
           "ext": "7012",
           "dept": "State & Federal Programs"
         }
+      ],
+      "loopIn": [
+        {
+          "dept": "State & Federal Programs",
+          "when": "A school needs help with attendance strategy, attendance-team practice, progress monitoring, or initiative evaluation"
+        },
+        {
+          "dept": "Family & Community Engagement",
+          "when": "A caregiver or community partnership pathway is unclear"
+        },
+        {
+          "dept": "Health Services",
+          "when": "A family needs a school-based health-center pathway"
+        }
+      ],
+      "keywords": [
+        "enroll",
+        "enrollment",
+        "register",
+        "records",
+        "transcript",
+        "transfer",
+        "housing",
+        "basic needs",
+        "transportation",
+        "clothing",
+        "work permit",
+        "hearing",
+        "discipline"
       ]
     },
     {
@@ -1913,6 +2024,29 @@
       ],
       "call": [
         "State & Federal Programs"
+      ],
+      "loopIn": [
+        {
+          "dept": "Assessment & Evaluation",
+          "when": "A program needs an evaluation or measurement plan"
+        },
+        {
+          "dept": "Extended Learning",
+          "when": "A school is considering tutoring, enrichment, or expanded learning"
+        }
+      ],
+      "keywords": [
+        "title i",
+        "grant",
+        "budget",
+        "funding",
+        "spending",
+        "allowable",
+        "purchase",
+        "compliance",
+        "federal",
+        "31a",
+        "section 41"
       ]
     },
     {
@@ -1925,6 +2059,28 @@
       ],
       "call": [
         "Social Emotional Learning"
+      ],
+      "loopIn": [
+        {
+          "dept": "Behavioral Health",
+          "when": "A scholar or family needs school-based mental-health services or a referral path"
+        },
+        {
+          "dept": "State & Federal Programs",
+          "when": "A school needs help with attendance strategy, attendance-team practice, progress monitoring, or initiative evaluation"
+        }
+      ],
+      "keywords": [
+        "behavior",
+        "sel",
+        "pbis",
+        "mtss",
+        "restorative",
+        "classroom",
+        "climate",
+        "social emotional",
+        "discipline",
+        "circles"
       ]
     },
     {
@@ -1938,6 +2094,32 @@
       "call": [
         "Extended Learning",
         "Summer School"
+      ],
+      "loopIn": [
+        {
+          "dept": "Assessment & Evaluation",
+          "when": "A program needs an evaluation or measurement plan"
+        },
+        {
+          "dept": "Family & Community Engagement",
+          "when": "A program needs learning-linked engagement or feedback design"
+        },
+        {
+          "dept": "State & Federal Programs",
+          "when": "A grant-funded activity, purchase, staffing plan, or requirement needs review"
+        }
+      ],
+      "keywords": [
+        "after school",
+        "afterschool",
+        "summer",
+        "loop",
+        "extended day",
+        "tutoring",
+        "enrichment",
+        "21st cclc",
+        "32n",
+        "ignite"
       ]
     },
     {
@@ -1950,6 +2132,27 @@
       ],
       "call": [
         "Family & Community Engagement"
+      ],
+      "loopIn": [
+        {
+          "dept": "Community & Student Services",
+          "when": "A scholar or family barrier crosses home, school, community, or district services"
+        },
+        {
+          "dept": "Assessment & Evaluation",
+          "when": "A team needs help interpreting data or defining a measure"
+        }
+      ],
+      "keywords": [
+        "family",
+        "families",
+        "parent",
+        "caregiver",
+        "parent university",
+        "pals",
+        "community partner",
+        "engagement",
+        "event"
       ]
     },
     {
@@ -1962,6 +2165,27 @@
       ],
       "call": [
         "Counseling"
+      ],
+      "loopIn": [
+        {
+          "dept": "Community & Student Services",
+          "when": "Someone needs records: transcripts, proof of attendance, IEPs, or a diploma copy"
+        },
+        {
+          "dept": "Behavioral Health",
+          "when": "A scholar or family needs school-based mental-health services or a referral path"
+        }
+      ],
+      "keywords": [
+        "schedule",
+        "credits",
+        "graduation",
+        "college",
+        "career",
+        "fafsa",
+        "postsecondary",
+        "transcript",
+        "course"
       ]
     },
     {
@@ -1974,6 +2198,25 @@
       ],
       "call": [
         "Assessment & Evaluation"
+      ],
+      "loopIn": [
+        {
+          "dept": "State & Federal Programs",
+          "when": "A team is moving from comprehensive needs assessment and root cause to a MICIP-aligned goal, strategy, and measure"
+        }
+      ],
+      "keywords": [
+        "data",
+        "evaluation",
+        "survey",
+        "measure",
+        "results",
+        "outcomes",
+        "report",
+        "evidence",
+        "assessment",
+        "nwea",
+        "panorama"
       ]
     }
   ]
