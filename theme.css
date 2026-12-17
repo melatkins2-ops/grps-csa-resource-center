@@ -1,0 +1,32 @@
+/* CSA Hub: the This month palette, shared by all pages. */
+:root {
+  --ink: #13293d;
+  --muted: #4a5b6b;
+  --paper: #ffffff;
+  --line: #e3e8ec;
+  --line-strong: #cfd8df;
+  --tint: #f1f7f7;
+  --teal: #1d6f7f;
+  --teal-dark: #145864;
+  --teal-soft: #e9f4f5;
+  --teal-line: #c9e0e4;
+  --navy: #0b3a5d;
+  --navy-soft: #eef4f8;
+  --navy-line: #d6e2ea;
+  --orange: #c4540f;
+  --orange-dark: #b84a0b;
+  --orange-ink: #8a3507;
+  --orange-soft: #fff4ec;
+  --orange-line: #f3d6c3;
+  --green: #2f7d4f;
+  --green-ink: #1f6b43;
+  --green-soft: #eaf5ee;
+  --green-line: #cde3d5;
+  --accent: var(--orange-dark);
+  --accent-soft: #fde8db;
+  --accent-ink: var(--orange-ink);
+  --wait: var(--orange-ink);
+  --wait-soft: var(--orange-soft);
+  --ok: var(--green-ink);
+  --ok-soft: var(--green-soft);
+}

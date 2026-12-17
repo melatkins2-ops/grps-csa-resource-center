@@ -4,7 +4,7 @@ GRPS Community & Student Affairs hub for the CSA Leadership Team and CSA staff. 
 
 ## Colors
 
-The hub uses three colors: GRPS navy `#0b3a5d` (page banners, "We do", "You're waiting on"), orange `#c4540f` (asks, "We need from you", the main buttons) and slate `#4a5b6b` (workflows, wins, "Our work touches"). Departments take one of the three for their dots and tiles. Teal, green, gold and cream are deliberately not used.
+The shared palette is defined in `theme.css` and follows the This month view: teal `#1d6f7f` for page banners and primary navigation controls, GRPS navy `#0b3a5d` for current work and "We do", orange `#c4540f` for asks, handoffs and prominent actions, and green `#2f7d4f` for workflows, wins, and "Our work touches". Navy, orange, and green each have a pale companion background; department dots and tiles use the same three colors. The Medicaid update and the Title I Game Show use the shared palette too. The GRPS logo keeps its original colors.
 
 ## Views
 
