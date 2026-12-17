@@ -287,13 +287,13 @@ textarea.fallback{width:100%;min-height:220px;border:1px solid var(--line-strong
 .foot-base{border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:#b9c7d2;padding:16px 0 24px}
 
 /* ---- This month colors throughout ---- */
-.page-head,.hero{position:relative;background:var(--teal);color:#fff;box-shadow:0 0 0 100vmax var(--teal);clip-path:inset(0 -100vmax)}
+.page-head{position:relative;background:var(--teal);color:#fff;box-shadow:0 0 0 100vmax var(--teal);clip-path:inset(0 -100vmax)}
 .page-head{padding-bottom:36px;margin-bottom:0}
 .page-head + .band{border-top:0}
 #lib-extras{padding-top:28px}
 .flow-list{padding-top:20px}
-.page-head .eyebrow,.hero .eyebrow{color:#ffd9bf}
-.page-head .lede,.hero .lede{color:rgba(255,255,255,.88)}
+.page-head .eyebrow{color:#ffd9bf}
+.page-head .lede{color:rgba(255,255,255,.88)}
 .page-head .back{color:#fff}
 .page-head .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .page-head .btn:hover{background:rgba(255,255,255,.12);color:#fff}
@@ -308,16 +308,18 @@ textarea.fallback{width:100%;min-height:220px;border:1px solid var(--line-strong
 .page-head .people-results a{color:#fff}
 .page-head .people-results .person{border-top-color:rgba(255,255,255,.2)}
 #dept-lead .avatar.lead{background:var(--navy)}
-.hero{padding-bottom:56px}
-.hero h1{color:#fff}
-.hero .finder{border-color:#fff}
+.hero{position:relative;padding-bottom:56px;background:var(--tint);color:var(--ink);box-shadow:0 0 0 100vmax var(--tint);clip-path:inset(0 -100vmax)}
+.hero h1{color:var(--navy)}
+.hero .eyebrow{color:var(--orange-ink)}
+.hero .lede{color:var(--muted)}
+.hero .finder{border-color:var(--teal)}
 .hero .finder .btn.solid{background:var(--orange);border-color:var(--orange)}
 .hero .finder .btn.solid:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
-.hero .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.45);color:#fff}
-.hero .chip:hover{background:#fff;color:var(--ink);border-color:#fff}
-.hero .results{background:#fff;color:var(--ink);border-radius:var(--radius);padding:20px 22px}
-.hero .now{background:var(--navy-soft);color:var(--ink);border:0}
-.hero .now h2{color:var(--navy)}
+.hero .chip{background:var(--paper);border-color:var(--teal-line);color:var(--navy)}
+.hero .chip:hover{background:var(--teal-soft);color:var(--teal-dark);border-color:var(--teal)}
+.hero .results{background:var(--paper);color:var(--ink);border:1px solid var(--teal-line);border-radius:var(--radius);padding:20px 22px}
+.hero .now{background:var(--paper);color:var(--ink);border:1px solid var(--teal-line);border-top:4px solid var(--teal)}
+.hero .now h2{color:var(--teal-dark)}
 .tabs{padding-top:24px}
 .home-links div:nth-child(1){border-top-color:var(--orange)}.home-links div:nth-child(2){border-top-color:var(--navy)}.home-links div:nth-child(3){border-top-color:var(--green)}
 .home-links{border-top:0}
@@ -357,9 +359,9 @@ h1[tabindex="-1"]:focus{outline:none}
 
 /* Keep teal and orange actions legible on the white and colored surfaces. */
 .flow-row .arrow{color:var(--teal)}
-.m-btn.hot:focus-visible,.page-head .btn:focus-visible,.hero .chip:focus-visible,.m-band a:focus-visible{outline-color:#fff}
+.m-btn.hot:focus-visible,.page-head .btn:focus-visible,.m-band a:focus-visible{outline-color:#fff}
 .m-card > header p{color:#fff}
-.m-hero .eyebrow,.page-head .eyebrow,.hero .eyebrow{color:#ffe4d2}
+.m-hero .eyebrow,.page-head .eyebrow{color:#ffe4d2}
 .m-stat span{color:#fff}
 .m-stat{background:rgba(255,255,255,.07)}
 </style>
