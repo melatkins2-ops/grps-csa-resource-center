@@ -735,15 +735,6 @@
       "restricted": false
     },
     {
-      "title": "GRPS NexSys Guide",
-      "department": "State & Federal Programs",
-      "description": "How GRPS staff work in Michigan's NexSys grant system: deadlines, step-by-step tasks, troubleshooting, and links to official state guides.",
-      "status": "Working GRPS tool",
-      "href": "https://melatkins2-ops.github.io/grps-nexsys-guide/",
-      "restricted": false,
-      "kind": "Guide"
-    },
-    {
       "title": "MDE State & Federal Programs",
       "department": "State & Federal Programs",
       "description": "Consult current state guidance before treating local planning tools as final compliance direction.",
@@ -2049,9 +2040,7 @@
         "federal",
         "31a",
         "section 41",
-        "handbook",
-        "nexsys",
-        "grant application"
+        "handbook"
       ]
     },
     {
