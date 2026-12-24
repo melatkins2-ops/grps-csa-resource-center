@@ -703,20 +703,13 @@
       "kind": "Playbook"
     },
     {
-      "title": "Strive for 5 Attendance Toolkit",
-      "department": "State & Federal Programs",
-      "description": "Open communication resources, family-facing materials, and supporting tools with updated links.",
-      "status": "Google Drive · link sharing enabled",
-      "href": "https://drive.google.com/file/d/1IB-b8hYlut-umaXb30QopKNXi3C6P_ii/view?usp=drivesdk",
-      "restricted": false
-    },
-    {
       "title": "Strive for 5 Interactive Playbook",
       "department": "State & Federal Programs",
-      "description": "Move through the Strive for 5 content in an interactive format and report content or usability issues. Use sample or non-identifying information only.",
-      "status": "Pilot / testing only",
+      "description": "The interactive GRPS Attendance Playbook: match a scholar's attendance barrier to the right support, track plans with 10-, 20- and 30-day reviews, run an Attendance Team meeting, and share resources with families. Use sample or non-identifying information only.",
+      "status": "Working GRPS tool · pilot",
       "href": "https://melatkins2-ops.github.io/grps-strive-for-5-pilot/",
-      "restricted": false
+      "restricted": false,
+      "kind": "GRPS tool"
     },
     {
       "title": "GRPS Title I Game Show",
@@ -1814,7 +1807,7 @@
       "label": "A scholar keeps missing school",
       "use": [
         "Strive for Less Than 5 Playbook",
-        "Strive for 5 Attendance Toolkit",
+        "Strive for 5 Interactive Playbook",
         "Chronic Absenteeism: End of Year Report — 2025–26"
       ],
       "call": [
