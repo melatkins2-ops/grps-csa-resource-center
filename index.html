@@ -3100,7 +3100,7 @@ function renderMonth(){
  $('also-list').replaceChildren(...others.map(x=>el('article',{class:'ask'},el('small',null,x.department+(x.director?' · '+x.director:'')),el('h3',null,x.title),x.summary?el('p',null,x.summary):null)),...pinned.map(p=>el('article',{class:'ask'},el('small',null,p.department+(p.posted?' · '+p.posted:'')),el('h3',null,p.title),el('p',null,p.summary),el('p',{style:'margin-top:10px'},p.href.startsWith('#')||p.href.startsWith('./')?el('a',{class:'more',href:p.href},p.cta||'Open →'):el('a',{class:'more',href:p.href,target:'_blank',rel:'noopener'},p.cta||'Open ↗')))));
  const now=$('now-list'),feed=[...items.map(x=>({kicker:x.department,title:x.title,text:x.ask?'Needs: '+x.ask:x.summary,href:'#month'})),...pinned.map(p=>({kicker:p.department,title:p.title,text:p.summary,href:p.href}))].slice(0,4);
  now.replaceChildren(...feed.map(f=>{const internal=f.href.startsWith('#')||f.href.startsWith('./');return el('a',internal?{class:'now-item',href:f.href}:{class:'now-item',href:f.href,target:'_blank',rel:'noopener'},el('small',null,f.kicker),el('strong',null,f.title+(internal?'':' ↗')),el('span',null,f.text));}),el('p',{style:'margin-top:14px'},el('a',{class:'more',href:'#month'},'See this month →')));
- const sel=$('my-dept');for(const d of state.data.departments)sel.append(el('option',{value:d.name},d.name));
+ const sel=$('my-dept');for(const d of [...state.data.departments].sort((a,b)=>a.name.localeCompare(b.name)))sel.append(el('option',{value:d.name},d.name));
  sel.addEventListener('change',()=>{setMyDept(sel.value);history.replaceState(null,'','#month'+(sel.value?'/'+slug(sel.value):''));});
  let saved='';try{saved=localStorage.getItem('csa-my-dept')||'';}catch{}
  if(saved&&state.data.departments.some(d=>d.name===saved))setMyDept(saved,false);
@@ -3110,7 +3110,7 @@ function renderMonth(){
 function resRow(r){return el('article',{class:'res'},el('a',{class:'title',href:r.href,target:'_blank',rel:'noopener'},r.title+' ↗'),el('div',{class:'meta'},el('span',null,r.department),r.kind?el('span',{class:'tag'},r.kind):null,el('span',null,r.status)),el('p',null,r.description),r.restricted?el('p',{class:'small'},'GRPS sign-in or existing file access may be required.'):null);}
 function renderLibrary(){
  const D=state.data,sel=$('lib-dept');
- for(const d of [...new Set(D.resources.map(r=>r.department))])sel.append(el('option',{value:d},d));
+ for(const d of [...new Set(D.resources.map(r=>r.department))].sort((a,b)=>a.localeCompare(b)))sel.append(el('option',{value:d},d));
  $('featured').replaceChildren(...D.resources.filter(r=>r.featured).sort((a,b)=>a.featured-b.featured).map(r=>el('a',{href:r.href,target:'_blank',rel:'noopener'},el('small',null,r.kind||r.department),el('strong',null,r.title+' ↗'))));
  const run=()=>{const ws=words($('lib-search').value),dep=sel.value;let rows=D.resources.filter(r=>!dep||r.department===dep);
   if(ws.length)rows=rows.map(r=>[score(r.title,ws)*2+score(r.description+' '+r.department+' '+(r.kind||''),ws),r]).filter(x=>x[0]>=Math.min(2,ws.length)).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
@@ -3144,7 +3144,7 @@ function renderLeadership(){
  $('case-search').addEventListener('input',renderCases);$('case-topic').addEventListener('change',renderCases);$('case-level').addEventListener('change',renderCases);
  $('guide-case').addEventListener('change',renderGuide);
  $('copy-guide').addEventListener('click',()=>copyText(guideText(),$('guide-status'),'Facilitator guide copied.',$('guide-fallback')));
- for(const d of state.data.departments)$('spotlight-department').append(el('option',{value:d.name},d.name));
+ for(const d of [...state.data.departments].sort((a,b)=>a.name.localeCompare(b.name)))$('spotlight-department').append(el('option',{value:d.name},d.name));
  $('spotlight-department').value='Social Emotional Learning';$('spotlight-department').addEventListener('change',renderSpotlight);
  renderCases();renderGuide();renderSpotlight();
 }
