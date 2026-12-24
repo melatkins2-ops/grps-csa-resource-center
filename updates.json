@@ -37,9 +37,9 @@
       "departments": [
         "Behavioral Health"
       ],
-      "owner": "",
+      "owner": "Stacie Rublein",
       "agreement": "",
-      "status": "Needs owner"
+      "status": "Agreed"
     },
     {
       "title": "32n grant with KSSN",
@@ -47,27 +47,27 @@
         "Assessment & Evaluation",
         "Extended Learning"
       ],
-      "owner": "",
+      "owner": "Kyle Krol",
       "agreement": "",
-      "status": "Needs owner"
+      "status": "Agreed"
     },
     {
       "title": "Summer program evaluation",
       "departments": [
         "Assessment & Evaluation"
       ],
-      "owner": "",
+      "owner": "Peter Walblay",
       "agreement": "",
-      "status": "Needs owner"
+      "status": "Agreed"
     },
     {
       "title": "LOOP and 21st CCLC evaluation",
       "departments": [
         "Extended Learning"
       ],
-      "owner": "",
+      "owner": "Peter Walblay",
       "agreement": "",
-      "status": "Needs owner"
+      "status": "Agreed"
     },
     {
       "title": "Clothing closet",
