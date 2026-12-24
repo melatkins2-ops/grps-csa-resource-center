@@ -720,15 +720,6 @@
       "restricted": false
     },
     {
-      "title": "GRPS Title I Needs Assessment",
-      "department": "State & Federal Programs",
-      "description": "The comprehensive needs assessment in the revised GRPS Title I Handbook & Toolkit (December 2026): build your school’s needs assessment, connect identified needs to Title I planning, and carry the priorities into your plan.",
-      "status": "Working GRPS tool",
-      "href": "https://melatkins2-ops.github.io/grps-title-i-handbook/cna/",
-      "restricted": false,
-      "kind": "GRPS tool"
-    },
-    {
       "title": "MDE State & Federal Programs",
       "department": "State & Federal Programs",
       "description": "Consult current state guidance before treating local planning tools as final compliance direction.",
@@ -2006,7 +1997,6 @@
       "label": "Title I or grant spending",
       "use": [
         "GRPS Title I Handbook & Toolkit",
-        "GRPS Title I Needs Assessment",
         "MDE Allowable Use FAQ"
       ],
       "call": [
