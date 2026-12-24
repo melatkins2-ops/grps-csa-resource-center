@@ -686,10 +686,11 @@
     {
       "title": "GRPS Title I Handbook",
       "department": "State & Federal Programs",
-      "description": "Background reference covering Title I fundamentals, federal-fund spending, family engagement, annual meetings, needs assessment, program implementation and evaluation, and on-site review. Because the handbook was produced in 2022-23, confirm current requirements, forms, deadlines, and procedures before use.",
-      "status": "Historical reference · Google Drive",
-      "href": "https://drive.google.com/file/d/1zQVrHxNzRIKlKtikZaqPfr09hfYMyP2L/view",
-      "restricted": false
+      "description": "The revised GRPS Title I Handbook and toolkit (December 2026): what Title I can pay for, program requirements, family engagement and compact planning, needs assessment, meeting templates, and on-site review.",
+      "status": "Working GRPS tool",
+      "href": "https://melatkins2-ops.github.io/grps-title-i-handbook/",
+      "restricted": false,
+      "kind": "Guide"
     },
     {
       "title": "Strive for Less Than 5 Playbook",
@@ -2018,8 +2019,8 @@
       "id": "title-i",
       "label": "Title I or grant spending",
       "use": [
+        "GRPS Title I Handbook",
         "Title I NOW",
-        "MDE Allowable Use FAQ",
         "GRPS School Needs & Title I Planning"
       ],
       "call": [
@@ -2046,7 +2047,8 @@
         "compliance",
         "federal",
         "31a",
-        "section 41"
+        "section 41",
+        "handbook"
       ]
     },
     {
