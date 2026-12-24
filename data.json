@@ -684,7 +684,7 @@
       "restricted": false
     },
     {
-      "title": "GRPS Title I Handbook",
+      "title": "GRPS Title I Handbook & Toolkit",
       "department": "State & Federal Programs",
       "description": "The revised GRPS Title I Handbook and toolkit (December 2026): what Title I can pay for, program requirements, family engagement and compact planning, needs assessment, meeting templates, and on-site review.",
       "status": "Working GRPS tool",
@@ -724,14 +724,6 @@
       "description": "Use the interactive game to check and strengthen understanding of Title I requirements, decisions, and common misconceptions.",
       "status": "Hosted in CSA GitHub Pages",
       "href": "./title-i-game-show/",
-      "restricted": false
-    },
-    {
-      "title": "Title I NOW",
-      "department": "State & Federal Programs",
-      "description": "See the current Title I priorities, required actions, toolkit links, and near-term roadmap.",
-      "status": "Working GRPS tool",
-      "href": "https://melatkins2-ops.github.io/grps-title-i-now/",
       "restricted": false
     },
     {
@@ -1761,7 +1753,7 @@
         }
       ],
       "top": [
-        "Title I NOW",
+        "GRPS Title I Handbook & Toolkit",
         "Strive for Less Than 5 Playbook"
       ]
     },
@@ -2019,9 +2011,9 @@
       "id": "title-i",
       "label": "Title I or grant spending",
       "use": [
-        "GRPS Title I Handbook",
-        "Title I NOW",
-        "GRPS School Needs & Title I Planning"
+        "GRPS Title I Handbook & Toolkit",
+        "GRPS School Needs & Title I Planning",
+        "MDE Allowable Use FAQ"
       ],
       "call": [
         "State & Federal Programs"
