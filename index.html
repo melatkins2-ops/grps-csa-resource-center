@@ -1311,14 +1311,6 @@ h1[tabindex="-1"]:focus{outline:none}
       "restricted": false
     },
     {
-      "title": "Title I NOW",
-      "department": "State & Federal Programs",
-      "description": "See the current Title I priorities, required actions, toolkit links, and near-term roadmap.",
-      "status": "Working GRPS tool",
-      "href": "https://melatkins2-ops.github.io/grps-title-i-now/",
-      "restricted": false
-    },
-    {
       "title": "GRPS School Needs & Title I Planning",
       "department": "State & Federal Programs",
       "description": "Connect a school's identified need to Title I planning, implementation, and evidence; confirm allowability and approval with the department.",
@@ -2345,7 +2337,7 @@ h1[tabindex="-1"]:focus{outline:none}
         }
       ],
       "top": [
-        "Title I NOW",
+        "GRPS Title I Handbook",
         "Strive for Less Than 5 Playbook"
       ]
     },
@@ -2604,8 +2596,8 @@ h1[tabindex="-1"]:focus{outline:none}
       "label": "Title I or grant spending",
       "use": [
         "GRPS Title I Handbook",
-        "Title I NOW",
-        "GRPS School Needs & Title I Planning"
+        "GRPS School Needs & Title I Planning",
+        "MDE Allowable Use FAQ"
       ],
       "call": [
         "State & Federal Programs"
@@ -2823,12 +2815,12 @@ h1[tabindex="-1"]:focus{outline:none}
   },
   {
    "department": "State & Federal Programs",
-   "title": "Title I NOW",
-   "summary": "Open current Title I priorities, required actions, and the roadmap.",
-   "posted": "Ongoing",
-   "href": "https://melatkins2-ops.github.io/grps-title-i-now/",
-   "cta": "Open Title I NOW ↗︎",
-   "until": null
+   "title": "Revised GRPS Title I Handbook",
+   "summary": "The GRPS Title I Handbook and toolkit are updated for 2026–27: what Title I can pay for, program requirements, family engagement, and meeting templates.",
+   "posted": "December 2026",
+   "href": "https://melatkins2-ops.github.io/grps-title-i-handbook/",
+   "cta": "Open the Handbook ↗︎",
+   "until": "2027-02-28"
   },
   {
    "department": "CSA Leadership",
@@ -3149,7 +3141,7 @@ function start(data){
 }
 const embedded=id=>{try{return JSON.parse($(id).textContent);}catch{return null;}};
 const getJSON=(url,id)=>fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(url);return r.json();}).catch(()=>embedded(id));
-Promise.all([getJSON('./data.json?v=20261223-handbook','embedded-resource-data'),getJSON('./updates.json','embedded-updates')]).then(([data,updates])=>{
+Promise.all([getJSON('./data.json?v=20261223-b','embedded-resource-data'),getJSON('./updates.json','embedded-updates')]).then(([data,updates])=>{
  if(updates&&updates.items)state.updates=updates;
  if(!data||!data.departments){$('load-error').hidden=false;return;}
  start(data);

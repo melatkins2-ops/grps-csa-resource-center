@@ -727,14 +727,6 @@
       "restricted": false
     },
     {
-      "title": "Title I NOW",
-      "department": "State & Federal Programs",
-      "description": "See the current Title I priorities, required actions, toolkit links, and near-term roadmap.",
-      "status": "Working GRPS tool",
-      "href": "https://melatkins2-ops.github.io/grps-title-i-now/",
-      "restricted": false
-    },
-    {
       "title": "GRPS School Needs & Title I Planning",
       "department": "State & Federal Programs",
       "description": "Connect a school's identified need to Title I planning, implementation, and evidence; confirm allowability and approval with the department.",
@@ -1761,7 +1753,7 @@
         }
       ],
       "top": [
-        "Title I NOW",
+        "GRPS Title I Handbook",
         "Strive for Less Than 5 Playbook"
       ]
     },
@@ -2020,8 +2012,8 @@
       "label": "Title I or grant spending",
       "use": [
         "GRPS Title I Handbook",
-        "Title I NOW",
-        "GRPS School Needs & Title I Planning"
+        "GRPS School Needs & Title I Planning",
+        "MDE Allowable Use FAQ"
       ],
       "call": [
         "State & Federal Programs"
