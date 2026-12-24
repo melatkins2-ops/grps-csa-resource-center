@@ -1268,7 +1268,7 @@ h1[tabindex="-1"]:focus{outline:none}
       "restricted": false
     },
     {
-      "title": "GRPS Title I Handbook",
+      "title": "GRPS Title I Handbook & Toolkit",
       "department": "State & Federal Programs",
       "description": "The revised GRPS Title I Handbook and toolkit (December 2026): what Title I can pay for, program requirements, family engagement and compact planning, needs assessment, meeting templates, and on-site review.",
       "status": "Working GRPS tool",
@@ -1317,6 +1317,15 @@ h1[tabindex="-1"]:focus{outline:none}
       "status": "Working GRPS tool",
       "href": "https://melatkins2-ops.github.io/grps-cna/",
       "restricted": false
+    },
+    {
+      "title": "GRPS NexSys Guide",
+      "department": "State & Federal Programs",
+      "description": "How GRPS staff work in Michigan's NexSys grant system: deadlines, step-by-step tasks, troubleshooting, and links to official state guides.",
+      "status": "Working GRPS tool",
+      "href": "https://melatkins2-ops.github.io/grps-nexsys-guide/",
+      "restricted": false,
+      "kind": "Guide"
     },
     {
       "title": "MDE State & Federal Programs",
@@ -2337,7 +2346,7 @@ h1[tabindex="-1"]:focus{outline:none}
         }
       ],
       "top": [
-        "GRPS Title I Handbook",
+        "GRPS Title I Handbook & Toolkit",
         "Strive for Less Than 5 Playbook"
       ]
     },
@@ -2595,7 +2604,7 @@ h1[tabindex="-1"]:focus{outline:none}
       "id": "title-i",
       "label": "Title I or grant spending",
       "use": [
-        "GRPS Title I Handbook",
+        "GRPS Title I Handbook & Toolkit",
         "GRPS School Needs & Title I Planning",
         "MDE Allowable Use FAQ"
       ],
@@ -2624,7 +2633,9 @@ h1[tabindex="-1"]:focus{outline:none}
         "federal",
         "31a",
         "section 41",
-        "handbook"
+        "handbook",
+        "nexsys",
+        "grant application"
       ]
     },
     {
@@ -2815,7 +2826,7 @@ h1[tabindex="-1"]:focus{outline:none}
   },
   {
    "department": "State & Federal Programs",
-   "title": "Revised GRPS Title I Handbook",
+   "title": "Revised GRPS Title I Handbook & Toolkit",
    "summary": "The GRPS Title I Handbook and toolkit are updated for 2026–27: what Title I can pay for, program requirements, family engagement, and meeting templates.",
    "posted": "December 2026",
    "href": "https://melatkins2-ops.github.io/grps-title-i-handbook/",
@@ -3141,7 +3152,7 @@ function start(data){
 }
 const embedded=id=>{try{return JSON.parse($(id).textContent);}catch{return null;}};
 const getJSON=(url,id)=>fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(url);return r.json();}).catch(()=>embedded(id));
-Promise.all([getJSON('./data.json?v=20261223-b','embedded-resource-data'),getJSON('./updates.json','embedded-updates')]).then(([data,updates])=>{
+Promise.all([getJSON('./data.json?v=20261223-c','embedded-resource-data'),getJSON('./updates.json','embedded-updates')]).then(([data,updates])=>{
  if(updates&&updates.items)state.updates=updates;
  if(!data||!data.departments){$('load-error').hidden=false;return;}
  start(data);
