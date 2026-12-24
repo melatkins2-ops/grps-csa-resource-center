@@ -1305,18 +1305,19 @@ h1[tabindex="-1"]:focus{outline:none}
   {
    "title": "GRPS Title I Game Show",
    "department": "State & Federal Programs",
-   "description": "Use the interactive game to check and strengthen understanding of Title I requirements, decisions, and common misconceptions.",
-   "status": "Hosted in CSA GitHub Pages",
+   "description": "The updated Title I Game Show for staff or family rooms: one projected screen, about 40 minutes, teams answer out loud. Fact or Fiction, Fix This Plan, Ask Title I and a Budget Showdown, with a live scoreboard, Double down and Ask the auditor lifelines, scoring rubrics, a before-and-after finale, and a Fresh mix that changes questions every game.",
+   "status": "Hosted in CSA GitHub Pages · updated version",
    "href": "./title-i-game-show/",
    "restricted": false
   },
   {
-   "title": "GRPS School Needs & Title I Planning",
+   "title": "GRPS Title I Needs Assessment",
    "department": "State & Federal Programs",
-   "description": "Connect a school's identified need to Title I planning, implementation, and evidence; confirm allowability and approval with the department.",
+   "description": "The comprehensive needs assessment in the revised GRPS Title I Handbook & Toolkit (December 2026): build your school’s needs assessment, connect identified needs to Title I planning, and carry the priorities into your plan.",
    "status": "Working GRPS tool",
-   "href": "https://melatkins2-ops.github.io/grps-cna/",
-   "restricted": false
+   "href": "https://melatkins2-ops.github.io/grps-title-i-handbook/cna/",
+   "restricted": false,
+   "kind": "GRPS tool"
   },
   {
    "title": "MDE State & Federal Programs",
@@ -2596,7 +2597,7 @@ h1[tabindex="-1"]:focus{outline:none}
    "label": "Title I or grant spending",
    "use": [
     "GRPS Title I Handbook & Toolkit",
-    "GRPS School Needs & Title I Planning",
+    "GRPS Title I Needs Assessment",
     "MDE Allowable Use FAQ"
    ],
    "call": [
@@ -3141,7 +3142,7 @@ function start(data){
 }
 const embedded=id=>{try{return JSON.parse($(id).textContent);}catch{return null;}};
 const getJSON=(url,id)=>fetch(url,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(url);return r.json();}).catch(()=>embedded(id));
-Promise.all([getJSON('./data.json?v=20261223-d','embedded-resource-data'),getJSON('./updates.json','embedded-updates')]).then(([data,updates])=>{
+Promise.all([getJSON('./data.json?v=20261223-e','embedded-resource-data'),getJSON('./updates.json','embedded-updates')]).then(([data,updates])=>{
  if(updates&&updates.items)state.updates=updates;
  if(!data||!data.departments){$('load-error').hidden=false;return;}
  start(data);
